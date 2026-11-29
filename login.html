@@ -3,60 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Official Login | Sandeep Computer World</title>
+  <title>Official Staff &amp; Admin Login | Sandeep Computer World</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-  <header>
-    <div class="nav-container">
-      <a href="index.html" class="brand">
-        <div class="brand-logo-box inject-logo"></div>
-        <div class="brand-text">
-          <h1>SANDEEP COMPUTER WORLD</h1>
-          <span data-i18n="login_sub_brand">ऑफिशियल स्टाफ एवं एडमिन पोर्टल</span>
-        </div>
-      </a>
-      <nav>
-        <ul>
-          <li><a href="index.html" data-i18n="back_home">← वापस Home पर जाएं</a></li>
-        </ul>
-        <div class="topbar-controls">
-          <button id="langToggleBtn" type="button" class="control-btn" onclick="toggleLanguage()">🌐 English</button>
-          <button id="themeToggleBtn" type="button" class="control-btn" onclick="toggleTheme()">🌙 Dark</button>
-        </div>
-      </nav>
-    </div>
-  </header>
+  <div class="login-split-page">
+    <!-- Left Showcase with Live Animated SVG Logo -->
+    <div class="login-showcase">
+      <div class="animated-logo-stage">
+        <div class="animated-logo-ring"></div>
+        <div class="inject-logo" style="width: 100%; height: 100%;"></div>
+      </div>
 
-  <section class="section">
-    <div class="card" style="max-width: 440px; margin: 1.5rem auto; padding: 2rem;">
-      <div style="width: 100px; height: 100px; margin: 0 auto 1rem;" class="inject-logo"></div>
-      <h2 style="text-align: center; margin-bottom: 0.4rem;" data-i18n="login_title">ऑफिशियल लॉगिन (Official Login)</h2>
-      <p style="text-align: center; color: var(--muted); margin-bottom: 1.5rem; font-size: 0.9rem;" data-i18n="login_desc">
-        बिलिंग सिस्टम, एनालिटिक्स और एडमिन कंट्रोल के लिए लॉगिन करें
+      <h1 style="color: var(--accent); font-size: 1.7rem; font-weight: 900; letter-spacing: 0.5px;">SANDEEP COMPUTER WORLD</h1>
+      <p style="color: #cbd5e1; font-size: 0.95rem; max-width: 440px; margin-top: 0.35rem;" data-i18n="login_sub_brand">
+        ऑफिशियल स्टाफ एवं एडमिन कमांड पोर्टल — जीयनपुर, आज़मगढ़
       </p>
 
-      <form onsubmit="handleLogin(event)">
-        <div class="form-group">
-          <label data-i18n="login_role_lbl">यूज़र / पद चुनें (Select User Account)</label>
-          <select id="loginUserSelect" class="form-control" required></select>
-        </div>
+      <div class="login-badges">
+        <span class="login-badge-pill">🔒 Role-Based Access</span>
+        <span class="login-badge-pill">🧾 Instant A4 GST Billing</span>
+        <span class="login-badge-pill">📊 BI Analytics &amp; Profit Studio</span>
+      </div>
 
-        <div class="form-group">
-          <label data-i18n="login_user_lbl">यूज़रनेम (Username)</label>
-          <input type="text" id="loginUser" class="form-control" placeholder="अपना Username डालें" autocomplete="off" required />
-        </div>
-
-        <div class="form-group">
-          <label data-i18n="login_pass_lbl">पासवर्ड (Password)</label>
-          <input type="password" id="loginPass" class="form-control" placeholder="अपना Password डालें" required />
-        </div>
-
-        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.75rem; padding: 0.8rem;" data-i18n="login_btn">🔐 सुरक्षित लॉगिन करें</button>
-      </form>
+      <a href="index.html" class="btn btn-sm" style="margin-top: 1.8rem; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2);" data-i18n="back_home">
+        ← वापस मुख्य वेबसाइट (Home) पर जाएं
+      </a>
     </div>
-  </section>
+
+    <!-- Right Clean Floating Login Card -->
+    <div class="login-form-side">
+      <div class="login-card-modern">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem;">
+          <span class="status-pill pill-paid">🛡️ Secure Portal</span>
+          <div style="display: flex; gap: 6px;">
+            <button id="langToggleBtn" type="button" class="control-btn" style="color: var(--text); border-color: var(--border);" onclick="toggleLanguage()">🌐 English</button>
+            <button id="themeToggleBtn" type="button" class="control-btn" style="color: var(--text); border-color: var(--border);" onclick="toggleTheme()">🌙 Dark</button>
+          </div>
+        </div>
+
+        <h2 style="font-size: 1.45rem; font-weight: 800; margin-bottom: 0.25rem;" data-i18n="login_title">ऑफिशियल लॉगिन (Official Login)</h2>
+        <p style="color: var(--muted); font-size: 0.86rem; margin-bottom: 1.25rem;" data-i18n="login_desc">
+          बिलिंग सिस्टम, एनालिटिक्स और एडमिन कंट्रोल के लिए लॉगिन करें
+        </p>
+
+        <form onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label data-i18n="login_role_lbl">यूज़र अकाउंट चुनें (Select Account)</label>
+            <select id="loginUserSelect" class="form-control"></select>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="login_user_lbl">यूज़रनेम (Username)</label>
+            <input type="text" id="loginUser" class="form-control" placeholder="Username दर्ज करें" required />
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="login_pass_lbl">पासवर्ड (Password)</label>
+            <div class="pass-input-wrap">
+              <input type="password" id="loginPass" class="form-control" placeholder="••••••••" onkeyup="checkCapsLock(event)" required />
+              <button type="button" class="pass-eye-btn" onclick="togglePasswordVisibility()" title="Show / Hide Password">👁️</button>
+            </div>
+            <div id="capsLockWarning" class="caps-alert">⚠️ सावधान: आपके कीबोर्ड का CapsLock ON है!</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.82rem; font-size: 0.98rem;" data-i18n="login_btn">
+            🔐 सुरक्षित लॉगिन करें
+          </button>
+        </form>
+
+        <div style="margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid var(--border); text-align: center; font-size: 0.78rem; color: var(--muted);">
+          <div id="loginLiveClock" style="font-weight: 700; color: var(--text); margin-bottom: 3px;"></div>
+          <div>🛡️ Authorized Staff Only — All Login Attempts Monitored</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="css/script.js"></script>
 </body>
