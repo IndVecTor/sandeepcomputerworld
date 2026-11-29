@@ -1,8 +1,8 @@
 const OWNER_WA = "917388245758";
 
-// 1. Unique SVG Logo Generator
+// 1. Unique SVG Logo Generator (with Blinking CCTV REC LED for Login Animation)
 function generateLogoSVG(uid) {
-  return `<svg viewBox="0 0 300 300" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" width="100%" height="100%" style="display:block;">
+  return `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="display:block;">
     <defs>
       <radialGradient id="bgGrad_${uid}" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="#1e293b"/>
@@ -27,6 +27,7 @@ function generateLogoSVG(uid) {
     <rect x="93" y="168" width="32" height="4" rx="2" fill="#facc15"/>
     <g transform="translate(158, 114)">
       <rect x="0" y="6" width="48" height="22" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="10" cy="12" r="3" fill="#ef4444" class="cctv-rec-led"/>
       <circle cx="48" cy="17" r="9" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
       <circle cx="48" cy="17" r="4" fill="#38bdf8"/>
       <path d="M18,28 L18,42 L34,42" fill="none" stroke="#cbd5e1" stroke-width="3"/>
@@ -42,16 +43,16 @@ function generateLogoSVG(uid) {
 // 2. Bilingual Dictionary
 const TRANSLATIONS = {
   hi: {
-    nav_home: "होम (Home)", nav_services: "सेवाएं (Services)", nav_about: "हमारे बारे में", nav_contact: "संपर्क करें", nav_login: "ऑफिशियल लॉगिन",
+    nav_home: "होम (Home)", nav_services: "सेवाएं (Services)", nav_about: "हमारे बारे में", nav_contact: "संपर्क करें", nav_login: "🔐 ऑफिशियल लॉगिन",
     hero_badge: "जीयनपुर, आज़मगढ़ का नंबर-1 टेक व सिक्योरिटी सेंटर",
     hero_title: "लैपटॉप रिपेयरिंग, कंप्यूटर और <span>CCTV कैमरा</span> का भरोसेमंद समाधान",
     hero_desc: "प्रो. संदीप यादव द्वारा संचालित — चिप-लेवल लैपटॉप रिपेयर, हाई-स्पीड SSD अपग्रेड और घर-दुकान के लिए 24x7 HD/IP CCTV सिक्योरिटी कैमरा इंस्टॉलेशन।",
     btn_call: "📞 कॉल करें: 7388245758", btn_wa: "💬 Direct WhatsApp",
     sec_services_title: "हमारी प्रमुख सेवाएं (Our Core Services)",
     sec_services_sub: "सभी प्रकार के हार्डवेयर, सॉफ्टवेयर और सिक्योरिटी समाधान एक ही छत के नीचे",
-    card1_title: "💻 लैपटॉप रिपेयरिंग", card1_desc: "सभी कंपनियों के लैपटॉप की चिप-लेवल और पार्ट रिपेयरिंग की जाती है।",
-    card2_title: "🖥️ कंप्यूटर व सॉफ्टवेयर", card2_desc: "नए डेस्कटॉप असेंबलिंग से लेकर सभी सॉफ्टवेयर समस्याओं का समाधान।",
-    card3_title: "📹 CCTV कैमरा इंस्टॉलेशन", card3_desc: "अपने घर, दुकान और ऑफिस को 24x7 सुरक्षित रखें।",
+    card1_title: "💻 चिप-लेवल लैपटॉप रिपेयरिंग एवं अपग्रेड", card1_desc: "सभी कंपनियों के लैपटॉप की चिप-लेवल और पार्ट रिपेयरिंग उचित दाम व गारंटी के साथ की जाती है।",
+    card2_title: "🖥️ डेस्कटॉप कंप्यूटर व सॉफ्टवेयर समाधान", card2_desc: "नए डेस्कटॉप असेंबलिंग से लेकर सभी सॉफ्टवेयर समस्याओं का समाधान।",
+    card3_title: "📹 CCTV कैमरा इंस्टॉलेशन एवं AMC", card3_desc: "अपने घर, दुकान, स्कूल और ऑफिस को मोबाइल से लाइव 24x7 सुरक्षित रखें।",
     btn_all_services: "सभी सेवाएं विस्तार से देखें →",
     wa_box_title: "💬 सीधे संदीप यादव जी को WhatsApp मैसेज भेजें",
     wa_box_sub: "अपनी समस्या लिखें और सीधे WhatsApp पर तुरंत जवाब पाएं",
@@ -67,26 +68,26 @@ const TRANSLATIONS = {
     cnt_badge: "24x7 WhatsApp Support & Shop Visit",
     contact_title: "हमसे सीधे <span>संपर्क करें</span> (Contact Us)",
     contact_sub: "किसी भी लैपटॉप रिपेयरिंग, कंप्यूटर सर्विस या CCTV कैमरा इंस्टॉलेशन की बुकिंग के लिए सीधे कॉल करें, WhatsApp करें या Google Maps से हमारी दुकान पर आएं।",
-    login_sub_brand: "ऑफिशियल स्टाफ एवं एडमिन पोर्टल",
-    back_home: "← वापस Home पर जाएं",
+    login_sub_brand: "ऑफिशियल स्टाफ एवं एडमिन कमांड पोर्टल — जीयनपुर, आज़मगढ़",
+    back_home: "← वापस मुख्य वेबसाइट (Home) पर जाएं",
     login_title: "ऑफिशियल लॉगिन (Official Login)",
     login_desc: "बिलिंग सिस्टम, एनालिटिक्स और एडमिन कंट्रोल के लिए लॉगिन करें",
-    login_role_lbl: "यूज़र / पद चुनें (Select User Account)",
+    login_role_lbl: "यूज़र अकाउंट चुनें (Select Account)",
     login_user_lbl: "यूज़रनेम (Username)",
     login_pass_lbl: "पासवर्ड (Password)",
     login_btn: "🔐 सुरक्षित लॉगिन करें"
   },
   en: {
-    nav_home: "Home", nav_services: "Services", nav_about: "About Us", nav_contact: "Contact", nav_login: "Official Login",
+    nav_home: "Home", nav_services: "Services", nav_about: "About Us", nav_contact: "Contact", nav_login: "🔐 Official Login",
     hero_badge: "No. 1 Tech & Security Center in Jiyanpur, Azamgarh",
     hero_title: "Trusted Solution for Laptop Repair, Computer & <span>CCTV Cameras</span>",
     hero_desc: "Managed by Prop. Sandeep Yadav — Chip-level laptop repair, high-speed SSD upgrades, and 24x7 HD/IP CCTV camera installation for homes and businesses.",
     btn_call: "📞 Call Now: 7388245758", btn_wa: "💬 Direct WhatsApp",
     sec_services_title: "Our Core Services",
     sec_services_sub: "Complete hardware, software, and security solutions under one roof",
-    card1_title: "💻 Laptop Repairing", card1_desc: "Chip-level motherboard and spare part repair for all laptop brands.",
-    card2_title: "🖥️ Computer & Software", card2_desc: "New desktop assembling and complete Windows & software solutions.",
-    card3_title: "📹 CCTV Camera Installation", card3_desc: "Keep your home, shop, and office secure 24x7 with HD & IP cameras.",
+    card1_title: "💻 Chip-Level Laptop Repair & Upgrade", card1_desc: "Chip-level motherboard and spare part repair for all laptop brands with warranty.",
+    card2_title: "🖥️ Desktop Computer & Software", card2_desc: "New desktop assembling and complete Windows & software solutions.",
+    card3_title: "📹 CCTV Camera Installation & AMC", card3_desc: "Keep your home, shop, school, and office secure 24x7 with live mobile viewing.",
     btn_all_services: "Explore All Services →",
     wa_box_title: "💬 Send Direct WhatsApp Message to Sandeep Yadav",
     wa_box_sub: "Describe your issue and get an instant reply on WhatsApp",
@@ -102,29 +103,29 @@ const TRANSLATIONS = {
     cnt_badge: "24x7 WhatsApp Support & Shop Visit",
     contact_title: "Get In <span>Touch With Us</span> (Contact Us)",
     contact_sub: "Call directly, message on WhatsApp, or visit our shop via Google Maps for any laptop, computer, or CCTV service booking.",
-    login_sub_brand: "Official Staff & Admin Portal",
-    back_home: "← Back to Home",
+    login_sub_brand: "Official Staff & Admin Command Portal — Jiyanpur, Azamgarh",
+    back_home: "← Back to Main Website (Home)",
     login_title: "Official Login",
     login_desc: "Sign in to access the Billing ERP, Analytics & Admin Panel",
-    login_role_lbl: "Select User Account",
+    login_role_lbl: "Select Account",
     login_user_lbl: "Username",
     login_pass_lbl: "Password",
     login_btn: "🔐 Login Securely"
   }
 };
 
-// 3. Global Look Studio & Dark/Light Mode
+// 3. 5 New Distinct Global Themes + Dark Mode + Mini Sidebar
 function setGlobalLook(lookName) {
   localStorage.setItem("scw_global_look", lookName);
   applyGlobalLook(lookName);
-  alert(`✅ पूरी वेबसाइट और डैशबोर्ड पर "${lookName.toUpperCase()}" थीम लागू हो गई है!`);
+  alert(`✅ पूरी वेबसाइट, लॉगिन पेज और डैशबोर्ड पर "${lookName.toUpperCase()}" थीम लागू हो गई है!`);
 }
 
 function applyGlobalLook(lookName) {
-  document.body.classList.remove("look-carbon", "look-emerald", "look-royal");
-  document.body.classList.add("look-" + (lookName || "carbon"));
+  document.body.classList.remove("look-crimson", "look-cybermint", "look-amber", "look-nordic", "look-amethyst");
+  document.body.classList.add("look-" + (lookName || "crimson"));
   document.querySelectorAll(".theme-choice-card").forEach(c => c.classList.remove("active-look"));
-  const activeCard = document.getElementById("cardLook_" + (lookName || "carbon"));
+  const activeCard = document.getElementById("cardLook_" + (lookName || "crimson"));
   if (activeCard) activeCard.classList.add("active-look");
 }
 
@@ -159,11 +160,9 @@ function applyLanguage(lang) {
 
 function toggleMiniSidebar() {
   const sb = document.getElementById("erpSidebar");
-  const main = document.getElementById("erpMain");
   const btn = document.querySelector(".mini-toggle-btn");
-  if (!sb || !main) return;
+  if (!sb) return;
   sb.classList.toggle("collapsed");
-  main.classList.toggle("expanded");
   if (btn) btn.innerText = sb.classList.contains("collapsed") ? "▶" : "◀";
 }
 
@@ -171,10 +170,10 @@ function toggleMiniSidebar() {
 function getSocialConfig() {
   const saved = localStorage.getItem("scw_social_links");
   return saved ? JSON.parse(saved) : {
-    facebook: "[https://facebook.com](https://facebook.com)",
-    instagram: "[https://instagram.com](https://instagram.com)",
-    gmapsUrl: "[https://maps.google.com/?q=Jiyanpur,Azamgarh,Uttar+Pradesh](https://maps.google.com/?q=Jiyanpur,Azamgarh,Uttar+Pradesh)",
-    greviewUrl: "[https://maps.google.com/?q=Jiyanpur,Azamgarh,Uttar+Pradesh](https://maps.google.com/?q=Jiyanpur,Azamgarh,Uttar+Pradesh)",
+    facebook: "https://facebook.com",
+    instagram: "https://instagram.com",
+    gmapsUrl: "https://maps.google.com/?q=Jiyanpur,Azamgarh,Uttar+Pradesh",
+    greviewUrl: "https://maps.google.com/?q=Jiyanpur,Azamgarh,Uttar+Pradesh",
     offerActive: false,
     offerText: "🎉 स्पेशल ऑफर: लैपटॉप सर्विस व SSD अपग्रेड पर भारी छूट! कॉल करें: 7388245758"
   };
@@ -246,16 +245,30 @@ function sendWhatsAppMessage(event) {
   const service = document.getElementById("waService")?.value || "General Inquiry";
   const msg = document.getElementById("waMsg")?.value || "";
   const text = `नमस्ते संदीप जी (Sandeep Computer World),%0A*नाम:* ${encodeURIComponent(name)}%0A*सर्विस:* ${encodeURIComponent(service)}%0A*संदेश:* ${encodeURIComponent(msg)}`;
-  window.open(`[https://wa.me/$](https://wa.me/$){OWNER_WA}?text=${text}`, "_blank");
+  window.open(`https://wa.me/${OWNER_WA}?text=${text}`, "_blank");
 }
 
-// ==================== 5. DYNAMIC USER MANAGEMENT & SECURITY MONITOR ====================
+// ==================== 5. USERS, CUSTOM CHECKBOX PERMISSIONS & LOGIN UI ====================
 function getSystemUsers() {
   const saved = localStorage.getItem("scw_system_users");
   if (saved) return JSON.parse(saved);
   const defaultUsers = [
-    { id: "usr_owner_1", displayName: "Shop Owner (संदीप यादव - Billing & Analytics)", username: "sandeep", password: "sandeep123", role: "owner" },
-    { id: "usr_admin_1", displayName: "Super Admin (Full Master Control)", username: "admin", password: "admin123", role: "superadmin" }
+    {
+      id: "usr_owner_1",
+      displayName: "Shop Owner (संदीप यादव)",
+      username: "sandeep",
+      password: "sandeep123",
+      role: "owner",
+      perms: { createBill: true, allBills: true, repairs: true, stock: true, due: true, analytics: true }
+    },
+    {
+      id: "usr_admin_1",
+      displayName: "Super Admin (Master Control)",
+      username: "admin",
+      password: "admin123",
+      role: "superadmin",
+      perms: { createBill: true, allBills: true, repairs: true, stock: true, due: true, analytics: true }
+    }
   ];
   localStorage.setItem("scw_system_users", JSON.stringify(defaultUsers));
   return defaultUsers;
@@ -266,6 +279,27 @@ function initLoginPage() {
   if (!select) return;
   const users = getSystemUsers();
   select.innerHTML = users.map(u => `<option value="${u.id}">${u.displayName}</option>`).join("");
+
+  const clockEl = document.getElementById("loginLiveClock");
+  if (clockEl) {
+    const tick = () => {
+      clockEl.innerText = "🕒 " + new Date().toLocaleString("hi-IN", { dateStyle: "medium", timeStyle: "medium" });
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+}
+
+function togglePasswordVisibility() {
+  const inp = document.getElementById("loginPass");
+  if (!inp) return;
+  inp.type = inp.type === "password" ? "text" : "password";
+}
+
+function checkCapsLock(e) {
+  const warn = document.getElementById("capsLockWarning");
+  if (!warn || !e.getModifierState) return;
+  warn.style.display = e.getModifierState("CapsLock") ? "block" : "none";
 }
 
 function handleLogin(event) {
@@ -337,7 +371,7 @@ function exportTableToExcel(filename, headers, rows) {
   document.body.removeChild(link);
 }
 
-// ==================== 7. DASHBOARD INITIALIZATION & PERMISSIONS ====================
+// ==================== 7. DASHBOARD INIT & ROLE-BASED PERMISSION LOCK ====================
 function switchTab(tabId, btnEl) {
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
   document.querySelectorAll(".sidebar-btn").forEach(b => b.classList.remove("active"));
@@ -352,8 +386,42 @@ function switchTab(tabId, btnEl) {
   if (tabId === "tab-customers") renderCustomersTable();
   if (tabId === "tab-repairs") renderRepairsTable();
   if (tabId === "tab-stock") renderStockTable();
+  if (tabId === "tab-amc") renderAmcReminders();
   if (tabId === "tab-due") renderDueTable();
   if (tabId === "tab-superadmin") renderSuperAdminPanel();
+}
+
+function openFreshBill() {
+  switchTab("tab-create-bill", document.getElementById("navCreateBill"));
+  updateNextBillNo();
+  document.getElementById("custName").value = "";
+  document.getElementById("custPhone").value = "";
+  document.getElementById("custAddress").value = "";
+  document.getElementById("itemsContainer").innerHTML = "";
+  addItemRow("Laptop / Computer Service", 1, 500, "No Warranty");
+  updateBillPreview();
+}
+
+function openQuickRateModal() {
+  const modal = document.getElementById("quickRateModal");
+  if (!modal) return;
+  modal.style.display = "flex";
+  renderQuickRateModal();
+}
+
+function renderQuickRateModal() {
+  const q = (document.getElementById("quickRateSearch")?.value || "").toLowerCase();
+  const stock = getDB("scw_stock", []).filter(s => s.name.toLowerCase().includes(q));
+  const tbody = document.getElementById("quickRateModalBody");
+  if (!tbody) return;
+  tbody.innerHTML = stock.map(s => `
+    <tr>
+      <td><strong>${s.name}</strong></td>
+      <td>₹${Number(s.rate).toFixed(2)}</td>
+      <td>${Number(s.qty ?? 10) < 2 ? `<span class="status-pill pill-due">${s.qty ?? 0} Low</span>` : `${s.qty ?? 10} pcs`}</td>
+      <td>${s.warranty}</td>
+    </tr>
+  `).join("");
 }
 
 function applyInvoiceBrandingToPreview() {
@@ -380,10 +448,41 @@ function initDashboard() {
     return;
   }
 
-  // Permission Lock for Restricted Staff
-  if (role === "staff_limited") {
-    if (document.getElementById("navItemAnalytics")) document.getElementById("navItemAnalytics").style.display = "none";
-    if (document.getElementById("navItemDue")) document.getElementById("navItemDue").style.display = "none";
+  // Apply Custom Checkbox Role Permissions
+  const p = (activeUser && activeUser.perms) ? activeUser.perms : { createBill: true, allBills: true, repairs: true, stock: true, due: true, analytics: true };
+  if (role !== "superadmin" && role !== "owner") {
+    if (!p.createBill) {
+      document.getElementById("navItemCreateBill")?.remove();
+      document.getElementById("tqQuickBill")?.remove();
+      document.getElementById("ovBtnNewBill")?.remove();
+      document.getElementById("dockNewBill")?.remove();
+    }
+    if (!p.allBills) {
+      document.getElementById("navItemAllBills")?.remove();
+      document.getElementById("ovRecentBillsCard")?.remove();
+      document.getElementById("ovBtnExport")?.remove();
+      document.getElementById("dockAllBills")?.remove();
+    }
+    if (!p.repairs) {
+      document.getElementById("navItemRepairs")?.remove();
+      document.getElementById("tqWorkshop")?.remove();
+    }
+    if (!p.stock) {
+      document.getElementById("navItemStock")?.remove();
+      document.getElementById("tqLowStock")?.remove();
+    }
+    if (!p.due) {
+      document.getElementById("navItemDue")?.remove();
+      document.getElementById("cardStatDue")?.remove();
+      document.getElementById("ovTopDuesCard")?.remove();
+      document.getElementById("dockDue")?.remove();
+    }
+    if (!p.analytics) {
+      document.getElementById("navItemAnalytics")?.remove();
+      document.getElementById("cardStatToday")?.remove();
+      document.getElementById("cardStatMonth")?.remove();
+      document.getElementById("cardStatCashUpi")?.remove();
+    }
   }
 
   if (role === "superadmin") {
@@ -391,16 +490,16 @@ function initDashboard() {
     document.getElementById("roleBadge").innerText = `🛡️ ${activeUser ? activeUser.displayName : "Super Admin"}`;
     renderSuperAdminPanel();
   } else {
-    document.getElementById("roleBadge").innerText = `👤 ${activeUser ? activeUser.displayName : "Shop Owner"}`;
+    document.getElementById("roleBadge").innerText = `👤 ${activeUser ? activeUser.displayName : "Staff"}`;
   }
 
   if (getDB("scw_stock", null) === null) {
     setDB("scw_stock", [
-      { id: 1, name: "Laptop General Service & Cleaning", rate: 300, warranty: "No Warranty" },
-      { id: 2, name: "Windows 10/11 Installation + Software", rate: 400, warranty: "No Warranty" },
-      { id: 3, name: "256GB NVMe / SATA SSD Upgrade", rate: 2200, warranty: "3 Years" },
-      { id: 4, name: "CCTV 2MP HD Bullet/Dome Camera", rate: 1450, warranty: "2 Years" },
-      { id: 5, name: "4 Channel DVR Setup + Installation", rate: 3500, warranty: "2 Years" }
+      { id: 1, name: "Laptop General Service & Cleaning", rate: 300, qty: 50, warranty: "No Warranty" },
+      { id: 2, name: "Windows 10/11 Installation + Software", rate: 400, qty: 50, warranty: "No Warranty" },
+      { id: 3, name: "256GB NVMe / SATA SSD Upgrade", rate: 2200, qty: 6, warranty: "3 Years" },
+      { id: 4, name: "CCTV 2MP HD Bullet/Dome Camera", rate: 1450, qty: 12, warranty: "2 Years" },
+      { id: 5, name: "4 Channel DVR Setup + Installation", rate: 3500, qty: 4, warranty: "2 Years" }
     ]);
   }
 
@@ -417,11 +516,10 @@ function updateNextBillNo() {
   const bills = getDB("scw_bills", []);
   const branding = getInvoiceBranding();
   const startNo = Number(branding.startBillNo) || 1001;
-  const nextNum = startNo + bills.length;
-  document.getElementById("prevBillNo").innerText = "SCW-" + nextNum;
+  document.getElementById("prevBillNo").innerText = "SCW-" + (startNo + bills.length);
 }
 
-// ==================== 8. A4 BILLING LOGIC ====================
+// ==================== 8. A4 BILLING + AUTO STOCK DEDUCTION ====================
 function handleMobileLookup() {
   const rawPhone = document.getElementById("custPhone").value.replace(/\D/g, "");
   const hint = document.getElementById("custLookupHint");
@@ -456,7 +554,7 @@ function populateStockDatalist() {
   const stock = getDB("scw_stock", []);
   const dl = document.getElementById("stockSuggestionsDatalist");
   if (!dl) return;
-  dl.innerHTML = stock.map(item => `<option value="${item.name}">₹${item.rate} (${item.warranty})</option>`).join("");
+  dl.innerHTML = stock.map(item => `<option value="${item.name}">₹${item.rate} | Stock: ${item.qty ?? 10}</option>`).join("");
 }
 
 function handleItemNameInput(inputEl) {
@@ -474,14 +572,20 @@ function handleItemNameInput(inputEl) {
   updateBillPreview();
 }
 
-function syncItemsToStockList(itemsList) {
+function syncItemsAndDeductStock(itemsList, isNewBill) {
   const stock = getDB("scw_stock", []);
   let updated = false;
   itemsList.forEach(it => {
     const cleanName = (it.desc || "").trim();
     if (!cleanName || cleanName.startsWith("Item ")) return;
-    if (!stock.some(s => s.name.toLowerCase() === cleanName.toLowerCase())) {
-      stock.push({ id: Date.now() + Math.random(), name: cleanName, rate: Number(it.rate) || 0, warranty: it.warranty || "No Warranty" });
+    const idx = stock.findIndex(s => s.name.toLowerCase() === cleanName.toLowerCase());
+    if (idx >= 0) {
+      if (isNewBill && typeof stock[idx].qty === "number") {
+        stock[idx].qty = Math.max(0, stock[idx].qty - (Number(it.qty) || 1));
+        updated = true;
+      }
+    } else {
+      stock.push({ id: Date.now() + Math.random(), name: cleanName, rate: Number(it.rate) || 0, qty: 10, warranty: it.warranty || "No Warranty" });
       updated = true;
     }
   });
@@ -599,10 +703,12 @@ function persistCurrentBill() {
   const billData = updateBillPreview();
   if (!billData.custName) { alert("कृपया ग्राहक का नाम जरूर लिखें!"); return null; }
   saveCustomerPermanently(billData.custName, billData.custPhone, billData.custAddress);
-  syncItemsToStockList(billData.items);
 
   const bills = getDB("scw_bills", []);
   const existingIndex = bills.findIndex(b => b.billNo === billData.billNo);
+  const isNew = existingIndex < 0;
+  syncItemsAndDeductStock(billData.items, isNew);
+
   if (existingIndex >= 0) bills[existingIndex] = billData;
   else bills.unshift(billData);
   setDB("scw_bills", bills);
@@ -666,7 +772,7 @@ async function sendPdfOnWhatsApp() {
   document.body.removeChild(dlLink);
 
   const waNumber = phone.length === 10 ? "91" + phone : phone;
-  window.open(`[https://wa.me/$](https://wa.me/$){waNumber}?text=${encodeURIComponent(`नमस्ते *${billData.custName}* जी, SANDEEP COMPUTER WORLD से आपका A4 PDF बिल (${billData.billNo}) नीचे संलग्न किया जा रहा है।`)}`, "_blank");
+  window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(`नमस्ते *${billData.custName}* जी, SANDEEP COMPUTER WORLD से आपका A4 PDF बिल (${billData.billNo}) नीचे संलग्न किया जा रहा है।`)}`, "_blank");
   updateNextBillNo();
 }
 
@@ -679,11 +785,224 @@ function sendTextDetailsOnWhatsApp() {
   const itemsText = billData.items.map((it, i) => `${i + 1}. ${it.desc} (${it.qty} x ₹${it.rate}) = ₹${it.amount.toFixed(2)}`).join("\n");
   const waNumber = phone.length === 10 ? "91" + phone : phone;
   const msg = `*SANDEEP COMPUTER WORLD*\n📍 जीयनपुर, आज़मगढ़ | 📞 7388245758\n--------------------------\n🧾 *Bill No:* ${billData.billNo}\n📅 *Date:* ${billData.date}\n👤 *Customer:* ${billData.custName}\n--------------------------\n*विवरण:*\n${itemsText}\n--------------------------\n💰 *Grand Total:* ₹${billData.grandTotal.toFixed(2)}\n💳 *Payment:* ${billData.payMode} (${billData.payStatus})\n--------------------------\nधन्यवाद! प्रो. संदीप यादव`;
-  window.open(`[https://wa.me/$](https://wa.me/$){waNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+  window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, "_blank");
   updateNextBillNo();
 }
 
-// ==================== 9. SUPER ADMIN MASTER PANEL FUNCTIONS ====================
+// ==================== 9. FULL BI ANALYTICS + EXPENSE & NET PROFIT STUDIO ====================
+function addShopExpense(e) {
+  e.preventDefault();
+  const exps = getDB("scw_expenses", []);
+  exps.unshift({
+    id: Date.now(),
+    date: new Date().toISOString().slice(0, 10),
+    title: document.getElementById("expTitle").value.trim(),
+    cat: document.getElementById("expCat").value,
+    amount: parseFloat(document.getElementById("expAmount").value) || 0
+  });
+  setDB("scw_expenses", exps);
+  e.target.reset();
+  renderBusinessAnalytics();
+}
+
+function deleteShopExpense(id) {
+  setDB("scw_expenses", getDB("scw_expenses", []).filter(x => x.id !== id));
+  renderBusinessAnalytics();
+}
+
+function renderBusinessAnalytics() {
+  const allBills = getDB("scw_bills", []);
+  const allExps = getDB("scw_expenses", []);
+  const range = document.getElementById("anaRangeFilter")?.value || "ALL";
+  const today = new Date().toISOString().slice(0, 10);
+  const thisMonth = today.slice(0, 7);
+
+  const filterByRange = (arr) => {
+    if (range === "MONTH") return arr.filter(x => (x.date || "").startsWith(thisMonth));
+    if (range === "7DAYS") {
+      const d7 = new Date(); d7.setDate(d7.getDate() - 7);
+      const iso7 = d7.toISOString().slice(0, 10);
+      return arr.filter(x => (x.date || "") >= iso7);
+    }
+    return arr;
+  };
+
+  const bills = filterByRange(allBills);
+  const exps = filterByRange(allExps);
+
+  const totalRev = bills.reduce((s, b) => s + Number(b.grandTotal || 0), 0);
+  const totalExp = exps.reduce((s, x) => s + Number(x.amount || 0), 0);
+  const netProfit = totalRev - totalExp;
+  const totalPaid = bills.reduce((s, b) => s + Number(b.paidAmount || 0), 0);
+  const avgBill = bills.length ? totalRev / bills.length : 0;
+  const collectionRate = totalRev > 0 ? Math.round((totalPaid / totalRev) * 100) : 100;
+
+  const prevDate = new Date(); prevDate.setMonth(prevDate.getMonth() - 1);
+  const lastMonth = prevDate.toISOString().slice(0, 7);
+  const thisMRev = allBills.filter(b => (b.date || "").startsWith(thisMonth)).reduce((s, b) => s + Number(b.grandTotal || 0), 0);
+  const lastMRev = allBills.filter(b => (b.date || "").startsWith(lastMonth)).reduce((s, b) => s + Number(b.grandTotal || 0), 0);
+  const growthPct = lastMRev > 0 ? Math.round(((thisMRev - lastMRev) / lastMRev) * 100) : (thisMRev > 0 ? 100 : 0);
+
+  if (document.getElementById("anaTotalRev")) document.getElementById("anaTotalRev").innerText = "₹" + totalRev.toFixed(2);
+  if (document.getElementById("anaMonthlyGrowthText")) document.getElementById("anaMonthlyGrowthText").innerText = `${growthPct >= 0 ? "📈 +" : "📉 "}${growthPct}% vs Last Month`;
+  if (document.getElementById("anaTotalExpense")) document.getElementById("anaTotalExpense").innerText = "₹" + totalExp.toFixed(2);
+  if (document.getElementById("anaNetProfit")) {
+    const npEl = document.getElementById("anaNetProfit");
+    npEl.innerText = "₹" + netProfit.toFixed(2);
+    npEl.style.color = netProfit >= 0 ? "#16a34a" : "#dc2626";
+  }
+  if (document.getElementById("anaCollectionRate")) document.getElementById("anaCollectionRate").innerText = collectionRate + "%";
+  if (document.getElementById("anaAvgBill")) document.getElementById("anaAvgBill").innerText = "Avg Bill: ₹" + avgBill.toFixed(0);
+
+  const profitBox = document.getElementById("anaProfitBarChart");
+  if (profitBox) {
+    const maxVal = Math.max(totalRev, totalExp, Math.abs(netProfit), 1);
+    const bars = [
+      { label: "💵 कुल बिक्री (Gross Sales)", val: totalRev, color: "#2563eb" },
+      { label: "📤 कुल खर्च (Total Expenses)", val: totalExp, color: "#dc2626" },
+      { label: "🏆 शुद्ध मुनाफा (Net Profit)", val: Math.max(0, netProfit), color: "#16a34a" }
+    ];
+    profitBox.innerHTML = bars.map(b => `
+      <div style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:4px;"><strong>${b.label}</strong><span>₹${b.val.toFixed(2)}</span></div>
+        <div style="background:rgba(148,163,184,0.2);height:14px;border-radius:8px;overflow:hidden;"><div style="width:${Math.round((b.val / maxVal) * 100)}%;background:${b.color};height:100%;"></div></div>
+      </div>
+    `).join("");
+  }
+
+  const catBox = document.getElementById("anaCategoryChart");
+  if (catBox) {
+    let cctv = 0, repair = 0, hardware = 0;
+    bills.forEach(b => (b.items || []).forEach(it => {
+      const d = (it.desc || "").toLowerCase();
+      const amt = Number(it.amount || 0);
+      if (d.includes("cctv") || d.includes("dvr") || d.includes("camera")) cctv += amt;
+      else if (d.includes("repair") || d.includes("service") || d.includes("windows")) repair += amt;
+      else hardware += amt;
+    }));
+    const base = Math.max(cctv + repair + hardware, 1);
+    const cats = [
+      { name: "📹 CCTV & Security", val: cctv, color: "#f59e0b" },
+      { name: "🔧 Laptop / PC Repair", val: repair, color: "#0891b2" },
+      { name: "💾 Hardware / SSD / Parts", val: hardware, color: "#7c3aed" }
+    ];
+    catBox.innerHTML = cats.map(c => {
+      const pct = (cctv + repair + hardware) > 0 ? Math.round((c.val / base) * 100) : 0;
+      return `<div style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:4px;"><strong>${c.name}</strong><span>₹${c.val.toFixed(2)} (${pct}%)</span></div><div style="background:rgba(148,163,184,0.2);height:14px;border-radius:8px;overflow:hidden;"><div style="width:${pct}%;background:${c.color};height:100%;"></div></div></div>`;
+    }).join("");
+  }
+
+  const weekBox = document.getElementById("anaWeeklyPeakChart");
+  if (weekBox) {
+    const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const sums = [0, 0, 0, 0, 0, 0, 0];
+    bills.forEach(b => {
+      if (b.date) {
+        const dow = new Date(b.date).getDay();
+        if (!isNaN(dow)) sums[dow] += Number(b.grandTotal || 0);
+      }
+    });
+    const maxD = Math.max(...sums, 1);
+    weekBox.innerHTML = `<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:145px;padding-top:10px;">
+      ${dayNames.map((dn, i) => {
+        const h = Math.max(8, Math.round((sums[i] / maxD) * 110));
+        return `<div style="text-align:center;">
+          <small style="font-size:0.7rem;display:block;margin-bottom:3px;">₹${Math.round(sums[i])}</small>
+          <div style="height:${h}px;background:var(--primary);border-radius:6px 6px 0 0;margin:0 auto;width:75%;"></div>
+          <strong style="font-size:0.78rem;">${dn}</strong>
+        </div>`;
+      }).join("")}
+    </div>`;
+  }
+
+  const agingBox = document.getElementById("anaDueAgingChart");
+  if (agingBox) {
+    let d0_7 = 0, d8_30 = 0, d30plus = 0;
+    const nowMs = Date.now();
+    allBills.filter(b => Number(b.dueAmount) > 0).forEach(b => {
+      const diffDays = Math.floor((nowMs - new Date(b.date).getTime()) / (1000 * 60 * 60 * 24));
+      const due = Number(b.dueAmount || 0);
+      if (diffDays <= 7) d0_7 += due;
+      else if (diffDays <= 30) d8_30 += due;
+      else d30plus += due;
+    });
+    const maxA = Math.max(d0_7 + d8_30 + d30plus, 1);
+    const ag = [
+      { label: "🟢 0–7 दिन का नया उधार", val: d0_7, color: "#16a34a" },
+      { label: "🟡 8–30 दिन पुराना उधार", val: d8_30, color: "#eab308" },
+      { label: "🔴 30+ दिन से अटका उधार", val: d30plus, color: "#dc2626" }
+    ];
+    agingBox.innerHTML = ag.map(a => `<div style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:4px;"><strong>${a.label}</strong><span>₹${a.val.toFixed(2)}</span></div><div style="background:rgba(148,163,184,0.2);height:13px;border-radius:8px;overflow:hidden;"><div style="width:${Math.round((a.val / maxA) * 100)}%;background:${a.color};height:100%;"></div></div></div>`).join("");
+  }
+
+  const payBox = document.getElementById("anaPayModeChart");
+  if (payBox) {
+    const cashSum = bills.filter(b => b.payMode === "Cash").reduce((s, b) => s + Number(b.grandTotal || 0), 0);
+    const upiSum = bills.filter(b => (b.payMode || "").includes("UPI")).reduce((s, b) => s + Number(b.grandTotal || 0), 0);
+    const bankSum = bills.filter(b => (b.payMode || "").includes("Bank")).reduce((s, b) => s + Number(b.grandTotal || 0), 0);
+    const base = Math.max(totalRev, 1);
+    const modes = [{ name: "💵 Cash", val: cashSum, color: "#16a34a" }, { name: "📱 UPI", val: upiSum, color: "#0891b2" }, { name: "🏦 Bank/Card", val: bankSum, color: "#eab308" }];
+    payBox.innerHTML = modes.map(m => {
+      const pct = totalRev > 0 ? Math.round((m.val / base) * 100) : 0;
+      return `<div style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;font-size:0.88rem;"><strong>${m.name}</strong><span>₹${m.val.toFixed(2)} (${pct}%)</span></div><div style="background:rgba(148,163,184,0.2);height:13px;border-radius:6px;overflow:hidden;"><div style="width:${pct}%;background:${m.color};height:100%;"></div></div></div>`;
+    }).join("");
+  }
+
+  const expBody = document.getElementById("expensesListBody");
+  if (expBody) {
+    expBody.innerHTML = exps.length ? exps.map(x => `
+      <tr>
+        <td>${x.date}</td>
+        <td><strong>${x.title}</strong></td>
+        <td><small>${x.cat}</small></td>
+        <td style="color:#dc2626; font-weight:700;">₹${Number(x.amount).toFixed(2)}</td>
+        <td><button class="btn btn-danger btn-sm" onclick="deleteShopExpense(${x.id})">✕</button></td>
+      </tr>
+    `).join("") : `<tr><td colspan="5" style="text-align:center;">कोई खर्च दर्ज नहीं है।</td></tr>`;
+  }
+}
+
+function exportAnalyticsReport() {
+  const bills = getDB("scw_bills", []);
+  exportTableToExcel("SCW_BI_Analytics", ["Date", "Bill No", "Customer", "Payment", "Status", "Total", "Paid", "Due"], bills.map(b => [b.date, b.billNo, b.custName, b.payMode, b.payStatus, b.grandTotal, b.paidAmount, b.dueAmount]));
+}
+
+// ==================== 10. AMC / 6-MONTH & 1-YEAR SERVICE REMINDERS ====================
+function getEligibleAmcReminders() {
+  const bills = getDB("scw_bills", []);
+  const nowMs = Date.now();
+  return bills.map(b => {
+    const days = Math.floor((nowMs - new Date(b.date).getTime()) / (1000 * 60 * 60 * 24));
+    return { ...b, daysPassed: isNaN(days) ? 0 : days };
+  }).filter(b => b.daysPassed >= 170);
+}
+
+function renderAmcReminders() {
+  const list = getEligibleAmcReminders();
+  const tbody = document.getElementById("amcRemindersBody");
+  if (!tbody) return;
+  tbody.innerHTML = list.length ? list.map(b => `
+    <tr>
+      <td><strong>${b.billNo}</strong><br><small>${b.date}</small></td>
+      <td><strong>${b.custName}</strong><br><small>${b.custPhone || "-"}</small></td>
+      <td><small>${(b.items || []).map(i => i.desc).join(", ")}</small></td>
+      <td><span class="status-pill pill-due">${b.daysPassed} Days Ago</span></td>
+      <td><button class="btn btn-whatsapp btn-sm" onclick="sendAmcWhatsApp('${b.billNo}')">📲 Send Service Reminder</button></td>
+    </tr>
+  `).join("") : `<tr><td colspan="5" style="text-align:center;">अभी 6 महीने या 1 साल पुराना कोई सर्विस फॉलो-अप पेंडिंग नहीं है।</td></tr>`;
+}
+
+function sendAmcWhatsApp(billNo) {
+  const b = getDB("scw_bills", []).find(x => x.billNo === billNo);
+  if (!b) return;
+  const phone = (b.custPhone || "").replace(/\D/g, "");
+  if (phone.length < 10) { alert("⚠️ ग्राहक का 10 अंकों का मोबाइल नंबर उपलब्ध नहीं है!"); return; }
+  const waNumber = phone.length === 10 ? "91" + phone : phone;
+  const msg = `*SANDEEP COMPUTER WORLD* (जीयनपुर, आज़मगढ़)\n\nनमस्ते *${b.custName}* जी,\nआपके लैपटॉप / CCTV सिस्टम की नियमित सर्विस (AMC Checkup) का समय हो गया है ताकि आपकी मशीन व कैमरे बिना रुकावट बेहतरीन काम करते रहें।\n\nसर्विस बुक करने के लिए कॉल या मैसेज करें: *7388245758*\nधन्यवाद! - *प्रो. संदीप यादव*`;
+  window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+// ==================== 11. SUPER ADMIN MASTER PANEL FUNCTIONS ====================
 function renderSuperAdminPanel() {
   const socials = getSocialConfig();
   if (document.getElementById("adminOfferActive")) document.getElementById("adminOfferActive").checked = !!socials.offerActive;
@@ -708,29 +1027,27 @@ function renderSuperAdminPanel() {
 
 function saveSocialLinks(e) {
   e.preventDefault();
-  const cfg = {
+  localStorage.setItem("scw_social_links", JSON.stringify({
     offerActive: document.getElementById("adminOfferActive").checked,
     offerText: document.getElementById("adminOfferText").value.trim(),
     gmapsUrl: document.getElementById("adminGmapsUrl").value.trim(),
     greviewUrl: document.getElementById("adminGreviewUrl").value.trim(),
     facebook: document.getElementById("adminFbUrl").value.trim(),
     instagram: document.getElementById("adminIgUrl").value.trim()
-  };
-  localStorage.setItem("scw_social_links", JSON.stringify(cfg));
+  }));
   alert("✅ Live Offer Banner, Google Maps और सोशल लिंक अपडेट हो गए हैं!");
 }
 
 function saveInvoiceBranding(e) {
   e.preventDefault();
-  const br = {
+  localStorage.setItem("scw_invoice_branding", JSON.stringify({
     shopName: document.getElementById("brandShopName").value.trim(),
     startBillNo: parseInt(document.getElementById("brandStartBillNo").value, 10) || 1001,
     tagline: document.getElementById("brandTagline").value.trim(),
     addressLine: document.getElementById("brandAddressLine").value.trim(),
     defaultGstin: document.getElementById("adminDefaultGstin").value.trim(),
     terms: document.getElementById("brandTerms").value.trim()
-  };
-  localStorage.setItem("scw_invoice_branding", JSON.stringify(br));
+  }));
   applyInvoiceBrandingToPreview();
   updateNextBillNo();
   alert("✅ A4 Invoice ब्रांडिंग, बिल नंबर और नियम-शर्तें अपडेट हो गई हैं!");
@@ -752,16 +1069,14 @@ function addPublicReview(e) {
 }
 
 function deletePublicReview(id) {
-  let reviews = getPublicReviews().filter(r => r.id !== id);
-  localStorage.setItem("scw_public_reviews", JSON.stringify(reviews));
+  localStorage.setItem("scw_public_reviews", JSON.stringify(getPublicReviews().filter(r => r.id !== id)));
   renderAdminReviewsList();
 }
 
 function renderAdminReviewsList() {
   const box = document.getElementById("adminReviewsList");
   if (!box) return;
-  const reviews = getPublicReviews();
-  box.innerHTML = reviews.map(r => `
+  box.innerHTML = getPublicReviews().map(r => `
     <div style="display:flex; justify-content:space-between; align-items:center; padding:6px; border-bottom:1px solid var(--border);">
       <div><strong>${r.title}</strong> (${r.author})</div>
       <button class="btn btn-danger btn-sm" onclick="deletePublicReview(${r.id})">✕</button>
@@ -775,14 +1090,22 @@ function createNewUserAccount(e) {
   const username = document.getElementById("newUsername").value.trim().toLowerCase();
   const password = document.getElementById("newPassword").value.trim();
   const role = document.getElementById("newUserRole").value;
+  const perms = {
+    createBill: document.getElementById("permCreateBill").checked,
+    allBills: document.getElementById("permAllBills").checked,
+    repairs: document.getElementById("permRepairs").checked,
+    stock: document.getElementById("permStock").checked,
+    due: document.getElementById("permDue").checked,
+    analytics: document.getElementById("permAnalytics").checked
+  };
 
   const users = getSystemUsers();
   if (users.some(u => u.username.toLowerCase() === username)) { alert("⚠️ यह Username पहले से मौजूद है!"); return; }
-  users.push({ id: "usr_" + Date.now(), displayName, username, password, role });
+  users.push({ id: "usr_" + Date.now(), displayName, username, password, role, perms });
   localStorage.setItem("scw_system_users", JSON.stringify(users));
   e.target.reset();
   renderSuperAdminUsers();
-  alert(`✅ नया यूज़र "${displayName}" बना दिया गया है!`);
+  alert(`✅ नया यूज़र "${displayName}" कस्टम परमिशन के साथ बना दिया गया है!`);
 }
 
 function resetUserPassword(id) {
@@ -802,16 +1125,14 @@ function deleteSystemUser(id) {
   let users = getSystemUsers();
   if (users.length <= 1) { alert("⚠️ कम से कम एक एडमिन अकाउंट होना अनिवार्य है!"); return; }
   if (!confirm("क्या आप इस यूज़र को हटाना चाहते हैं?")) return;
-  users = users.filter(u => u.id !== id);
-  localStorage.setItem("scw_system_users", JSON.stringify(users));
+  localStorage.setItem("scw_system_users", JSON.stringify(users.filter(u => u.id !== id)));
   renderSuperAdminUsers();
 }
 
 function renderSuperAdminUsers() {
   const tbody = document.getElementById("superAdminUsersBody");
   if (!tbody) return;
-  const users = getSystemUsers();
-  tbody.innerHTML = users.map((u, idx) => `
+  tbody.innerHTML = getSystemUsers().map((u, idx) => `
     <tr>
       <td>${idx + 1}</td>
       <td><strong>${u.displayName}</strong></td>
@@ -835,25 +1156,18 @@ function renderFailedLoginsTable() {
 
 function cleanupDatabase(type) {
   if (!confirm("⚠️ चेतावनी: क्या आप वाकई यह डेटा स्थायी रूप से हटाना चाहते हैं?")) return;
-  if (type === "bills") {
-    localStorage.removeItem("scw_bills");
-    refreshOverviewStats();
-    updateNextBillNo();
-    alert("✅ सभी बिल साफ़ कर दिए गए हैं।");
-  } else if (type === "logs") {
-    localStorage.removeItem("scw_login_logs");
-    localStorage.removeItem("scw_failed_logins");
-    renderFailedLoginsTable();
-    alert("✅ सभी ऑडिट और सिक्योरिटी लॉग्स साफ़ कर दिए गए हैं।");
-  }
+  if (type === "bills") { localStorage.removeItem("scw_bills"); refreshOverviewStats(); updateNextBillNo(); alert("✅ सभी बिल साफ़ कर दिए गए हैं।"); }
+  else if (type === "expenses") { localStorage.removeItem("scw_expenses"); renderBusinessAnalytics(); alert("✅ सभी खर्च साफ़ कर दिए गए हैं।"); }
+  else if (type === "logs") { localStorage.removeItem("scw_login_logs"); localStorage.removeItem("scw_failed_logins"); renderFailedLoginsTable(); alert("✅ सभी सिक्योरिटी लॉग्स साफ़ कर दिए गए हैं।"); }
 }
 
 function exportFullSystemBackup() {
   const backup = {
     exportedAt: new Date().toISOString(),
-    look: localStorage.getItem("scw_global_look") || "carbon",
+    look: localStorage.getItem("scw_global_look") || "crimson",
     users: getSystemUsers(),
     bills: getDB("scw_bills", []),
+    expenses: getDB("scw_expenses", []),
     customers: getDB("scw_customers", []),
     repairs: getDB("scw_repairs", []),
     stock: getDB("scw_stock", []),
@@ -877,6 +1191,7 @@ function restoreSystemBackup(event) {
       const data = JSON.parse(e.target.result);
       if (data.users) localStorage.setItem("scw_system_users", JSON.stringify(data.users));
       if (data.bills) setDB("scw_bills", data.bills);
+      if (data.expenses) setDB("scw_expenses", data.expenses);
       if (data.customers) setDB("scw_customers", data.customers);
       if (data.repairs) setDB("scw_repairs", data.repairs);
       if (data.stock) setDB("scw_stock", data.stock);
@@ -892,71 +1207,7 @@ function restoreSystemBackup(event) {
   reader.readAsText(file);
 }
 
-// ==================== 10. ANALYTICS, BILLS, CUSTOMERS, REPAIRS, STOCK & DUE ====================
-function renderBusinessAnalytics() {
-  const bills = getDB("scw_bills", []);
-  const logs = getDB("scw_login_logs", []);
-  const totalRev = bills.reduce((s, b) => s + Number(b.grandTotal || 0), 0);
-  const totalPaid = bills.reduce((s, b) => s + Number(b.paidAmount || 0), 0);
-  const totalGst = bills.reduce((s, b) => s + Number(b.gstAmount || 0), 0);
-  const avgBill = bills.length ? totalRev / bills.length : 0;
-  const collectionRate = totalRev > 0 ? Math.round((totalPaid / totalRev) * 100) : 100;
-
-  if (document.getElementById("anaTotalRev")) document.getElementById("anaTotalRev").innerText = "₹" + totalRev.toFixed(2);
-  if (document.getElementById("anaAvgBill")) document.getElementById("anaAvgBill").innerText = "₹" + avgBill.toFixed(2);
-  if (document.getElementById("anaCollectionRate")) document.getElementById("anaCollectionRate").innerText = collectionRate + "%";
-  if (document.getElementById("anaTotalGst")) document.getElementById("anaTotalGst").innerText = "₹" + totalGst.toFixed(2);
-
-  const chartBox = document.getElementById("ana7DaysChart");
-  if (chartBox) {
-    const days = [];
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date(); d.setDate(d.getDate() - i);
-      const iso = d.toISOString().slice(0, 10);
-      days.push({ label: iso.slice(5), sales: bills.filter(b => b.date === iso).reduce((s, b) => s + Number(b.grandTotal || 0), 0) });
-    }
-    const maxSale = Math.max(...days.map(x => x.sales), 1);
-    chartBox.innerHTML = days.map(d => `<div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:0.85rem;"><strong>${d.label}</strong><span>₹${d.sales.toFixed(2)}</span></div><div style="background:rgba(148,163,184,0.2);height:11px;border-radius:6px;overflow:hidden;"><div style="width:${Math.round((d.sales / maxSale) * 100)}%;background:var(--primary);height:100%;"></div></div></div>`).join("");
-  }
-
-  const payBox = document.getElementById("anaPayModeChart");
-  if (payBox) {
-    const cashSum = bills.filter(b => b.payMode === "Cash").reduce((s, b) => s + Number(b.grandTotal || 0), 0);
-    const upiSum = bills.filter(b => (b.payMode || "").includes("UPI")).reduce((s, b) => s + Number(b.grandTotal || 0), 0);
-    const bankSum = bills.filter(b => (b.payMode || "").includes("Bank")).reduce((s, b) => s + Number(b.grandTotal || 0), 0);
-    const base = Math.max(totalRev, 1);
-    const modes = [{ name: "💵 Cash", val: cashSum, color: "#16a34a" }, { name: "📱 UPI", val: upiSum, color: "#0891b2" }, { name: "🏦 Bank/Card", val: bankSum, color: "#eab308" }];
-    payBox.innerHTML = modes.map(m => {
-      const pct = totalRev > 0 ? Math.round((m.val / base) * 100) : 0;
-      return `<div style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;font-size:0.88rem;"><strong>${m.name}</strong><span>₹${m.val.toFixed(2)} (${pct}%)</span></div><div style="background:rgba(148,163,184,0.2);height:13px;border-radius:6px;overflow:hidden;"><div style="width:${pct}%;background:${m.color};height:100%;"></div></div></div>`;
-    }).join("");
-  }
-
-  const itemMap = {};
-  bills.forEach(b => (b.items || []).forEach(it => {
-    const k = it.desc || "Service";
-    if (!itemMap[k]) itemMap[k] = { qty: 0, rev: 0 };
-    itemMap[k].qty += Number(it.qty || 0);
-    itemMap[k].rev += Number(it.amount || 0);
-  }));
-  const topItems = Object.entries(itemMap).sort((a, b) => b[1].rev - a[1].rev).slice(0, 5);
-  const topBody = document.getElementById("anaTopItemsBody");
-  if (topBody) topBody.innerHTML = topItems.length ? topItems.map(([name, st], idx) => `<tr><td>${idx + 1}</td><td><strong>${name}</strong></td><td>${st.qty}</td><td>₹${st.rev.toFixed(2)}</td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;">पर्याप्त डेटा नहीं।</td></tr>`;
-
-  const logsBody = document.getElementById("anaLoginLogsBody");
-  if (logsBody) logsBody.innerHTML = logs.length ? logs.map(l => `<tr><td><small>${l.time}</small></td><td><strong>${l.displayName}</strong></td><td><span class="status-pill pill-paid">${l.role}</span></td></tr>`).join("") : `<tr><td colspan="3" style="text-align:center;">कोई रिकॉर्ड नहीं।</td></tr>`;
-}
-
-function exportAnalyticsReport() {
-  const bills = getDB("scw_bills", []);
-  exportTableToExcel("SCW_Analytics", ["Date", "Bill No", "Customer", "Payment", "Status", "Total", "Paid", "Due"], bills.map(b => [b.date, b.billNo, b.custName, b.payMode, b.payStatus, b.grandTotal, b.paidAmount, b.dueAmount]));
-}
-
-function exportLogsExcel() {
-  const logs = getDB("scw_login_logs", []);
-  exportTableToExcel("SCW_Login_Logs", ["Date & Time", "Display Name", "Username", "Role"], logs.map(l => [l.time, l.displayName, l.username, l.role]));
-}
-
+// ==================== 12. BILLS, CUSTOMERS, REPAIRS, STOCK & DUE TABLES ====================
 function setBillDatePreset(preset) {
   const fromEl = document.getElementById("filterFromDate");
   const toEl = document.getElementById("filterToDate");
@@ -982,11 +1233,6 @@ function renderBillsTable() {
     const matchStatus = statusFilter === "ALL" || (statusFilter === "DUE" && isDue) || (statusFilter === "PAID" && !isDue);
     return matchText && matchFrom && matchTo && matchStatus;
   });
-
-  if (document.getElementById("filtBillCount")) document.getElementById("filtBillCount").innerText = filtered.length;
-  if (document.getElementById("filtBillTotal")) document.getElementById("filtBillTotal").innerText = "₹" + filtered.reduce((s, b) => s + Number(b.grandTotal || 0), 0).toFixed(2);
-  if (document.getElementById("filtBillPaid")) document.getElementById("filtBillPaid").innerText = "₹" + filtered.reduce((s, b) => s + Number(b.paidAmount || 0), 0).toFixed(2);
-  if (document.getElementById("filtBillDue")) document.getElementById("filtBillDue").innerText = "₹" + filtered.reduce((s, b) => s + Number(b.dueAmount || 0), 0).toFixed(2);
 
   const tbody = document.getElementById("allBillsBody");
   if (!tbody) return;
@@ -1095,13 +1341,20 @@ function saveStockItem(e) {
   e.preventDefault();
   const stock = getDB("scw_stock", []);
   const editIdx = parseInt(document.getElementById("stkEditIndex").value, 10);
-  const itemObj = { id: editIdx >= 0 && stock[editIdx] ? stock[editIdx].id : Date.now(), name: document.getElementById("stkName").value.trim(), rate: parseFloat(document.getElementById("stkRate").value) || 0, warranty: document.getElementById("stkWarranty").value.trim() || "No Warranty" };
+  const itemObj = {
+    id: editIdx >= 0 && stock[editIdx] ? stock[editIdx].id : Date.now(),
+    name: document.getElementById("stkName").value.trim(),
+    rate: parseFloat(document.getElementById("stkRate").value) || 0,
+    qty: parseInt(document.getElementById("stkQty").value, 10) || 0,
+    warranty: document.getElementById("stkWarranty").value.trim() || "No Warranty"
+  };
   if (editIdx >= 0 && stock[editIdx]) stock[editIdx] = itemObj;
   else stock.push(itemObj);
   setDB("scw_stock", stock);
   cancelStockEdit();
   renderStockTable();
   populateStockDatalist();
+  refreshOverviewStats();
 }
 
 function editStockItem(idx) {
@@ -1110,6 +1363,7 @@ function editStockItem(idx) {
   document.getElementById("stkEditIndex").value = idx;
   document.getElementById("stkName").value = item.name;
   document.getElementById("stkRate").value = item.rate;
+  document.getElementById("stkQty").value = item.qty ?? 10;
   document.getElementById("stkWarranty").value = item.warranty;
   document.getElementById("stkSubmitBtn").innerText = "💾 Update";
   document.getElementById("stkCancelEditBtn").style.display = "inline-flex";
@@ -1118,6 +1372,7 @@ function editStockItem(idx) {
 function cancelStockEdit() {
   document.getElementById("stkEditIndex").value = "-1";
   document.getElementById("stockForm")?.reset();
+  if (document.getElementById("stkQty")) document.getElementById("stkQty").value = 10;
   if (document.getElementById("stkSubmitBtn")) document.getElementById("stkSubmitBtn").innerText = "+ जोड़ें";
   if (document.getElementById("stkCancelEditBtn")) document.getElementById("stkCancelEditBtn").style.display = "none";
 }
@@ -1129,15 +1384,21 @@ function deleteStockItem(idx) {
   setDB("scw_stock", stock);
   renderStockTable();
   populateStockDatalist();
+  refreshOverviewStats();
 }
 
 function renderStockTable() {
   const tbody = document.getElementById("stockBody");
-  if (tbody) tbody.innerHTML = getDB("scw_stock", []).map((s, idx) => `<tr><td>${idx + 1}</td><td><strong>${s.name}</strong></td><td>₹${Number(s.rate).toFixed(2)}</td><td>${s.warranty}</td><td style="display:flex;gap:6px;"><button class="btn btn-accent btn-sm" onclick="editStockItem(${idx})">✏️ Edit</button><button class="btn btn-danger btn-sm" onclick="deleteStockItem(${idx})">Delete</button></td></tr>`).join("");
+  if (!tbody) return;
+  tbody.innerHTML = getDB("scw_stock", []).map((s, idx) => {
+    const q = Number(s.qty ?? 10);
+    const qtyBadge = q < 2 ? `<span class="status-pill pill-due">⚠️ ${q} Low Stock</span>` : `<span class="status-pill pill-paid">${q} pcs</span>`;
+    return `<tr><td>${idx + 1}</td><td><strong>${s.name}</strong></td><td>₹${Number(s.rate).toFixed(2)}</td><td>${qtyBadge}</td><td>${s.warranty}</td><td style="display:flex;gap:6px;"><button class="btn btn-accent btn-sm" onclick="editStockItem(${idx})">✏️ Edit</button><button class="btn btn-danger btn-sm" onclick="deleteStockItem(${idx})">Delete</button></td></tr>`;
+  }).join("");
 }
 
 function exportStockExcel() {
-  exportTableToExcel("Stock_Rate_List", ["Item / Service", "Rate", "Warranty"], getDB("scw_stock", []).map(s => [s.name, s.rate, s.warranty]));
+  exportTableToExcel("Stock_Rate_List", ["Item / Service", "Rate", "Available Qty", "Warranty"], getDB("scw_stock", []).map(s => [s.name, s.rate, s.qty ?? 10, s.warranty]));
 }
 
 function sendDueWhatsAppReminder(billNo) {
@@ -1147,7 +1408,7 @@ function sendDueWhatsAppReminder(billNo) {
   if (phone.length < 10) { alert("⚠️ ग्राहक का सही 10 अंकों का मोबाइल नंबर नहीं है!"); return; }
   const waNumber = phone.length === 10 ? "91" + phone : phone;
   const msg = `*SANDEEP COMPUTER WORLD* (जीयनपुर, आज़मगढ़)\n\nनमस्ते *${b.custName}* जी,\nयह आपके बकाया भुगतान (Payment Reminder) के संबंध में विनम्र संदेश है:\n\n🧾 *Bill No:* ${b.billNo}\n📅 *तारीख:* ${b.date}\n💰 *कुल बिल:* ₹${Number(b.grandTotal).toFixed(2)}\n⚠️ *शेष बकाया (Due):* ₹${Number(b.dueAmount).toFixed(2)}\n\nकृपया शीघ्र भुगतान करने का कष्ट करें।\nधन्यवाद! - *संदीप यादव* (7388245758)`;
-  window.open(`[https://wa.me/$](https://wa.me/$){waNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+  window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
 function renderDueTable() {
@@ -1175,8 +1436,9 @@ function exportDueExcel() {
 
 function refreshOverviewStats() {
   const bills = getDB("scw_bills", []);
-  const customers = getDB("scw_customers", []);
   const repairs = getDB("scw_repairs", []);
+  const stock = getDB("scw_stock", []);
+  const amcList = getEligibleAmcReminders();
   const today = new Date().toISOString().slice(0, 10);
   const currentMonth = today.slice(0, 7);
 
@@ -1186,14 +1448,22 @@ function refreshOverviewStats() {
   const totalDue = bills.reduce((sum, b) => sum + Number(b.dueAmount || 0), 0);
   const cashPaid = bills.filter(b => b.payMode === "Cash").reduce((sum, b) => sum + Number(b.paidAmount || 0), 0);
   const upiPaid = bills.filter(b => (b.payMode || "").includes("UPI")).reduce((sum, b) => sum + Number(b.paidAmount || 0), 0);
+  const pendingRep = repairs.filter(r => r.status === "Pending").length;
+  const readyRep = repairs.filter(r => r.status === "Ready").length;
+  const lowStockItems = stock.filter(s => Number(s.qty ?? 10) < 2).length;
 
-  if (document.getElementById("topLiveCounter")) document.getElementById("topLiveCounter").innerText = `🟢 आज के बिल: ${todayBills.length} | आज की बिक्री: ₹${todaySales.toFixed(0)}`;
+  // Update Top Header Live Counter & Quick Tab Badges
+  if (document.getElementById("topLiveCounter")) document.getElementById("topLiveCounter").innerText = `🟢 आज के बिल: ${todayBills.length}`;
+  if (document.getElementById("badgePendingRepairs")) document.getElementById("badgePendingRepairs").innerText = pendingRep;
+  if (document.getElementById("badgeLowStock")) document.getElementById("badgeLowStock").innerText = lowStockItems;
+  if (document.getElementById("badgeServiceDue")) document.getElementById("badgeServiceDue").innerText = amcList.length;
+
   if (document.getElementById("statTodaySales")) document.getElementById("statTodaySales").innerText = "₹" + todaySales.toFixed(2);
   if (document.getElementById("statMonthSales")) document.getElementById("statMonthSales").innerText = "₹" + monthSales.toFixed(2);
   if (document.getElementById("statTotalDue")) document.getElementById("statTotalDue").innerText = "₹" + totalDue.toFixed(2);
   if (document.getElementById("statCashUpi")) document.getElementById("statCashUpi").innerText = `Cash: ₹${cashPaid.toFixed(0)} | UPI: ₹${upiPaid.toFixed(0)}`;
-  if (document.getElementById("statRepairBreakdown")) document.getElementById("statRepairBreakdown").innerText = `Pending: ${repairs.filter(r => r.status === "Pending").length} | Ready: ${repairs.filter(r => r.status === "Ready").length}`;
-  if (document.getElementById("statBillsCustomers")) document.getElementById("statBillsCustomers").innerText = `${bills.length} Bills | ${customers.length} Customers`;
+  if (document.getElementById("statRepairBreakdown")) document.getElementById("statRepairBreakdown").innerText = `Pending: ${pendingRep} | Ready: ${readyRep}`;
+  if (document.getElementById("statLowStockCount")) document.getElementById("statLowStockCount").innerText = `${lowStockItems} Items Low`;
 
   const recentTbody = document.getElementById("overviewRecentBills");
   if (recentTbody) recentTbody.innerHTML = bills.slice(0, 5).length ? bills.slice(0, 5).map(b => `<tr><td><strong>${b.billNo}</strong><br><small>${b.date}</small></td><td>${b.custName}</td><td>₹${Number(b.grandTotal).toFixed(2)}</td><td><button class="btn btn-primary btn-sm" onclick="loadBillForReprint('${b.billNo}')">🖨️ Print</button></td></tr>`).join("") : `<tr><td colspan="4" style="text-align:center;">कोई बिल नहीं।</td></tr>`;
@@ -1208,7 +1478,7 @@ function refreshOverviewStats() {
 // Initialize Everything on DOM Load
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".inject-logo").forEach((el, idx) => { el.innerHTML = generateLogoSVG("logo_" + idx); });
-  applyGlobalLook(localStorage.getItem("scw_global_look") || "carbon");
+  applyGlobalLook(localStorage.getItem("scw_global_look") || "crimson");
   applyTheme(localStorage.getItem("scw_theme") || "light");
   applyLanguage(localStorage.getItem("scw_lang") || "hi");
   renderPublicSiteExtras();
