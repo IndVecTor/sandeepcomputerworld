@@ -8,6 +8,8 @@
 </head>
 <body>
 
+  <div id="liveOfferBanner" class="offer-ticker-bar" style="display: none;"></div>
+
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
@@ -33,7 +35,6 @@
     </div>
   </header>
 
-  <!-- Modern Hero Banner -->
   <section class="hero-modern" style="padding: 3rem 1.25rem 3.5rem;">
     <div class="hero-grid">
       <div>
@@ -45,7 +46,7 @@
         <p data-i18n="contact_sub">किसी भी लैपटॉप रिपेयरिंग, कंप्यूटर सर्विस या CCTV कैमरा इंस्टॉलेशन की बुकिंग के लिए सीधे कॉल करें, WhatsApp करें या Google Maps से हमारी दुकान पर आएं।</p>
         <div class="hero-btns">
           <a href="tel:+917388245758" class="btn btn-accent" data-i18n="btn_call">📞 कॉल करें: 7388245758</a>
-          <a href="https://wa.me/917388245758" target="_blank" class="btn btn-whatsapp" data-i18n="btn_wa">💬 Direct WhatsApp</a>
+          <a href="[https://wa.me/917388245758](https://wa.me/917388245758)" target="_blank" class="btn btn-whatsapp" data-i18n="btn_wa">💬 Direct WhatsApp</a>
         </div>
       </div>
 
@@ -57,55 +58,19 @@
     </div>
   </section>
 
-  <!-- Floating Quick Contact Cards -->
-  <div class="trust-strip">
-    <div class="trust-grid">
-      <div class="trust-item">
-        <div class="trust-icon">📞</div>
-        <div>
-          <strong>Direct Phone</strong>
-          <div style="font-size: 0.85rem;"><a href="tel:+917388245758" style="color: #2563eb; font-weight:700; text-decoration:none;">+91 7388245758</a></div>
-        </div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon">💬</div>
-        <div>
-          <strong>WhatsApp Desk</strong>
-          <div style="font-size: 0.85rem;"><a href="https://wa.me/917388245758" target="_blank" style="color: #16a34a; font-weight:700; text-decoration:none;">Chat Instant</a></div>
-        </div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon">📍</div>
-        <div>
-          <strong>Shop Location</strong>
-          <div style="font-size: 0.82rem; color: var(--muted);">जीयनपुर, आज़मगढ़ (उ.प्र.)</div>
-        </div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon">👤</div>
-        <div>
-          <strong>Proprietor</strong>
-          <div style="font-size: 0.82rem; color: var(--muted);">संदीप यादव (Sandeep Yadav)</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Contact Bento Grid -->
   <section class="section">
     <div class="grid-2">
-      <!-- Left: Shop Details & Google Maps Card -->
       <div class="card gmaps-card" style="display: flex; flex-direction: column; justify-content: space-between;">
         <div>
           <h3>📍 दुकान का पूरा पता व Google Maps नेविगेशन</h3>
           <p style="margin-bottom: 0.65rem;"><strong>दुकान का नाम:</strong> Sandeep Computer World</p>
           <p style="margin-bottom: 0.65rem;"><strong>संचालक (Owner):</strong> संदीप यादव (Sandeep Yadav)</p>
-          <p style="margin-bottom: 0.65rem;"><strong>मोबाइल / WhatsApp:</strong> <a href="tel:+917388245758" style="color: #2563eb; font-weight: 700;">7388245758</a></p>
+          <p style="margin-bottom: 0.65rem;"><strong>मोबाइल / WhatsApp:</strong> <a href="tel:+917388245758" style="color: var(--primary); font-weight: 700;">7388245758</a></p>
           <p style="margin-bottom: 1.25rem;"><strong>पता:</strong> जीयनपुर, आज़मगढ़ (उत्तर प्रदेश)</p>
 
           <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1.25rem;">
-            <a id="publicGmapsLink" href="https://maps.google.com/?q=Jiyanpur,Azamgarh,Uttar+Pradesh" target="_blank" class="btn btn-primary">🗺️ Open Shop in Google Maps</a>
-            <a id="publicGreviewLink" href="https://maps.google.com/?q=Jiyanpur,Azamgarh,Uttar+Pradesh" target="_blank" class="btn btn-accent">⭐ Give Google Rating</a>
+            <a id="publicGmapsLink" href="[https://maps.google.com/?q=Jiyanpur,Azamgarh,Uttar+Pradesh](https://maps.google.com/?q=Jiyanpur,Azamgarh,Uttar+Pradesh)" target="_blank" class="btn btn-primary">🗺️ Open Shop in Google Maps</a>
+            <a id="publicGreviewLink" href="[https://maps.google.com/?q=Jiyanpur,Azamgarh,Uttar+Pradesh](https://maps.google.com/?q=Jiyanpur,Azamgarh,Uttar+Pradesh)" target="_blank" class="btn btn-accent">⭐ Give Google Rating</a>
           </div>
         </div>
 
@@ -115,15 +80,11 @@
         </div>
       </div>
 
-      <!-- Right: Direct WhatsApp Booking Form -->
       <div class="card" style="border-top: 4px solid #16a34a;">
         <h3 data-i18n="wa_box_title">✉️ सीधा संदीप यादव जी को WhatsApp मैसेज भेजें</h3>
         <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">फॉर्म भरते ही आपका मैसेज सीधे संदीप जी के WhatsApp पर खुल जाएगा</p>
         <form onsubmit="sendWhatsAppMessage(event)">
-          <div class="form-group">
-            <label>आपका नाम / Name*</label>
-            <input type="text" id="waName" class="form-control" placeholder="अपना पूरा नाम लिखें" required />
-          </div>
+          <div class="form-group"><label>आपका नाम / Name*</label><input type="text" id="waName" class="form-control" placeholder="अपना पूरा नाम लिखें" required /></div>
           <div class="form-group">
             <label>सर्विस चुनें / Service*</label>
             <select id="waService" class="form-control">
@@ -131,40 +92,22 @@
               <option value="Computer Repair">कंप्यूटर / डेस्कटॉप सर्विस</option>
               <option value="CCTV Installation">CCTV कैमरा नया लगवाना है</option>
               <option value="CCTV Repair">CCTV कैमरा रिपेयर / सर्विस</option>
-              <option value="Other">अन्य पूछताछ (Other)</option>
             </select>
           </div>
-          <div class="form-group">
-            <label>आपका संदेश / पता*</label>
-            <textarea id="waMsg" class="form-control" rows="4" placeholder="अपनी समस्या या गाँव/शहर का पता लिखें..." required></textarea>
-          </div>
+          <div class="form-group"><label>आपका संदेश / पता*</label><textarea id="waMsg" class="form-control" rows="4" placeholder="अपनी समस्या या गाँव/शहर का पता लिखें..." required></textarea></div>
           <button type="submit" class="btn btn-whatsapp" style="width: 100%;" data-i18n="btn_send_wa">WhatsApp पर मैसेज भेजें ➤</button>
         </form>
       </div>
     </div>
   </section>
 
-  <a href="https://wa.me/917388245758" target="_blank" class="floating-wa">💬 WhatsApp Chat</a>
+  <a href="[https://wa.me/917388245758](https://wa.me/917388245758)" target="_blank" class="floating-wa">💬 WhatsApp Chat</a>
 
   <footer>
     <div class="footer-grid">
-      <div>
-        <h3 style="color: var(--accent); margin-bottom: 0.5rem;">Sandeep Computer World</h3>
-        <p>सभी प्रकार के लैपटॉप, कंप्यूटर रिपेयरिंग और CCTV कैमरा इंस्टॉलेशन का विश्वसनीय केंद्र।</p>
-        <div class="dynamic-socials social-links"></div>
-      </div>
-      <div>
-        <h4 style="color: #fff; margin-bottom: 0.5rem;">Quick Links</h4>
-        <p><a href="index.html" style="color: #cbd5e1;">Home</a> | <a href="services.html" style="color: #cbd5e1;">Services</a></p>
-        <p><a href="about.html" style="color: #cbd5e1;">About Us</a> | <a href="contact.html" style="color: #cbd5e1;">Contact</a></p>
-        <p><a href="login.html" style="color: var(--accent);">Official Staff / Admin Login</a></p>
-      </div>
-      <div>
-        <h4 style="color: #fff; margin-bottom: 0.5rem;">संपर्क सूत्र</h4>
-        <p>👤 प्रो. संदीप यादव (Sandeep Yadav)</p>
-        <p>📞 +91 7388245758</p>
-        <p>📍 जीयनपुर, आज़मगढ़ (उत्तर प्रदेश)</p>
-      </div>
+      <div><h3 style="color: var(--accent); margin-bottom: 0.5rem;">Sandeep Computer World</h3><p>सभी प्रकार के लैपटॉप, कंप्यूटर रिपेयरिंग और CCTV कैमरा इंस्टॉलेशन का विश्वसनीय केंद्र।</p><div class="dynamic-socials social-links"></div></div>
+      <div><h4 style="color: #fff; margin-bottom: 0.5rem;">Quick Links</h4><p><a href="index.html" style="color: #cbd5e1;">Home</a> | <a href="services.html" style="color: #cbd5e1;">Services</a></p><p><a href="about.html" style="color: #cbd5e1;">About Us</a> | <a href="contact.html" style="color: #cbd5e1;">Contact</a></p><p><a href="login.html" style="color: var(--accent);">Official Staff / Admin Login</a></p></div>
+      <div><h4 style="color: #fff; margin-bottom: 0.5rem;">संपर्क सूत्र</h4><p>👤 प्रो. संदीप यादव (Sandeep Yadav)</p><p>📞 +91 7388245758</p><p>📍 जीयनपुर, आज़मगढ़ (उत्तर प्रदेश)</p></div>
     </div>
     <div class="footer-bottom">© 2026 Sandeep Computer World. All Rights Reserved.</div>
   </footer>

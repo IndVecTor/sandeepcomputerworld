@@ -8,6 +8,8 @@
 </head>
 <body>
 
+  <div id="liveOfferBanner" class="offer-ticker-bar" style="display: none;"></div>
+
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
@@ -33,7 +35,6 @@
     </div>
   </header>
 
-  <!-- Modern Hero Banner -->
   <section class="hero-modern" style="padding: 3rem 1.25rem 3.5rem;">
     <div class="hero-grid">
       <div>
@@ -57,41 +58,15 @@
     </div>
   </section>
 
-  <!-- Floating Trust Strip -->
   <div class="trust-strip">
     <div class="trust-grid">
-      <div class="trust-item">
-        <div class="trust-icon">💻</div>
-        <div>
-          <strong>Chip-Level Repair</strong>
-          <div style="font-size: 0.82rem; color: var(--muted);">HP, Dell, Lenovo, Asus, Acer</div>
-        </div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon">📹</div>
-        <div>
-          <strong>CCTV &amp; Biometric</strong>
-          <div style="font-size: 0.82rem; color: var(--muted);">CP Plus, Hikvision, Dahua</div>
-        </div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon">🚀</div>
-        <div>
-          <strong>SSD &amp; RAM Boost</strong>
-          <div style="font-size: 0.82rem; color: var(--muted);">पुराने PC को 10x तेज़ बनाएं</div>
-        </div>
-      </div>
-      <div class="trust-item">
-        <div class="trust-icon">🏠</div>
-        <div>
-          <strong>Home &amp; Shop Visit</strong>
-          <div style="font-size: 0.82rem; color: var(--muted);">जीयनपुर व आज़मगढ़ में ऑन-साइट सपोर्ट</div>
-        </div>
-      </div>
+      <div class="trust-item"><div class="trust-icon">💻</div><div><strong>Chip-Level Repair</strong><div style="font-size: 0.82rem; color: var(--muted);">HP, Dell, Lenovo, Asus, Acer</div></div></div>
+      <div class="trust-item"><div class="trust-icon">📹</div><div><strong>CCTV &amp; Biometric</strong><div style="font-size: 0.82rem; color: var(--muted);">CP Plus, Hikvision, Dahua</div></div></div>
+      <div class="trust-item"><div class="trust-icon">🚀</div><div><strong>SSD &amp; RAM Boost</strong><div style="font-size: 0.82rem; color: var(--muted);">पुराने PC को 10x तेज़ बनाएं</div></div></div>
+      <div class="trust-item"><div class="trust-icon">🏠</div><div><strong>Home &amp; Shop Visit</strong><div style="font-size: 0.82rem; color: var(--muted);">जीयनपुर व आज़मगढ़ में ऑन-साइट सपोर्ट</div></div></div>
     </div>
   </div>
 
-  <!-- Detailed Bento Service Cards -->
   <section class="section">
     <div class="section-title">
       <h2 data-i18n="sec_services_title">विस्तृत सर्विस कैटलॉग (Complete Service Catalog)</h2>
@@ -99,7 +74,7 @@
     </div>
 
     <div class="grid-3">
-      <div class="card" style="border-top: 4px solid #2563eb; display: flex; flex-direction: column; justify-content: space-between;">
+      <div class="card" style="border-top: 4px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between;">
         <div>
           <h3 data-i18n="card1_title">💻 लैपटॉप रिपेयरिंग सेंटर</h3>
           <p data-i18n="card1_desc">सभी कंपनियों के लैपटॉप की चिप-लेवल और पार्ट रिपेयरिंग की जाती है।</p>
@@ -127,7 +102,7 @@
         <a href="https://wa.me/917388245758?text=Hello%20Sandeep%20Ji,%20mujhe%20CCTV%20Camera%20lagwana%20hai." target="_blank" class="btn btn-whatsapp" style="width: 100%; margin-top: 1.25rem;">💬 CCTV कोटेशन व विज़िट बुक करें</a>
       </div>
 
-      <div class="card" style="border-top: 4px solid #eab308; display: flex; flex-direction: column; justify-content: space-between;">
+      <div class="card" style="border-top: 4px solid var(--accent); display: flex; flex-direction: column; justify-content: space-between;">
         <div>
           <h3 data-i18n="card2_title">🖥️ डेस्कटॉप व सॉफ्टवेयर सपोर्ट</h3>
           <p data-i18n="card2_desc">नए डेस्कटॉप असेंबलिंग से लेकर सभी सॉफ्टवेयर समस्याओं का समाधान।</p>
@@ -141,45 +116,15 @@
         <a href="https://wa.me/917388245758?text=Hello%20Sandeep%20Ji,%20mujhe%20Desktop%20ya%20Software%20service%20chahiye." target="_blank" class="btn btn-primary" style="width: 100%; margin-top: 1.25rem;">📞 कॉल या बुक करें: 7388245758</a>
       </div>
     </div>
-
-    <!-- Additional Specialized Services Row -->
-    <div class="grid-3" style="margin-top: 0.5rem;">
-      <div class="card" style="border-left: 4px solid #7c3aed;">
-        <h3>🖨️ प्रिंटर व स्कैनर रिपेयर</h3>
-        <p style="color: var(--muted); font-size: 0.92rem;">HP, Canon, Epson, Brother प्रिंटर की कार्ट्रिज रिफिलिंग, हेड क्लीनिंग और पेपर जाम रिपेयरिंग।</p>
-      </div>
-      <div class="card" style="border-left: 4px solid #0d9488;">
-        <h3>🌐 WiFi राउटर व नेटवर्किंग</h3>
-        <p style="color: var(--muted); font-size: 0.92rem;">ऑफिस, स्कूल और घर में हाई-स्पीड LAN केबलिंग, WiFi रेंज एक्सटेंडर और नेटवर्क सेटअप।</p>
-      </div>
-      <div class="card" style="border-left: 4px solid #dc2626;">
-        <h3>💾 हार्ड डिस्क डेटा रिकवरी</h3>
-        <p style="color: var(--muted); font-size: 0.92rem;">डिलीट हुई ज़रूरी फाइलें, फोटो या करप्ट हार्ड डिस्क/पेनड्राइव से सुरक्षित डेटा रिकवरी।</p>
-      </div>
-    </div>
   </section>
 
   <a href="https://wa.me/917388245758" target="_blank" class="floating-wa">💬 WhatsApp Chat</a>
 
   <footer>
     <div class="footer-grid">
-      <div>
-        <h3 style="color: var(--accent); margin-bottom: 0.5rem;">Sandeep Computer World</h3>
-        <p>सभी प्रकार के लैपटॉप, कंप्यूटर रिपेयरिंग और CCTV कैमरा इंस्टॉलेशन का विश्वसनीय केंद्र।</p>
-        <div class="dynamic-socials social-links"></div>
-      </div>
-      <div>
-        <h4 style="color: #fff; margin-bottom: 0.5rem;">Quick Links</h4>
-        <p><a href="index.html" style="color: #cbd5e1;">Home</a> | <a href="services.html" style="color: #cbd5e1;">Services</a></p>
-        <p><a href="about.html" style="color: #cbd5e1;">About Us</a> | <a href="contact.html" style="color: #cbd5e1;">Contact</a></p>
-        <p><a href="login.html" style="color: var(--accent);">Official Staff / Admin Login</a></p>
-      </div>
-      <div>
-        <h4 style="color: #fff; margin-bottom: 0.5rem;">संपर्क सूत्र</h4>
-        <p>👤 प्रो. संदीप यादव (Sandeep Yadav)</p>
-        <p>📞 +91 7388245758</p>
-        <p>📍 जीयनपुर, आज़मगढ़ (उत्तर प्रदेश)</p>
-      </div>
+      <div><h3 style="color: var(--accent); margin-bottom: 0.5rem;">Sandeep Computer World</h3><p>सभी प्रकार के लैपटॉप, कंप्यूटर रिपेयरिंग और CCTV कैमरा इंस्टॉलेशन का विश्वसनीय केंद्र।</p><div class="dynamic-socials social-links"></div></div>
+      <div><h4 style="color: #fff; margin-bottom: 0.5rem;">Quick Links</h4><p><a href="index.html" style="color: #cbd5e1;">Home</a> | <a href="services.html" style="color: #cbd5e1;">Services</a></p><p><a href="about.html" style="color: #cbd5e1;">About Us</a> | <a href="contact.html" style="color: #cbd5e1;">Contact</a></p><p><a href="login.html" style="color: var(--accent);">Official Staff / Admin Login</a></p></div>
+      <div><h4 style="color: #fff; margin-bottom: 0.5rem;">संपर्क सूत्र</h4><p>👤 प्रो. संदीप यादव (Sandeep Yadav)</p><p>📞 +91 7388245758</p><p>📍 जीयनपुर, आज़मगढ़ (उत्तर प्रदेश)</p></div>
     </div>
     <div class="footer-bottom">© 2026 Sandeep Computer World. All Rights Reserved.</div>
   </footer>

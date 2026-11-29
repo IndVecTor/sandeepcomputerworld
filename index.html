@@ -8,13 +8,16 @@
 </head>
 <body>
 
+  <!-- Dynamic Offer / Notice Banner controlled by Super Admin -->
+  <div id="liveOfferBanner" class="offer-ticker-bar" style="display: none;"></div>
+
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">
         <div class="brand-logo-box inject-logo"></div>
         <div class="brand-text">
-          <h1>SANDEEP COMPUTER WORLD</h1>
-          <span>जीयनपुर, आज़मगढ़ | Mob: 7388245758</span>
+          <h1 class="dyn-shop-name">SANDEEP COMPUTER WORLD</h1>
+          <span class="dyn-shop-sub">जीयनपुर, आज़मगढ़ | Mob: 7388245758</span>
         </div>
       </a>
       <nav>
@@ -33,7 +36,6 @@
     </div>
   </header>
 
-  <!-- Modern Glass Hero Section -->
   <section class="hero-modern">
     <div class="hero-grid">
       <div>
@@ -55,7 +57,7 @@
         <div class="big-logo inject-logo"></div>
         <h3 style="color: var(--accent); font-size: 1.3rem;">संदीप कंप्यूटर वर्ल्ड</h3>
         <p style="font-size: 0.92rem; color: #e2e8f0; margin-bottom: 0.75rem;">Prop. <strong>Sandeep Yadav</strong> | 7388245758</p>
-        <div style="background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: 10px; font-size: 0.85rem;">
+        <div style="background: rgba(0,0,0,0.28); padding: 8px 12px; border-radius: 10px; font-size: 0.85rem;">
           <span class="star-rating">★★★★★</span><br>
           <span>4.9/5 Customer Satisfaction (Jiyanpur)</span>
         </div>
@@ -63,7 +65,6 @@
     </div>
   </section>
 
-  <!-- Floating Trust Strip -->
   <div class="trust-strip">
     <div class="trust-grid">
       <div class="trust-item">
@@ -97,7 +98,6 @@
     </div>
   </div>
 
-  <!-- Services Bento Section -->
   <section class="section">
     <div class="section-title">
       <h2 data-i18n="sec_services_title">हमारी प्रमुख सेवाएं (Our Core Services)</h2>
@@ -105,7 +105,7 @@
     </div>
 
     <div class="grid-3">
-      <div class="card" style="border-top: 4px solid #2563eb;">
+      <div class="card" style="border-top: 4px solid var(--primary);">
         <h3 data-i18n="card1_title">💻 लैपटॉप रिपेयरिंग</h3>
         <p data-i18n="card1_desc">सभी कंपनियों के लैपटॉप की चिप-लेवल और पार्ट रिपेयरिंग की जाती है।</p>
         <ul style="margin-top: 0.6rem;">
@@ -125,7 +125,7 @@
         </ul>
       </div>
 
-      <div class="card" style="border-top: 4px solid #eab308;">
+      <div class="card" style="border-top: 4px solid var(--accent);">
         <h3 data-i18n="card2_title">🖥️ कंप्यूटर व सॉफ्टवेयर</h3>
         <p data-i18n="card2_desc">नए डेस्कटॉप असेंबलिंग से लेकर सभी सॉफ्टवेयर समस्याओं का समाधान।</p>
         <ul style="margin-top: 0.6rem;">
@@ -141,12 +141,12 @@
     </div>
   </section>
 
-  <!-- Google Maps Location & Google Ratings/Reviews Hub -->
+  <!-- Google Maps Location & Dynamic Customer Reviews Hub -->
   <section id="gmapsSection" class="section" style="padding-top: 0;">
     <div class="card gmaps-card">
       <div class="grid-2" style="align-items: center;">
         <div>
-          <span class="badge" style="background: rgba(37,99,235,0.12); color: #2563eb; border-color: #2563eb;">📍 Google Maps &amp; Verified Ratings</span>
+          <span class="badge" style="background: rgba(8,145,178,0.14); color: var(--primary); border: 1px solid var(--primary); padding: 4px 12px; border-radius: 50px; font-weight: 700; display: inline-block; margin-bottom: 0.75rem;">📍 Google Maps &amp; Verified Ratings</span>
           <h2 style="margin-bottom: 0.5rem;">हमारी दुकान पर सीधे पहुंचें और Google पर रेटिंग दें</h2>
           <p style="color: var(--muted); margin-bottom: 1rem;">
             <strong>Sandeep Computer World</strong> — जीयनपुर, आज़मगढ़ (उत्तर प्रदेश)। नीचे दिए गए बटन पर क्लिक करके आप सीधे Google Maps नेविगेशन से हमारी दुकान पर आ सकते हैं, ग्राहकों के रिव्यू पढ़ सकते हैं और अपना कीमती रिव्यू दे सकते हैं।
@@ -162,20 +162,12 @@
             <strong>ग्राहकों के अनुभव (Customer Reviews)</strong>
             <span class="star-rating">★★★★★</span>
           </div>
-          <div style="font-size: 0.88rem; margin-bottom: 0.75rem;">
-            <p><strong>"बेहतरीन लैपटॉप रिपेयरिंग!"</strong> — मेरा लैपटॉप बहुत धीमा था, संदीप जी ने SSD लगाकर एकदम नया जैसा बना दिया।</p>
-            <small style="color: var(--muted);">— राजेश कुमार, जीयनपुर</small>
-          </div>
-          <div style="font-size: 0.88rem;">
-            <p><strong>"शानदार CCTV इंस्टॉलेशन"</strong> — मेरी दुकान पर 4 कैमरे लगाए और मोबाइल पर लाइव सेटअप करके दिया।</p>
-            <small style="color: var(--muted);">— अमित वर्मा, आज़मगढ़</small>
-          </div>
+          <div id="publicReviewsList"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Direct WhatsApp Quick Box -->
   <section class="section" style="padding-top: 0;">
     <div class="card">
       <h3 style="text-align: center; font-size: 1.5rem;" data-i18n="wa_box_title">💬 सीधे संदीप यादव जी को WhatsApp मैसेज भेजें</h3>
