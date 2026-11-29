@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employees &amp; HR Payroll Suite | Sandeep Computer World</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/erp.css" />
+</head>
+<body>
+
+  <div id="erpWrapper" class="erp-wrapper">
+    <div id="erpSidebarSlot"></div>
+
+    <div class="erp-main">
+      <div id="erpTopbarSlot"></div>
+
+      <div class="module-banner no-print">
+        <div>
+          <h2>👷 Employees Full Record, Attendance &amp; Auto Payroll Suite</h2>
+          <p style="font-size: 0.86rem; opacity: 0.9;">कर्मचारी प्रोफाइल, रोज़ की हाज़िरी (P/A/Half-Day), एडवांस खाता, सैलरी स्लिप और ऑटो Expense Sync</p>
+        </div>
+        <button type="button" class="btn btn-excel btn-sm" onclick="exportEmployeesExcel()">📥 Export HR &amp; Salary Excel</button>
+      </div>
+
+      <!-- HR Summary KPIs -->
+      <div class="grid-4 no-print" style="margin-bottom: 1.25rem;">
+        <div class="stat-card" style="border-left-color: var(--primary);"><h4>कुल स्टाफ (Total Staff)</h4><div class="stat-val" id="hrStatTotalStaff">0</div></div>
+        <div class="stat-card" style="border-left-color: #16a34a;"><h4>आज उपस्थित (Present Today)</h4><div class="stat-val" id="hrStatPresentToday">0</div></div>
+        <div class="stat-card" style="border-left-color: #f59e0b;"><h4>कुल एडवांस बकाया (Advances)</h4><div class="stat-val" id="hrStatTotalAdvance">₹0</div></div>
+        <div class="stat-card" style="border-left-color: #0d9488;"><h4>मासिक कुल वेतन बजट</h4><div class="stat-val" id="hrStatMonthlyBudget">₹0</div></div>
+      </div>
+
+      <!-- 1. Add Employee Profile & Advance Entry -->
+      <div class="grid-2 no-print">
+        <div class="card" style="border-top: 4px solid var(--primary);">
+          <h3>👤 नया कर्मचारी जोड़ें (Complete Employee Profile)</h3>
+          <form onsubmit="addEmployeeRecord(event)">
+            <div class="grid-2" style="gap:8px;">
+              <div class="form-group"><label>पूरा नाम*</label><input type="text" id="empName" class="form-control" placeholder="जैसे: राहुल कुमार" required /></div>
+              <div class="form-group"><label>पद (Designation)*</label><input type="text" id="empRole" class="form-control" placeholder="CCTV Technician / Operator" required /></div>
+            </div>
+            <div class="grid-2" style="gap:8px;">
+              <div class="form-group"><label>मोबाइल नंबर*</label><input type="text" id="empPhone" class="form-control" placeholder="9876543210" required /></div>
+              <div class="form-group"><label>मासिक सैलरी (Monthly ₹)*</label><input type="number" id="empSalary" class="form-control" placeholder="12000" min="0" required /></div>
+            </div>
+            <div class="grid-2" style="gap:8px;">
+              <div class="form-group"><label>जॉइनिंग तारीख</label><input type="date" id="empJoinDate" class="form-control" /></div>
+              <div class="form-group"><label>आधार / ID या बैंक-UPI</label><input type="text" id="empIdDoc" class="form-control" placeholder="Aadhaar / UPI ID" /></div>
+            </div>
+            <div class="form-group"><label>घर का पता (Address)</label><input type="text" id="empAddress" class="form-control" placeholder="गाँव / शहर" /></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">💾 Save Employee Profile</button>
+          </form>
+        </div>
+
+        <div class="card" style="border-top: 4px solid #f59e0b;">
+          <h3>💸 एडवांस सैलरी / खर्चा दर्ज करें (Advance Khata)</h3>
+          <form onsubmit="addEmployeeAdvance(event)" style="margin-bottom: 1rem;">
+            <div class="grid-2" style="gap:8px;">
+              <div class="form-group"><label>कर्मचारी चुनें*</label><select id="advEmpSelect" class="form-control" required></select></div>
+              <div class="form-group"><label>एडवांस राशि (₹)*</label><input type="number" id="advAmount" class="form-control" placeholder="1000" min="1" required /></div>
+            </div>
+            <div class="grid-2" style="gap:8px; align-items:end;">
+              <div class="form-group" style="margin-bottom:0;"><label>कारण / नोट</label><input type="text" id="advNote" class="form-control" placeholder="घर के काम हेतु / पेट्रोल" /></div>
+              <button type="submit" class="btn btn-accent" style="width:100%;">+ एडवांस जोड़ें</button>
+            </div>
+          </form>
+
+          <h4>हालिया एडवांस रिकॉर्ड:</h4>
+          <div class="table-responsive" style="max-height: 155px; overflow-y: auto; margin-top: 6px;">
+            <table class="data-table"><thead><tr><th>Date</th><th>Staff</th><th>₹</th><th>Note</th></tr></thead><tbody id="empAdvancesBody"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Daily Attendance & Auto Monthly Salary Sheet -->
+      <div class="card no-print" style="border-top: 4px solid #16a34a;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.85rem;">
+          <div>
+            <h3 style="margin:0;">📅 दैनिक हाज़िरी (Daily Attendance) व मासिक सैलरी कैलकुलेटर</h3>
+            <small style="color:var(--muted);">"Pay &amp; Sync Expense" दबाते ही सैलरी स्लिप बनेगी और रकम अपने आप BI Profit/Expense में जुड़ जाएगी!</small>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <label style="font-size:0.82rem; font-weight:700;">तारीख:</label>
+            <input type="date" id="attDateInput" class="form-control" style="width:auto; padding:4px 8px;" onchange="renderHrTables()" />
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Employee &amp; Role</th>
+                <th>Today Attendance</th>
+                <th>Month Days (P / H / A)</th>
+                <th>Base Salary</th>
+                <th>Advance Deduct</th>
+                <th>Net Payable (₹)</th>
+                <th>Slip &amp; Pay Actions</th>
+              </tr>
+            </thead>
+            <tbody id="employeesMasterBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Printable A4 Salary Slip Preview Box -->
+      <div id="salarySlipBox" class="invoice-preview-box" style="display:none; margin-top:1.5rem;">
+        <div style="background:#0f172a; color:#fff; padding:12px 16px; border-radius:6px 6px 0 0; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:1.25rem; font-weight:900; color:#facc15;">SANDEEP COMPUTER WORLD</div>
+            <div style="font-size:0.8rem; color:#cbd5e1;">जीयनपुर, आज़मगढ़ (उ.प्र.) | प्रो. संदीप यादव (7388245758)</div>
+          </div>
+          <div style="background:#fff; color:#0f172a; padding:6px 12px; border-radius:6px; font-weight:900; font-size:0.85rem;">SALARY VOUCHER / SLIP</div>
+        </div>
+        <div id="salarySlipContent" style="padding:1rem; font-size:0.9rem; color:#0f172a;"></div>
+        <div class="no-print" style="display:flex; gap:8px; justify-content:flex-end; padding-top:0.5rem;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print Salary Slip</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="document.getElementById('salarySlipBox').style.display='none'">✕ Close</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/erp-modules.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initErpChrome("hr");
+      initHrPage();
+    });
+  </script>
+</body>
+</html>

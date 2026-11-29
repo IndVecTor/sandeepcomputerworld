@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workshop Kanban, Warranty Checker &amp; Suppliers | Sandeep Computer World</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/erp.css" />
+</head>
+<body>
+
+  <div id="erpWrapper" class="erp-wrapper">
+    <div id="erpSidebarSlot"></div>
+
+    <div class="erp-main">
+      <div id="erpTopbarSlot"></div>
+
+      <!-- 1. WORKSHOP KANBAN REPAIR BOARD -->
+      <div class="module-banner">
+        <div>
+          <h2>🔧 Workshop Kanban Board (रिपेयरिंग ट्रैकर)</h2>
+          <p style="font-size: 0.86rem; opacity: 0.9;">Pending → In Progress → Ready for Pickup — और 1-क्लिक में सीधे A4 बिल बनाएं</p>
+        </div>
+        <button type="button" class="btn btn-excel btn-sm" onclick="exportRepairsExcel()">📥 Export Repairs Excel</button>
+      </div>
+
+      <div class="card" style="border-top: 4px solid var(--primary);">
+        <h3>➕ नया रिपेयरिंग जॉब कार्ड जोड़ें</h3>
+        <form onsubmit="addKanbanRepairJob(event)" class="grid-3">
+          <div class="form-group"><label>ग्राहक का नाम*</label><input type="text" id="repCustName" class="form-control" placeholder="ग्राहक का नाम" required /></div>
+          <div class="form-group"><label>मोबाइल नंबर*</label><input type="text" id="repCustPhone" class="form-control" placeholder="10 अंकों का नंबर" required /></div>
+          <div class="form-group"><label>डिवाइस (Laptop / PC / DVR)*</label><input type="text" id="repDevice" class="form-control" placeholder="जैसे: HP Pavilion Laptop" required /></div>
+          <div class="form-group"><label>समस्या (Issue)*</label><input type="text" id="repIssue" class="form-control" placeholder="जैसे: No Display / Hinge Broken" required /></div>
+          <div class="form-group"><label>साथ मिला सामान (Accessories)</label><input type="text" id="repAcc" class="form-control" placeholder="Charger / Bag / Only Laptop" /></div>
+          <div class="form-group" style="display:flex; gap:8px; align-items:end;">
+            <div style="flex:1;"><label>अनुमानित खर्च (₹)*</label><input type="number" id="repCost" class="form-control" placeholder="500" required /></div>
+            <button type="submit" class="btn btn-primary">+ जॉब जोड़ें</button>
+          </div>
+        </form>
+
+        <!-- 3-Column Kanban Board -->
+        <div class="kanban-board">
+          <div class="kanban-col">
+            <div class="kanban-col-header" style="border-bottom-color:#f59e0b;">
+              <span>🟡 Pending (कतार में)</span>
+              <span id="kbCountPending" class="status-pill pill-warn">0</span>
+            </div>
+            <div id="kanbanPendingList"></div>
+          </div>
+
+          <div class="kanban-col">
+            <div class="kanban-col-header" style="border-bottom-color:#2563eb;">
+              <span>🔵 In Progress (काम जारी)</span>
+              <span id="kbCountProgress" class="status-pill pill-paid" style="background:rgba(37,99,235,0.16); color:#2563eb;">0</span>
+            </div>
+            <div id="kanbanProgressList"></div>
+          </div>
+
+          <div class="kanban-col">
+            <div class="kanban-col-header" style="border-bottom-color:#16a34a;">
+              <span>🟢 Ready for Pickup (तैयार)</span>
+              <span id="kbCountReady" class="status-pill pill-paid">0</span>
+            </div>
+            <div id="kanbanReadyList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. SERIAL NUMBER / WARRANTY CHECKER -->
+      <div id="warranty" class="card" style="border-top: 4px solid #0d9488;">
+        <h3>🔍 Serial Number &amp; Customer Warranty Checker (वारंटी जांच)</h3>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.85rem;">SSD, हार्ड डिस्क, लैपटॉप या CCTV DVR का Serial No., बिल नंबर या ग्राहक का मोबाइल डालकर तुरंत खरीद की तारीख व वारंटी जांचें:</p>
+        <div class="form-group" style="max-width:480px;">
+          <input type="text" id="warrantySearchInput" class="form-control" placeholder="Serial No., Bill No (SCW-1001) या मोबाइल नंबर लिखें..." oninput="runWarrantySearch()" />
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr><th>Bill No &amp; Date</th><th>Customer &amp; Mobile</th><th>Product / Item</th><th>Serial No.</th><th>Warranty Period</th><th>Days Used</th></tr>
+            </thead>
+            <tbody id="warrantyResultsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. SUPPLIER / DEALER PURCHASE LEDGER (AUTO STOCK INCREMENT) -->
+      <div id="suppliers" class="card" style="border-top: 4px solid #7c3aed;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.85rem;">
+          <div>
+            <h3 style="margin:0;">🚚 Wholesale Supplier / Dealer Purchase Ledger (माल खरीद व स्टॉक एंट्री)</h3>
+            <small style="color:var(--muted);">डीलर से खरीदा गया माल यहाँ दर्ज करें — स्टॉक मात्रा अपने आप बढ़ जाएगी!</small>
+          </div>
+          <button type="button" class="btn btn-excel btn-sm" onclick="exportSuppliersExcel()">📥 Export Supplier Excel</button>
+        </div>
+
+        <form onsubmit="addSupplierPurchase(event)" class="grid-4" style="margin-bottom: 1rem;">
+          <div class="form-group"><label>डीलर / कंपनी का नाम*</label><input type="text" id="supDealerName" class="form-control" placeholder="जैसे: Varanasi IT Distributors" required /></div>
+          <div class="form-group"><label>डीलर बिल नंबर &amp; तारीख*</label><input type="text" id="supInvNo" class="form-control" placeholder="INV-8821" required /></div>
+          <div class="form-group"><label>खरीदा गया सामान (Stock से चुनें या लिखें)*</label><input type="text" id="supItemName" list="supStockDatalist" class="form-control" placeholder="256GB NVMe SSD" required /></div>
+          <div class="form-group"><label>खरीदी गई मात्रा (Qty)*</label><input type="number" id="supQty" class="form-control" value="5" min="1" required /></div>
+          <div class="form-group"><label>कुल खरीद बिल (Total ₹)*</label><input type="number" id="supTotalAmt" class="form-control" placeholder="8000" min="0" required /></div>
+          <div class="form-group"><label>डीलर को दिया गया पैसा (Paid ₹)*</label><input type="number" id="supPaidAmt" class="form-control" placeholder="8000" min="0" required /></div>
+          <div class="form-group"><label>नोट / मोबाइल</label><input type="text" id="supNote" class="form-control" placeholder="Cash / UPI / Mobile" /></div>
+          <div class="form-group" style="display:flex; align-items:end;"><button type="submit" class="btn btn-primary" style="width:100%;">+ Purchase &amp; Add Stock</button></div>
+        </form>
+        <datalist id="supStockDatalist"></datalist>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr><th>Date &amp; Inv No</th><th>Dealer Name</th><th>Item &amp; Qty Added</th><th>Total Bill</th><th>Paid</th><th>Dealer Balance Due</th><th>Action</th></tr>
+            </thead>
+            <tbody id="supplierLedgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/erp-modules.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initErpChrome("workshop");
+      initWorkshopPage();
+    });
+  </script>
+</body>
+</html>
