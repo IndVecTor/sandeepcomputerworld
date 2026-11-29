@@ -3,647 +3,267 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ERP &amp; Master Command Dashboard | Sandeep Computer World</title>
+  <title>Master Command Dashboard &amp; BI Analytics | Sandeep Computer World</title>
   <link rel="stylesheet" href="css/style.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="stylesheet" href="css/erp.css" />
 </head>
 <body>
 
   <div id="erpWrapper" class="erp-wrapper">
+    <!-- Modular Sidebar Slot -->
+    <div id="erpSidebarSlot"></div>
 
-    <!-- ==================== FLOATING GLASS SIDEBAR ==================== -->
-    <aside id="erpSidebar" class="erp-sidebar no-print">
-      <div class="sidebar-brand">
-        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-          <div style="width: 40px; height: 40px; flex-shrink: 0;" class="inject-logo"></div>
-          <div class="sb-text">
-            <h3 style="color: var(--accent); font-size: 0.88rem; line-height: 1.2;">SANDEEP COMPUTER</h3>
-            <span style="font-size: 0.7rem; color: #cbd5e1;">Jiyanpur, Azamgarh</span>
-          </div>
+    <!-- Main Content -->
+    <div class="erp-main">
+      <!-- Modular Topbar Slot (Includes Dedicated Stock & Inventory Hub Special Bar + Ctrl+K Search) -->
+      <div id="erpTopbarSlot"></div>
+
+      <!-- 1. COMMAND OVERVIEW & KPI CARDS -->
+      <div class="module-banner">
+        <div>
+          <h2>📊 बिज़नेस ओवरव्यू व BI कमांड सेंटर</h2>
+          <p style="font-size: 0.86rem; opacity: 0.9;">Sandeep Computer World — आज की बिक्री, स्टॉक वैल्यू, शुद्ध मुनाफा, बकाया व AMC अलर्ट</p>
         </div>
-        <button type="button" class="mini-toggle-btn" onclick="toggleMiniSidebar()" title="Collapse / Expand">◀</button>
-      </div>
-
-      <ul class="sidebar-menu">
-        <li class="sb-cat-title">CORE &amp; INSIGHTS</li>
-        <li id="navItemOverview"><button class="sidebar-btn active" onclick="switchTab('tab-overview', this)"><span>📊</span><span class="sb-text">Dashboard Overview</span></button></li>
-        <li id="navItemAnalytics"><button id="navAnalytics" class="sidebar-btn" onclick="switchTab('tab-analytics', this)"><span>📈</span><span class="sb-text">BI Analytics &amp; Profit</span></button></li>
-
-        <li class="sb-cat-title">BILLING &amp; LEDGER</li>
-        <li id="navItemCreateBill"><button id="navCreateBill" class="sidebar-btn" onclick="switchTab('tab-create-bill', this)"><span>🧾</span><span class="sb-text">Create A4 Bill</span></button></li>
-        <li id="navItemAllBills"><button class="sidebar-btn" onclick="switchTab('tab-bills', this)"><span>📂</span><span class="sb-text">All Bills (Filter)</span></button></li>
-        <li id="navItemDue"><button class="sidebar-btn" onclick="switchTab('tab-due', this)"><span>💰</span><span class="sb-text">Due / Udhaar Khata</span></button></li>
-
-        <li class="sb-cat-title">WORKSHOP &amp; CATALOG</li>
-        <li id="navItemCustomers"><button class="sidebar-btn" onclick="switchTab('tab-customers', this)"><span>👥</span><span class="sb-text">Saved Customers</span></button></li>
-        <li id="navItemRepairs"><button id="navRepairs" class="sidebar-btn" onclick="switchTab('tab-repairs', this)"><span>🔧</span><span class="sb-text">Repairing Job Sheet</span></button></li>
-        <li id="navItemStock"><button id="navStock" class="sidebar-btn" onclick="switchTab('tab-stock', this)"><span>📦</span><span class="sb-text">Stock &amp; Rate List</span></button></li>
-        <li id="navItemAmc"><button id="navAmc" class="sidebar-btn" onclick="switchTab('tab-amc', this)"><span>🔔</span><span class="sb-text">AMC / Service Due</span></button></li>
-
-        <li id="superAdminNavItem" style="display: none;">
-          <div class="sb-cat-title">MASTER CONTROL</div>
-          <button class="sidebar-btn" style="border: 1px dashed var(--accent);" onclick="switchTab('tab-superadmin', this)"><span>🛡️</span><span class="sb-text">Super Admin Hub</span></button>
-        </li>
-
-        <li style="margin-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.65rem;">
-          <button class="sidebar-btn" style="color: #fca5a5;" onclick="logoutUser()"><span>🚪</span><span class="sb-text">Logout</span></button>
-        </li>
-      </ul>
-    </aside>
-
-    <!-- ==================== MAIN CONTENT AREA ==================== -->
-    <div id="erpMain" class="erp-main">
-      <!-- Top Command Bar + 5 Quick-Action Tabs -->
-      <div class="erp-topbar no-print">
-        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <button class="btn btn-sm" style="background: rgba(148,163,184,0.2); color: var(--text);" onclick="document.getElementById('erpSidebar').classList.toggle('open')">☰</button>
-          <strong id="roleBadge" style="font-size: 0.9rem;">Sandeep Computer World ERP</strong>
-          <span class="live-counter-pill" id="topLiveCounter">🟢 आज के बिल: 0</span>
-        </div>
-
-        <!-- 5 Quick-Action Header Tabs -->
-        <div class="top-quick-tabs">
-          <button id="tqQuickBill" class="tq-tab" onclick="openFreshBill()">⚡ Quick Bill</button>
-          <button id="tqWorkshop" class="tq-tab" onclick="switchTab('tab-repairs', document.getElementById('navRepairs'))">🔧 Workshop <span id="badgePendingRepairs" class="tq-badge-amber">0</span></button>
-          <button id="tqLowStock" class="tq-tab" onclick="switchTab('tab-stock', document.getElementById('navStock'))">📦 Stock Alerts <span id="badgeLowStock" class="tq-badge-red">0</span></button>
-          <button id="tqServiceDue" class="tq-tab" onclick="switchTab('tab-amc', document.getElementById('navAmc'))">🔔 Follow-ups <span id="badgeServiceDue" class="tq-badge-amber">0</span></button>
-          <button id="tqRateLookup" class="tq-tab" onclick="openQuickRateModal()">🧮 Rate Lookup</button>
-        </div>
-
-        <div style="display: flex; gap: 6px; align-items: center;">
-          <a href="index.html" target="_blank" class="btn btn-sm" style="background: rgba(148,163,184,0.2); color: var(--text);">🌐 Site</a>
-          <button id="themeToggleBtn" type="button" class="btn btn-accent btn-sm" onclick="toggleTheme()">🌙 Dark</button>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="billing.html" class="btn btn-accent btn-sm">+ नया A4 बिल / Quotation</a>
+          <a href="inventory.html" class="btn btn-sm" style="background:#fff; color:#0f172a;">📦 Stock Inventory Hub</a>
+          <button type="button" class="btn btn-excel btn-sm" onclick="exportBillsExcel()">📥 Export Bills Excel</button>
         </div>
       </div>
 
-      <div class="erp-content">
+      <div class="grid-4" style="margin-bottom: 1.35rem;">
+        <div class="stat-card" style="border-left-color: #16a34a;">
+          <h4>आज की बिक्री (Today's Sales)</h4>
+          <div class="stat-val" id="statTodaySales">₹0.00</div>
+          <small id="statTodayCashUpi" style="color:var(--muted);">Cash: ₹0 | UPI: ₹0</small>
+        </div>
+        <div class="stat-card" style="border-left-color: var(--primary);">
+          <h4>कुल बिक्री (Gross Sales)</h4>
+          <div class="stat-val" id="statTotalRev">₹0.00</div>
+          <small id="statMonthlyGrowth" style="color:#16a34a; font-weight:700;">📈 +0% vs Last Month</small>
+        </div>
+        <div class="stat-card" style="border-left-color: #0d9488;">
+          <h4>शुद्ध मुनाफा (Net Profit)</h4>
+          <div class="stat-val" id="statNetProfit" style="color:#16a34a;">₹0.00</div>
+          <small id="statTotalExpSub" style="color:var(--muted);">Expenses + Salary: ₹0</small>
+        </div>
+        <div class="stat-card" style="border-left-color: #dc2626;">
+          <h4>कुल बकाया राशि (Total Due)</h4>
+          <div class="stat-val" id="statTotalDue" style="color:#dc2626;">₹0.00</div>
+          <small id="statStockValuation" style="color:var(--muted);">Stock Value: ₹0</small>
+        </div>
+      </div>
 
-        <!-- 1. DASHBOARD OVERVIEW TAB -->
-        <div id="tab-overview" class="tab-panel active no-print">
-          <div class="module-banner">
-            <div>
-              <h2>📊 बिज़नेस ओवरव्यू (Command Dashboard)</h2>
-              <p style="font-size: 0.88rem; opacity: 0.9;">Sandeep Computer World — आज की बिक्री, स्टॉक अलर्ट, AMC फॉलो-अप और बकाया</p>
-            </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button id="ovBtnNewBill" class="btn btn-accent btn-sm" onclick="openFreshBill()">+ नया A4 बिल बनाएं</button>
-              <button id="ovBtnExport" class="btn btn-excel btn-sm" onclick="exportBillsExcel()">📥 Export Bills Excel</button>
-            </div>
+      <!-- 2. BI ANALYTICS + EXPENSE & NET PROFIT STUDIO -->
+      <div class="grid-2">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+            <h3 style="margin:0;">💰 Sales vs Expenses &amp; Salary = Net Profit</h3>
+            <select id="anaRangeFilter" class="form-control" style="width:auto; padding:4px 8px; font-size:0.8rem;" onchange="renderDashboardAnalytics()">
+              <option value="ALL">All Time</option>
+              <option value="MONTH">This Month</option>
+              <option value="7DAYS">Last 7 Days</option>
+            </select>
           </div>
+          <div id="anaProfitBarChart"></div>
+        </div>
 
-          <div class="grid-3" style="margin-bottom: 1.5rem;">
-            <div id="cardStatToday" class="stat-card" style="border-left-color: #16a34a;"><h4>आज की बिक्री (Today's Sales)</h4><div class="stat-val" id="statTodaySales">₹0.00</div></div>
-            <div id="cardStatMonth" class="stat-card" style="border-left-color: var(--primary);"><h4>इस महीने की कुल बिक्री (Month Sales)</h4><div class="stat-val" id="statMonthSales">₹0.00</div></div>
-            <div id="cardStatDue" class="stat-card" style="border-left-color: #dc2626;"><h4>कुल बकाया राशि (Total Due)</h4><div class="stat-val" id="statTotalDue">₹0.00</div></div>
-            <div id="cardStatCashUpi" class="stat-card" style="border-left-color: #0d9488;"><h4>Cash vs UPI कलेक्शन</h4><div class="stat-val" id="statCashUpi" style="font-size: 1.12rem;">Cash: ₹0 | UPI: ₹0</div></div>
-            <div class="stat-card" style="border-left-color: #eab308;"><h4>रिपेयरिंग स्थिति (Pending / Ready)</h4><div class="stat-val" id="statRepairBreakdown" style="font-size: 1.12rem;">Pending: 0 | Ready: 0</div></div>
-            <div class="stat-card" style="border-left-color: #7c3aed;"><h4>लो-स्टॉक आइटम्स (&lt;2 पीस)</h4><div class="stat-val" id="statLowStockCount" style="font-size: 1.12rem; color: #dc2626;">0 Items Low</div></div>
+        <div class="card">
+          <h3>🎯 कमाई का स्रोत (CCTV vs Repair vs Hardware)</h3>
+          <div id="anaCategoryChart"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>📅 साप्ताहिक पीक बिज़नेस ग्राफ़ (Mon – Sun)</h3>
+          <div id="anaWeeklyPeakChart"></div>
+        </div>
+
+        <div class="card" style="border-top: 4px solid #dc2626;">
+          <h3>🧾 Daily Shop Expense Tracker (दुकान का रोज़ का खर्च)</h3>
+          <form onsubmit="addShopExpense(event)" style="display:grid; grid-template-columns: 1.3fr 1fr 0.8fr auto; gap:8px; margin-bottom:0.85rem;">
+            <input type="text" id="expTitle" class="form-control" placeholder="खर्च विवरण (जैसे: बिजली बिल)" required />
+            <select id="expCat" class="form-control">
+              <option value="Parts / Purchase">Parts / Purchase</option>
+              <option value="Rent / Electricity">Rent / Electricity</option>
+              <option value="Staff Salary / Tea">Staff / Tea / Travel</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="number" id="expAmount" class="form-control" placeholder="₹ राशि" min="1" required />
+            <button type="submit" class="btn btn-danger btn-sm">+ जोड़ें</button>
+          </form>
+          <div class="table-responsive" style="max-height: 175px; overflow-y: auto;">
+            <table class="data-table"><thead><tr><th>Date</th><th>विवरण</th><th>Category</th><th>₹</th><th></th></tr></thead><tbody id="expensesListBody"></tbody></table>
           </div>
+        </div>
+      </div>
 
-          <div class="grid-2">
-            <div id="ovRecentBillsCard" class="card">
-              <h3>🕒 हाल ही में बने 5 बिल (Recent Bills)</h3>
-              <div class="table-responsive"><table class="data-table"><thead><tr><th>Bill No</th><th>Customer</th><th>Amount</th><th>Action</th></tr></thead><tbody id="overviewRecentBills"></tbody></table></div>
-            </div>
-            <div id="ovTopDuesCard" class="card">
-              <h3>⚠️ बकाया वाले प्रमुख ग्राहक (Top Pending Dues)</h3>
-              <div class="table-responsive"><table class="data-table"><thead><tr><th>Customer</th><th>Bill No</th><th>Due (₹)</th><th>Reminder</th></tr></thead><tbody id="overviewTopDues"></tbody></table></div>
-            </div>
+      <!-- 3. ALL BILLS & UDHAAR KHATA EXPLORER -->
+      <div id="bills" class="card" style="border-top: 4px solid var(--primary);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.85rem;">
+          <h3 style="margin:0;">📂 सभी बिल एवं उधार खाता (All Bills &amp; Udhaar Ledger)</h3>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent btn-sm" onclick="setBillPreset('today')">आज के बिल</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="setBillPreset('month')">इस महीने</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setBillPreset('all')">सभी बिल</button>
           </div>
         </div>
 
-        <!-- 2. FULL VISUAL BI ANALYTICS + EXPENSE & NET PROFIT STUDIO -->
-        <div id="tab-analytics" class="tab-panel no-print">
-          <div class="module-banner">
-            <div>
-              <h2>📈 BI Analytics &amp; Daily Expense / Profit Studio</h2>
-              <p style="font-size: 0.88rem; opacity: 0.9;">Monthly Growth, CCTV vs Repair Split, Due Aging, Weekly Peak &amp; Net Profit</p>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <select id="anaRangeFilter" class="form-control" style="width:auto; padding:5px 10px; font-size:0.84rem;" onchange="renderBusinessAnalytics()">
-                <option value="ALL">All Time (कुल डेटा)</option>
-                <option value="MONTH">This Month (इस महीने)</option>
-                <option value="7DAYS">Last 7 Days (पिछले 7 दिन)</option>
-              </select>
-              <button class="btn btn-excel btn-sm" onclick="exportAnalyticsReport()">📥 Export Report</button>
-            </div>
+        <div class="grid-4" style="margin-bottom: 0.9rem;">
+          <input type="text" id="billSearchInput" class="form-control" placeholder="🔍 नाम, Bill No या मोबाइल..." oninput="renderAllBillsTable()" />
+          <select id="filterStatusSelect" class="form-control" onchange="renderAllBillsTable()">
+            <option value="ALL">सभी बिल (Paid + Due)</option>
+            <option value="PAID">केवल Paid</option>
+            <option value="DUE">केवल Due (बकाया)</option>
+          </select>
+          <input type="date" id="filterFromDate" class="form-control" onchange="renderAllBillsTable()" />
+          <input type="date" id="filterToDate" class="form-control" onchange="renderAllBillsTable()" />
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr><th>Bill No</th><th>Date</th><th>Customer</th><th>Items</th><th>Payment (Cash/UPI)</th><th>Referred By</th><th>Total</th><th>Status / Due</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="allBillsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. AMC / 6-MONTH & 1-YEAR SERVICE REMINDERS -->
+      <div class="card" style="border-top: 4px solid #f59e0b;">
+        <h3>🔔 AMC एवं 6-Month / 1-Year Service Follow-up Reminders</h3>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead><tr><th>Bill No &amp; Date</th><th>ग्राहक व मोबाइल</th><th>सर्विस / आइटम</th><th>Days Passed</th><th>Action</th></tr></thead>
+            <tbody id="amcRemindersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5. SUPER ADMIN MASTER HUB (Visible only to Super Admin) -->
+      <div id="superadmin" style="display: none;">
+        <div class="module-banner" style="margin-top: 1.5rem;">
+          <div>
+            <h2>🛡️ Super Admin Master Control Center</h2>
+            <p style="font-size: 0.86rem; opacity: 0.9;">5 Global Themes, Live Offer Banner, Invoice Branding, Custom Permissions, Reviews &amp; Backup</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-excel btn-sm" onclick="exportFullSystemBackup()">💾 Download JSON Backup</button>
+            <label class="btn btn-accent btn-sm" style="cursor:pointer; margin:0;">
+              📤 Restore Backup
+              <input type="file" accept=".json" onchange="restoreSystemBackup(event)" style="display:none;" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 5 Global Themes -->
+        <div class="card">
+          <h3>🎨 1. Global Theme &amp; Look Studio (5 थीम्स)</h3>
+          <div class="grid-3">
+            <div id="cardLook_crimson" class="theme-choice-card" onclick="setGlobalLook('crimson')"><strong>Obsidian Crimson</strong><p style="font-size:0.78rem; color:var(--muted);">Matte Black + Ruby Red &amp; Gold</p></div>
+            <div id="cardLook_cybermint" class="theme-choice-card" onclick="setGlobalLook('cybermint')"><strong>Cyber Mint &amp; Graphite</strong><p style="font-size:0.78rem; color:var(--muted);">Charcoal Slate + Neon Mint</p></div>
+            <div id="cardLook_amber" class="theme-choice-card" onclick="setGlobalLook('amber')"><strong>Sunset Amber &amp; Espresso</strong><p style="font-size:0.78rem; color:var(--muted);">Deep Coffee + Warm Amber</p></div>
+            <div id="cardLook_nordic" class="theme-choice-card" onclick="setGlobalLook('nordic')"><strong>Nordic Pearl &amp; Teal</strong><p style="font-size:0.78rem; color:var(--muted);">Crisp Pearl + Deep Teal &amp; Coral</p></div>
+            <div id="cardLook_amethyst" class="theme-choice-card" onclick="setGlobalLook('amethyst')"><strong>Amethyst Slate</strong><p style="font-size:0.78rem; color:var(--muted);">Electric Purple + Cyan Glow</p></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Live Offer Banner & Links -->
+          <div class="card">
+            <h3>📢 2. Live Offer Banner, Maps &amp; Social Links</h3>
+            <form onsubmit="saveSocialLinks(event)">
+              <div class="form-group" style="background: rgba(250,204,21,0.12); padding: 9px; border-radius: 8px; border: 1px solid #facc15;">
+                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                  <input type="checkbox" id="adminOfferActive" style="width:17px;height:17px;" />
+                  <span>वेबसाइट के ऊपर Live Offer पट्टी चालू करें</span>
+                </label>
+                <input type="text" id="adminOfferText" class="form-control" style="margin-top:6px;" />
+              </div>
+              <div class="form-group"><label>🗺️ Google Maps URL</label><input type="url" id="adminGmapsUrl" class="form-control" /></div>
+              <div class="form-group"><label>⭐ Google Review URL</label><input type="url" id="adminGreviewUrl" class="form-control" /></div>
+              <div class="grid-2" style="gap:8px;">
+                <div class="form-group"><label>Facebook URL</label><input type="url" id="adminFbUrl" class="form-control" /></div>
+                <div class="form-group"><label>Instagram URL</label><input type="url" id="adminIgUrl" class="form-control" /></div>
+              </div>
+              <button type="submit" class="btn btn-whatsapp btn-sm" style="width:100%;">💾 Save Banner &amp; Links</button>
+            </form>
           </div>
 
-          <div class="grid-4" style="margin-bottom: 1.5rem;">
-            <div class="stat-card" style="border-left-color: #2563eb;">
-              <h4>कुल बिक्री (Gross Sales)</h4>
-              <div class="stat-val" id="anaTotalRev">₹0.00</div>
-              <small id="anaMonthlyGrowthText" style="color:#16a34a; font-weight:700;">📈 +0% vs Last Month</small>
-            </div>
-            <div class="stat-card" style="border-left-color: #dc2626;">
-              <h4>दुकान का कुल खर्च (Total Expenses)</h4>
-              <div class="stat-val" id="anaTotalExpense">₹0.00</div>
-              <small style="color:var(--muted);">पार्ट्स खरीद, किराया, बिजली आदि</small>
-            </div>
-            <div class="stat-card" style="border-left-color: #16a34a;">
-              <h4>शुद्ध मुनाफा (Net Profit)</h4>
-              <div class="stat-val" id="anaNetProfit" style="color:#16a34a;">₹0.00</div>
-              <small style="color:var(--muted);">Sales − Expenses</small>
-            </div>
-            <div class="stat-card" style="border-left-color: #0d9488;">
-              <h4>रिकवरी दर व औसत बिल</h4>
-              <div class="stat-val" id="anaCollectionRate" style="font-size:1.2rem;">100%</div>
-              <small id="anaAvgBill" style="color:var(--muted);">Avg: ₹0.00</small>
-            </div>
+          <!-- Invoice Branding -->
+          <div class="card">
+            <h3>🧾 3. Invoice Branding &amp; Terms</h3>
+            <form onsubmit="saveInvoiceBranding(event)">
+              <div class="grid-2" style="gap:8px;">
+                <div class="form-group"><label>दुकान का नाम</label><input type="text" id="brandShopName" class="form-control" /></div>
+                <div class="form-group"><label>शुरुआती Bill No</label><input type="number" id="brandStartBillNo" class="form-control" /></div>
+              </div>
+              <div class="form-group"><label>टैगलाइन</label><input type="text" id="brandTagline" class="form-control" /></div>
+              <div class="grid-2" style="gap:8px;">
+                <div class="form-group"><label>पता व मोबाइल</label><input type="text" id="brandAddressLine" class="form-control" /></div>
+                <div class="form-group"><label>Default GSTIN</label><input type="text" id="adminDefaultGstin" class="form-control" /></div>
+              </div>
+              <div class="form-group"><label>नियम व शर्तें</label><textarea id="brandTerms" class="form-control" rows="2"></textarea></div>
+              <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">💾 Update A4 Invoice Format</button>
+            </form>
           </div>
+        </div>
 
-          <div class="grid-2">
-            <div class="card">
-              <h3>💰 Sales vs Expense = Net Profit विज़ुअल चार्ट</h3>
-              <div id="anaProfitBarChart" style="margin-top: 1rem;"></div>
-            </div>
-            <div class="card">
-              <h3>🎯 कमाई का स्रोत (CCTV vs Laptop Repair vs Hardware)</h3>
-              <div id="anaCategoryChart" style="margin-top: 1rem;"></div>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="card">
-              <h3>📅 साप्ताहिक पीक बिज़नेस ग्राफ़ (Mon – Sun)</h3>
-              <div id="anaWeeklyPeakChart" style="margin-top: 1rem;"></div>
-            </div>
-            <div class="card">
-              <h3>⏳ Pending Dues Aging Meter (बकाया कितना पुराना है)</h3>
-              <div id="anaDueAgingChart" style="margin-top: 1rem;"></div>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="card">
-              <h3>💳 पेमेंट माध्यम विश्लेषण (Cash / UPI / Bank)</h3>
-              <div id="anaPayModeChart" style="margin-top: 1rem;"></div>
-            </div>
-
-            <div class="card" style="border-top: 4px solid #dc2626;">
-              <h3>🧾 Daily Shop Expense Tracker (दुकान का रोज़ का खर्च जोड़ें)</h3>
-              <form onsubmit="addShopExpense(event)" style="display:grid; grid-template-columns: 1.2fr 1fr 0.8fr auto; gap:8px; margin-bottom:1rem;">
-                <input type="text" id="expTitle" class="form-control" placeholder="खर्च का विवरण (जैसे: पार्ट्स खरीद)" required />
-                <select id="expCat" class="form-control">
-                  <option value="Parts Purchase">Parts Purchase</option>
-                  <option value="Shop Rent/Bill">Rent / Electricity</option>
-                  <option value="Staff / Tea">Staff / Tea / Travel</option>
-                  <option value="Other">Other</option>
+        <!-- Custom Checkbox Permissions User Creator & Active Users -->
+        <div class="grid-2">
+          <div class="card">
+            <h3>👤 4. Create Staff User &amp; Custom Permissions</h3>
+            <form onsubmit="createNewUserAccount(event)">
+              <div class="form-group"><input type="text" id="newDispName" class="form-control" placeholder="पूरा नाम / पद नाम (जैसे: Rahul - Billing)*" required /></div>
+              <div class="grid-2" style="gap:8px;">
+                <div class="form-group"><input type="text" id="newUsername" class="form-control" placeholder="Username*" required /></div>
+                <div class="form-group"><input type="text" id="newPassword" class="form-control" placeholder="Password*" required /></div>
+              </div>
+              <div class="form-group">
+                <select id="newUserRole" class="form-control">
+                  <option value="staff">Staff / Operator (नीचे चुनी परमिशन लागू)</option>
+                  <option value="owner">Shop Owner (All Modules)</option>
+                  <option value="superadmin">Super Admin (Master Control)</option>
                 </select>
-                <input type="number" id="expAmount" class="form-control" placeholder="₹ राशि" min="1" required />
-                <button type="submit" class="btn btn-danger">+ जोड़ें</button>
-              </form>
-              <div class="table-responsive" style="max-height: 190px; overflow-y: auto;">
-                <table class="data-table"><thead><tr><th>Date</th><th>खर्च</th><th>Category</th><th>₹</th><th></th></tr></thead><tbody id="expensesListBody"></tbody></table>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. CREATE A4 BILL TAB -->
-        <div id="tab-create-bill" class="tab-panel">
-          <div class="module-banner no-print">
-            <div>
-              <h2>🧾 नया A4 इनवॉइस बनाएं (Smart A4 Billing Studio)</h2>
-              <p style="font-size: 0.88rem; opacity: 0.9;">मोबाइल नंबर डालें — पुराना ग्राहक ऑटो-फिल होगा और स्टॉक अपने आप अपडेट होगा</p>
-            </div>
-            <div style="background: #fef9c3; color: #0f172a; border: 1px solid #facc15; padding: 0.55rem 0.9rem; border-radius: 8px; display: flex; align-items: center; gap: 8px;">
-              <input type="checkbox" id="gstToggle" onchange="updateBillPreview()" style="width: 19px; height: 19px; cursor: pointer;" />
-              <label for="gstToggle" style="font-weight: 700; cursor: pointer; margin: 0;">GST जोड़ें</label>
-              <input type="number" id="gstPercent" value="18" min="0" max="28" onchange="updateBillPreview()" style="width: 55px; padding: 3px; border-radius: 4px; border: 1px solid #ccc; color: #0f172a; background: #fff;" />%
-            </div>
-          </div>
-
-          <div class="card no-print">
-            <div class="grid-3">
-              <div class="form-group">
-                <label>📱 मोबाइल नंबर डालें (Auto-Fill Customer)*</label>
-                <input type="text" id="custPhone" class="form-control" placeholder="10 अंकों का मोबाइल नंबर लिखें..." oninput="handleMobileLookup(); updateBillPreview();" />
-                <small id="custLookupHint" style="color: #16a34a; font-weight: 600; display: none;">✅ पुराना ग्राहक मिल गया — डेटा भर दिया गया है!</small>
+              <div class="tick-group" style="margin-bottom:0.8rem;">
+                <label class="tick-option"><input type="checkbox" id="permCreateBill" checked /> Billing</label>
+                <label class="tick-option"><input type="checkbox" id="permAllBills" checked /> All Bills</label>
+                <label class="tick-option"><input type="checkbox" id="permStock" checked /> Stock Hub</label>
+                <label class="tick-option"><input type="checkbox" id="permRepairs" checked /> Workshop</label>
+                <label class="tick-option"><input type="checkbox" id="permHr" /> Employees HR</label>
+                <label class="tick-option"><input type="checkbox" id="permDue" /> Due Khata</label>
               </div>
-              <div class="form-group"><label>👤 ग्राहक का नाम*</label><input type="text" id="custName" class="form-control" placeholder="ग्राहक का नाम लिखें" oninput="updateBillPreview()" /></div>
-              <div class="form-group"><label>📍 पता (Address)</label><input type="text" id="custAddress" class="form-control" placeholder="गाँव / शहर" oninput="updateBillPreview()" /></div>
-            </div>
-
-            <div class="grid-3">
-              <div class="form-group"><label>📅 बिल की तारीख</label><input type="date" id="billDateInput" class="form-control" onchange="updateBillPreview()" /></div>
-              <div id="gstNumberBox" class="form-group" style="display: none;"><label>Shop GSTIN Number</label><input type="text" id="shopGstin" class="form-control" placeholder="09XXXXX1234X1Z5" oninput="updateBillPreview()" /></div>
-            </div>
-
-            <datalist id="stockSuggestionsDatalist"></datalist>
-            <h4 style="margin: 1rem 0 0.4rem;">बिल के आइटम व सर्विस:</h4>
-            <div id="itemsContainer"></div>
-            <button type="button" onclick="addItemRow()" class="btn btn-accent btn-sm" style="margin-top: 0.4rem;">+ नया आइटम जोड़ें</button>
-
-            <div class="grid-3" style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border);">
-              <div class="form-group">
-                <label>💳 पेमेंट माध्यम:</label>
-                <div class="tick-group">
-                  <label class="tick-option"><input type="radio" name="payMode" value="Cash" checked onchange="updateBillPreview()" /> Cash</label>
-                  <label class="tick-option"><input type="radio" name="payMode" value="UPI (PhonePe/GPay/BharatPe)" onchange="updateBillPreview()" /> UPI</label>
-                  <label class="tick-option"><input type="radio" name="payMode" value="Bank / Card" onchange="updateBillPreview()" /> Bank / Card</label>
-                </div>
-              </div>
-              <div class="form-group">
-                <label>📌 पेमेंट स्थिति:</label>
-                <div class="tick-group">
-                  <label class="tick-option"><input type="radio" name="payStatus" value="Paid (पूरा जमा)" checked onchange="updateBillPreview()" /> Paid</label>
-                  <label class="tick-option"><input type="radio" name="payStatus" value="Partial (आधा जमा)" onchange="updateBillPreview()" /> Partial</label>
-                  <label class="tick-option"><input type="radio" name="payStatus" value="Unpaid (उधार)" onchange="updateBillPreview()" /> Unpaid</label>
-                </div>
-              </div>
-              <div class="form-group">
-                <label>डिस्काउंट (Discount ₹)</label>
-                <input type="number" id="billDiscount" class="form-control" value="0" min="0" oninput="updateBillPreview()" />
-                <div id="partialPaidBox" style="display: none; margin-top: 8px;">
-                  <label>अभी जमा राशि (Paid ₹):</label>
-                  <input type="number" id="paidAmountInput" class="form-control" value="0" min="0" oninput="updateBillPreview()" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- A4 INVOICE PREVIEW -->
-          <div id="printableInvoice" class="invoice-preview-box">
-            <div style="background: #0f172a; color: #ffffff; padding: 14px 18px; border-radius: 6px 6px 0 0; margin-bottom: 14px;">
-              <table style="width: 100%; border-collapse: collapse;">
-                <tr>
-                  <td style="width: 74px; vertical-align: middle;">
-                    <div style="width: 66px; height: 66px; background: #fff; border-radius: 50%; padding: 2px;" class="inject-logo"></div>
-                  </td>
-                  <td style="vertical-align: middle; padding-left: 12px;">
-                    <div id="invShopTitle" style="font-size: 1.45rem; font-weight: 900; color: #facc15; letter-spacing: 0.5px; line-height: 1.2;">SANDEEP COMPUTER WORLD</div>
-                    <div id="invShopTagline" style="font-size: 0.86rem; color: #e2e8f0; margin-top: 3px;">कंप्यूटर, लैपटॉप रिपेयरिंग व CCTV कैमरा इंस्टॉलेशन सेंटर</div>
-                    <div id="invShopAddressLine" style="font-size: 0.82rem; color: #cbd5e1; margin-top: 2px;">📍 जीयनपुर, आज़मगढ़ (उ.प्र.) &nbsp;|&nbsp; 📞 7388245758 (प्रो. संदीप यादव)</div>
-                    <div id="printGstinRow" style="display: none; font-size: 0.84rem; font-weight: 700; color: #facc15; margin-top: 2px;">GSTIN: <span id="prevGstin"></span></div>
-                  </td>
-                  <td style="width: 185px; vertical-align: middle; text-align: right;">
-                    <div style="background: #ffffff; color: #0f172a; padding: 8px 10px; border-radius: 6px; border: 2px solid #facc15; text-align: center;">
-                      <div id="invoiceTypeTitle" style="font-weight: 900; font-size: 0.82rem; color: #dc2626; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-bottom: 5px;">CASH MEMO / INVOICE</div>
-                      <div style="font-size: 0.84rem;"><strong>Bill No:</strong> <span id="prevBillNo" style="color:#0891b2; font-weight:800;">SCW-1001</span></div>
-                      <div style="font-size: 0.84rem;"><strong>Date:</strong> <span id="prevDate"></span></div>
-                    </div>
-                  </td>
-                </tr>
-              </table>
-            </div>
-
-            <table style="width: 100%; border-collapse: collapse; background: #f8fafc; border: 1.5px solid #cbd5e1; margin-bottom: 14px;">
-              <tr>
-                <td style="width: 58%; padding: 10px 12px; border-right: 1px solid #cbd5e1; vertical-align: top; font-size: 0.88rem; color: #0f172a;">
-                  <div style="font-size: 0.75rem; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 4px;">Billed To (ग्राहक विवरण):</div>
-                  <div style="font-size: 0.96rem; font-weight: 700;"><span id="prevCustName">______________________</span></div>
-                  <div style="margin-top: 3px;"><strong>मोबाइल:</strong> <span id="prevCustPhone">______________</span></div>
-                  <div style="margin-top: 2px;"><strong>पता:</strong> <span id="prevCustAddress">______________________</span></div>
-                </td>
-                <td style="width: 42%; padding: 10px 12px; vertical-align: top; font-size: 0.88rem; color: #0f172a; text-align: right;">
-                  <div style="font-size: 0.75rem; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 4px;">Payment Info:</div>
-                  <div><strong>माध्यम:</strong> <span id="prevPayMode">Cash</span></div>
-                  <div style="margin-top: 4px;"><strong>स्थिति:</strong> <span id="prevPayStatus" style="font-weight: 700; color: #166534;">Paid (पूरा जमा)</span></div>
-                </td>
-              </tr>
-            </table>
-
-            <table class="bill-table">
-              <thead>
-                <tr>
-                  <th style="width: 38px;">क्र.</th>
-                  <th>सामान / सर्विस का विवरण</th>
-                  <th style="width: 95px;">वारंटी</th>
-                  <th style="width: 55px;">मात्रा</th>
-                  <th style="width: 95px;">रेट (₹)</th>
-                  <th style="width: 105px;">कुल (₹)</th>
-                </tr>
-              </thead>
-              <tbody id="prevItemsBody"></tbody>
-            </table>
-
-            <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
-              <tr>
-                <td style="width: 54%; vertical-align: top; padding-right: 12px; font-size: 0.82rem; color: #475569;">
-                  <div style="background: #f8fafc; padding: 8px 10px; border-radius: 4px; border: 1px solid #e2e8f0;">
-                    <strong>नियम व शर्तें:</strong>
-                    <div id="invTermsContent" style="margin-top: 3px; white-space: pre-line;">1. बिका हुआ सामान वापस नहीं होगा।
-2. वारंटी केवल कंपनी की शर्तों के अनुसार ही मान्य होगी।</div>
-                  </div>
-                </td>
-                <td style="width: 46%; vertical-align: top;">
-                  <table style="width: 100%; border-collapse: collapse; color: #0f172a; font-size: 0.9rem; border: 1px solid #cbd5e1;">
-                    <tr><td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0;"><strong>Sub Total:</strong></td><td style="padding: 5px 8px; text-align: right; border-bottom: 1px solid #e2e8f0;">₹ <span id="prevSubTotal">0.00</span></td></tr>
-                    <tr id="prevDiscountRow" style="display: none;"><td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0;">Discount:</td><td style="padding: 5px 8px; text-align: right; border-bottom: 1px solid #e2e8f0;">- ₹ <span id="prevDiscount">0.00</span></td></tr>
-                    <tr id="prevGstRow" style="display: none; color: #0891b2; font-weight: 600;"><td style="padding: 5px 8px; border-bottom: 1px solid #e2e8f0;">GST (<span id="prevGstRate">18</span>%):</td><td style="padding: 5px 8px; text-align: right; border-bottom: 1px solid #e2e8f0;">+ ₹ <span id="prevGstAmount">0.00</span></td></tr>
-                    <tr style="background: #fef9c3; font-size: 1.05rem;"><td style="padding: 7px 8px;"><strong>Grand Total:</strong></td><td style="padding: 7px 8px; text-align: right;"><strong>₹ <span id="prevGrandTotal">0.00</span></strong></td></tr>
-                    <tr id="prevPaidRow" style="display: none; color: #166534;"><td style="padding: 5px 8px; border-top: 1px solid #cbd5e1;">Paid Amount:</td><td style="padding: 5px 8px; text-align: right; border-top: 1px solid #cbd5e1;">₹ <span id="prevPaidAmount">0.00</span></td></tr>
-                    <tr id="prevDueRow" style="display: none; color: #dc2626; font-weight: 700;"><td style="padding: 5px 8px; border-top: 1px solid #cbd5e1;">Balance Due (बकाया):</td><td style="padding: 5px 8px; text-align: right; border-top: 1px solid #cbd5e1;">₹ <span id="prevDueAmount">0.00</span></td></tr>
-                  </table>
-                </td>
-              </tr>
-            </table>
-
-            <table class="inv-footer-table">
-              <tr>
-                <td style="width: 58%;"><p style="font-weight: 700; color: #0f172a;">धन्यवाद! सेवा का अवसर देने के लिए आभार।</p></td>
-                <td style="width: 42%; text-align: center;"><p style="margin-bottom: 24px; color: #475569;">हस्ताक्षर (Authorized Signatory)</p><strong style="color: #0f172a;">संदीप यादव (Sandeep Computer World)</strong></td>
-              </tr>
-            </table>
-          </div>
-
-          <div class="no-print" style="margin-top: 1.5rem; display: flex; gap: 0.85rem; flex-wrap: wrap;">
-            <button type="button" onclick="saveAndPrintInvoice()" class="btn btn-primary">🖨️ Print A4 Bill</button>
-            <button type="button" onclick="downloadPdfOnly()" class="btn btn-accent">📥 1-Click Download PDF</button>
-            <button type="button" onclick="sendPdfOnWhatsApp()" class="btn btn-whatsapp">📄 Send PDF Bill on WhatsApp</button>
-            <button type="button" onclick="sendTextDetailsOnWhatsApp()" class="btn" style="background: #0d9488; color: #fff;">💬 Send Text Details on WhatsApp</button>
-          </div>
-        </div>
-
-        <!-- 4. ALL BILLS TAB -->
-        <div id="tab-bills" class="tab-panel no-print">
-          <div class="module-banner">
-            <div><h2>📂 बिल आर्काइव एवं लेजर (All Bills Explorer)</h2><p style="font-size: 0.88rem; opacity: 0.9;">तारीख, ग्राहक या पेमेंट स्टेटस से पुराने बिल खोजें</p></div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button class="btn btn-accent btn-sm" onclick="setBillDatePreset('today')">आज के बिल</button>
-              <button class="btn btn-primary btn-sm" onclick="setBillDatePreset('month')">इस महीने के बिल</button>
-              <button class="btn btn-sm" style="background:#fff; color:#0f172a;" onclick="setBillDatePreset('all')">सभी बिल</button>
-              <button class="btn btn-excel btn-sm" onclick="exportBillsExcel()">📥 Export Excel</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="grid-4" style="margin-bottom: 1rem;">
-              <div class="form-group"><label>🔍 खोजें</label><input type="text" id="billSearchInput" class="form-control" placeholder="Customer or SCW-..." oninput="renderBillsTable()" /></div>
-              <div class="form-group"><label>📌 स्टेटस</label><select id="filterStatusSelect" class="form-control" onchange="renderBillsTable()"><option value="ALL">सभी बिल</option><option value="PAID">केवल Paid</option><option value="DUE">केवल Due</option></select></div>
-              <div class="form-group"><label>📅 From Date</label><input type="date" id="filterFromDate" class="form-control" onchange="renderBillsTable()" /></div>
-              <div class="form-group"><label>📅 To Date</label><input type="date" id="filterToDate" class="form-control" onchange="renderBillsTable()" /></div>
-            </div>
-            <div class="table-responsive"><table class="data-table"><thead><tr><th>Bill No</th><th>Date</th><th>Customer</th><th>Items</th><th>Payment</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody id="allBillsBody"></tbody></table></div>
-          </div>
-        </div>
-
-        <!-- 5. SAVED CUSTOMERS TAB -->
-        <div id="tab-customers" class="tab-panel no-print">
-          <div class="module-banner"><div><h2>👥 स्थायी ग्राहक डायरेक्टरी</h2></div><button class="btn btn-excel btn-sm" onclick="exportCustomersExcel()">📥 Export Excel</button></div>
-          <div class="card">
-            <div class="form-group" style="max-width: 400px;"><input type="text" id="custSearchInput" class="form-control" placeholder="नाम, मोबाइल या पते से खोजें..." oninput="renderCustomersTable()" /></div>
-            <div class="table-responsive"><table class="data-table"><thead><tr><th>#</th><th>नाम</th><th>मोबाइल</th><th>पता</th><th>अंतिम विज़िट</th><th>Action</th></tr></thead><tbody id="savedCustomersBody"></tbody></table></div>
-          </div>
-        </div>
-
-        <!-- 6. REPAIRING JOB SHEET TAB -->
-        <div id="tab-repairs" class="tab-panel no-print">
-          <div class="module-banner"><div><h2>🔧 रिपेयरिंग वर्कशॉप ट्रैकर</h2></div><button class="btn btn-excel btn-sm" onclick="exportRepairsExcel()">📥 Export Excel</button></div>
-          <div class="card">
-            <form onsubmit="addRepairJob(event)" class="grid-3" style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border);">
-              <div class="form-group"><input type="text" id="repCustName" class="form-control" placeholder="ग्राहक का नाम*" required /></div>
-              <div class="form-group"><input type="text" id="repCustPhone" class="form-control" placeholder="मोबाइल नंबर*" required /></div>
-              <div class="form-group"><input type="text" id="repDevice" class="form-control" placeholder="डिवाइस*" required /></div>
-              <div class="form-group"><input type="text" id="repIssue" class="form-control" placeholder="समस्या*" required /></div>
-              <div class="form-group"><input type="number" id="repCost" class="form-control" placeholder="अनुमानित खर्च ₹" required /></div>
-              <div class="form-group"><button type="submit" class="btn btn-primary" style="width: 100%;">+ एंट्री जोड़ें</button></div>
+              <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">➕ Create User</button>
             </form>
-            <div class="table-responsive"><table class="data-table"><thead><tr><th>Job ID</th><th>Customer</th><th>Device &amp; Issue</th><th>Est. Cost</th><th>Status</th><th>Action</th></tr></thead><tbody id="repairsBody"></tbody></table></div>
-          </div>
-        </div>
-
-        <!-- 7. STOCK & RATE LIST WITH LOW-STOCK QUANTITY TRACKER -->
-        <div id="tab-stock" class="tab-panel no-print">
-          <div class="module-banner">
-            <div><h2>📦 स्टॉक व सर्विस रेट लिस्ट (Auto Low-Stock Alert &lt;2 पीस)</h2></div>
-            <button class="btn btn-excel btn-sm" onclick="exportStockExcel()">📥 Export Excel</button>
-          </div>
-          <div class="card">
-            <form id="stockForm" onsubmit="saveStockItem(event)" style="display:grid; grid-template-columns: 2fr 1fr 0.8fr 1fr auto; gap:8px; margin-bottom: 1.5rem;">
-              <input type="hidden" id="stkEditIndex" value="-1" />
-              <input type="text" id="stkName" class="form-control" placeholder="सामान / सर्विस का नाम*" required />
-              <input type="number" id="stkRate" class="form-control" placeholder="रेट (₹)*" required />
-              <input type="number" id="stkQty" class="form-control" placeholder="मात्रा (Qty)*" value="10" min="0" required />
-              <input type="text" id="stkWarranty" class="form-control" placeholder="वारंटी (1 Year)" />
-              <div style="display: flex; gap: 6px;">
-                <button type="submit" id="stkSubmitBtn" class="btn btn-primary">+ जोड़ें</button>
-                <button type="button" id="stkCancelEditBtn" class="btn btn-danger" style="display:none;" onclick="cancelStockEdit()">✕</button>
-              </div>
-            </form>
-            <div class="table-responsive"><table class="data-table"><thead><tr><th>#</th><th>सामान / सर्विस</th><th>रेट (₹)</th><th>Available Qty</th><th>वारंटी</th><th>Actions</th></tr></thead><tbody id="stockBody"></tbody></table></div>
-          </div>
-        </div>
-
-        <!-- 8. AMC / 6-MONTH & 1-YEAR SERVICE REMINDERS TAB -->
-        <div id="tab-amc" class="tab-panel no-print">
-          <div class="module-banner">
-            <div>
-              <h2>🔔 AMC एवं 6-Month / 1-Year Service Follow-up Reminders</h2>
-              <p style="font-size: 0.88rem; opacity: 0.9;">CCTV कैमरा व लैपटॉप सर्विस के 6 महीने / 1 साल पूरे होने वाले ग्राहकों को 1-क्लिक WhatsApp रिमाइंडर भेजें</p>
-            </div>
-          </div>
-          <div class="card">
-            <div class="table-responsive">
-              <table class="data-table">
-                <thead><tr><th>Bill No &amp; Date</th><th>ग्राहक व मोबाइल</th><th>सर्विस / आइटम</th><th>अवधि (Days Passed)</th><th>1-Click Follow-up</th></tr></thead>
-                <tbody id="amcRemindersBody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- 9. DUE / UDHAAR KHATA TAB -->
-        <div id="tab-due" class="tab-panel no-print">
-          <div class="module-banner"><div><h2>💰 बकाया खाता एवं WhatsApp रिमाइंडर</h2></div><button class="btn btn-excel btn-sm" onclick="exportDueExcel()">📥 Export Excel</button></div>
-          <div class="card">
-            <div class="table-responsive"><table class="data-table"><thead><tr><th>Bill No &amp; Date</th><th>Customer</th><th>Total</th><th>Paid</th><th>Due</th><th>Actions</th></tr></thead><tbody id="dueBody"></tbody></table></div>
-          </div>
-        </div>
-
-        <!-- 10. MASTER SUPER ADMIN HUB -->
-        <div id="tab-superadmin" class="tab-panel no-print">
-          <div class="module-banner">
-            <div>
-              <h2>🛡️ Super Admin Master Control Center</h2>
-              <p style="font-size: 0.88rem; opacity: 0.9;">5 New Global Themes, Live Offer Banner, Invoice Branding, Custom Permissions, Reviews &amp; Security</p>
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-excel btn-sm" onclick="exportFullSystemBackup()">💾 Download JSON Backup</button>
-              <label class="btn btn-accent btn-sm" style="cursor:pointer; margin:0;">
-                📤 Restore Backup
-                <input type="file" accept=".json" onchange="restoreSystemBackup(event)" style="display:none;" />
-              </label>
-            </div>
-          </div>
-
-          <div class="card" style="border-top: 4px solid var(--primary);">
-            <h3>🎨 1. Global Theme &amp; Look Studio (5 बिल्कुल नई थीम्स)</h3>
-            <p style="color: var(--muted); font-size: 0.86rem; margin-bottom: 1rem;">कोई भी थीम चुनें—पूरी वेबसाइट, लॉगिन पेज और डैशबोर्ड तुरंत नए रंग में बदल जाएगा:</p>
-            <div class="grid-3">
-              <div id="cardLook_crimson" class="theme-choice-card" onclick="setGlobalLook('crimson')">
-                <div style="display:flex; gap:6px; margin-bottom:6px;"><span style="width:18px;height:18px;border-radius:50%;background:#0f0a12;"></span><span style="width:18px;height:18px;border-radius:50%;background:#be123c;"></span><span style="width:18px;height:18px;border-radius:50%;background:#facc15;"></span></div>
-                <strong>Obsidian Crimson</strong>
-                <p style="font-size:0.8rem; color:var(--muted);">Matte Black + Ruby Red &amp; Gold</p>
-              </div>
-              <div id="cardLook_cybermint" class="theme-choice-card" onclick="setGlobalLook('cybermint')">
-                <div style="display:flex; gap:6px; margin-bottom:6px;"><span style="width:18px;height:18px;border-radius:50%;background:#0a1214;"></span><span style="width:18px;height:18px;border-radius:50%;background:#059669;"></span><span style="width:18px;height:18px;border-radius:50%;background:#34d399;"></span></div>
-                <strong>Cyber Mint &amp; Graphite</strong>
-                <p style="font-size:0.8rem; color:var(--muted);">Charcoal Slate + Neon Mint</p>
-              </div>
-              <div id="cardLook_amber" class="theme-choice-card" onclick="setGlobalLook('amber')">
-                <div style="display:flex; gap:6px; margin-bottom:6px;"><span style="width:18px;height:18px;border-radius:50%;background:#17110c;"></span><span style="width:18px;height:18px;border-radius:50%;background:#d97706;"></span><span style="width:18px;height:18px;border-radius:50%;background:#fbbf24;"></span></div>
-                <strong>Sunset Amber &amp; Espresso</strong>
-                <p style="font-size:0.8rem; color:var(--muted);">Deep Coffee + Warm Amber</p>
-              </div>
-              <div id="cardLook_nordic" class="theme-choice-card" onclick="setGlobalLook('nordic')">
-                <div style="display:flex; gap:6px; margin-bottom:6px;"><span style="width:18px;height:18px;border-radius:50%;background:#082624;"></span><span style="width:18px;height:18px;border-radius:50%;background:#0f766e;"></span><span style="width:18px;height:18px;border-radius:50%;background:#f97316;"></span></div>
-                <strong>Nordic Pearl &amp; Teal</strong>
-                <p style="font-size:0.8rem; color:var(--muted);">Crisp Pearl + Deep Teal &amp; Coral</p>
-              </div>
-              <div id="cardLook_amethyst" class="theme-choice-card" onclick="setGlobalLook('amethyst')">
-                <div style="display:flex; gap:6px; margin-bottom:6px;"><span style="width:18px;height:18px;border-radius:50%;background:#110d24;"></span><span style="width:18px;height:18px;border-radius:50%;background:#7c3aed;"></span><span style="width:18px;height:18px;border-radius:50%;background:#38bdf8;"></span></div>
-                <strong>Amethyst Slate</strong>
-                <p style="font-size:0.8rem; color:var(--muted);">Electric Purple + Cyan Glow</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="card" style="border-top: 4px solid #f59e0b;">
-              <h3>📢 2. Live Offer Banner, Google Maps &amp; Social Links</h3>
-              <form onsubmit="saveSocialLinks(event)">
-                <div class="form-group" style="background: rgba(250,204,21,0.12); padding: 10px; border-radius: 8px; border: 1px solid #facc15;">
-                  <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
-                    <input type="checkbox" id="adminOfferActive" style="width:18px;height:18px;" />
-                    <span>वेबसाइट के सबसे ऊपर Live Offer पट्टी चालू करें</span>
-                  </label>
-                  <input type="text" id="adminOfferText" class="form-control" style="margin-top:6px;" placeholder="जैसे: 🎉 स्पेशल ऑफर: लैपटॉप सर्विस व SSD अपग्रेड पर भारी छूट!" />
-                </div>
-                <div class="form-group"><label>🗺️ Google Maps Shop Location URL</label><input type="url" id="adminGmapsUrl" class="form-control" /></div>
-                <div class="form-group"><label>⭐ Google Ratings &amp; Review Link</label><input type="url" id="adminGreviewUrl" class="form-control" /></div>
-                <div class="grid-2" style="gap:10px;">
-                  <div class="form-group"><label>📘 Facebook URL</label><input type="url" id="adminFbUrl" class="form-control" /></div>
-                  <div class="form-group"><label>📸 Instagram URL</label><input type="url" id="adminIgUrl" class="form-control" /></div>
-                </div>
-                <button type="submit" class="btn btn-whatsapp" style="width: 100%;">💾 Save Banner &amp; Links</button>
-              </form>
-            </div>
-
-            <div class="card" style="border-top: 4px solid #0d9488;">
-              <h3>🧾 3. Invoice &amp; Shop Branding Customizer</h3>
-              <form onsubmit="saveInvoiceBranding(event)">
-                <div class="grid-2" style="gap:10px;">
-                  <div class="form-group"><label>दुकान का नाम</label><input type="text" id="brandShopName" class="form-control" value="SANDEEP COMPUTER WORLD" /></div>
-                  <div class="form-group"><label>शुरुआती Bill Number</label><input type="number" id="brandStartBillNo" class="form-control" value="1001" /></div>
-                </div>
-                <div class="form-group"><label>टैगलाइन</label><input type="text" id="brandTagline" class="form-control" /></div>
-                <div class="grid-2" style="gap:10px;">
-                  <div class="form-group"><label>पता व मोबाइल लाइन</label><input type="text" id="brandAddressLine" class="form-control" /></div>
-                  <div class="form-group"><label>डिफ़ॉल्ट GSTIN</label><input type="text" id="adminDefaultGstin" class="form-control" /></div>
-                </div>
-                <div class="form-group"><label>नियम व शर्तें</label><textarea id="brandTerms" class="form-control" rows="2"></textarea></div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">💾 Update A4 Invoice Format</button>
-              </form>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="card" style="border-top: 4px solid #2563eb;">
-              <h3>👤 4. Create Staff User &amp; Custom Checkbox Permissions</h3>
-              <form onsubmit="createNewUserAccount(event)">
-                <div class="form-group"><label>पूरा नाम / पद नाम*</label><input type="text" id="newDispName" class="form-control" placeholder="जैसे: Rahul (Billing Counter)" required /></div>
-                <div class="grid-2" style="gap: 10px;">
-                  <div class="form-group"><label>Username*</label><input type="text" id="newUsername" class="form-control" required /></div>
-                  <div class="form-group"><label>Password*</label><input type="text" id="newPassword" class="form-control" required /></div>
-                </div>
-                <div class="form-group">
-                  <label>बेस रोल (Base Role)</label>
-                  <select id="newUserRole" class="form-control">
-                    <option value="staff">Staff / Operator (नीचे चुनी गई परमिशन लागू होंगी)</option>
-                    <option value="owner">Shop Owner (All Business Modules)</option>
-                    <option value="superadmin">Super Admin (Full Master Control)</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label>किस-किस टैब की अनुमति देनी है (Custom Permissions):</label>
-                  <div class="tick-group">
-                    <label class="tick-option"><input type="checkbox" id="permCreateBill" checked /> नया A4 बिल</label>
-                    <label class="tick-option"><input type="checkbox" id="permAllBills" checked /> पुराने बिल</label>
-                    <label class="tick-option"><input type="checkbox" id="permRepairs" checked /> रिपेयरिंग शीट</label>
-                    <label class="tick-option"><input type="checkbox" id="permStock" checked /> स्टॉक व रेट लिस्ट</label>
-                    <label class="tick-option"><input type="checkbox" id="permDue" /> Due / उधार खाता</label>
-                    <label class="tick-option"><input type="checkbox" id="permAnalytics" /> BI Analytics &amp; मुनाफा</label>
-                  </div>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%;">➕ Create User with Permissions</button>
-              </form>
-            </div>
-
-            <div class="card" style="border-top: 4px solid #7c3aed;">
-              <h3>⭐ 5. Website Customer Reviews Manager</h3>
-              <form onsubmit="addPublicReview(event)" style="margin-bottom: 1rem;">
-                <div class="grid-2" style="gap:10px;">
-                  <div class="form-group"><input type="text" id="revAuthor" class="form-control" placeholder="ग्राहक का नाम व शहर*" required /></div>
-                  <div class="form-group"><input type="text" id="revTitle" class="form-control" placeholder="रिव्यू शीर्षक*" required /></div>
-                </div>
-                <div class="form-group"><input type="text" id="revBody" class="form-control" placeholder="ग्राहक का अनुभव लिखें...*" required /></div>
-                <button type="submit" class="btn btn-accent btn-sm" style="width: 100%;">+ वेबसाइट पर रिव्यू जोड़ें</button>
-              </form>
-              <div id="adminReviewsList" style="max-height: 170px; overflow-y: auto; font-size: 0.85rem;"></div>
-            </div>
           </div>
 
           <div class="card">
-            <h3>🔑 सक्रिय यूज़र अकाउंट्स व परमिशन विवरण</h3>
-            <div class="table-responsive">
-              <table class="data-table">
-                <thead><tr><th>#</th><th>Display Name</th><th>Username</th><th>Password</th><th>Role</th><th>Actions</th></tr></thead>
-                <tbody id="superAdminUsersBody"></tbody>
-              </table>
+            <h3>🔑 सक्रिय यूज़र अकाउंट्स व Cleanup Tools</h3>
+            <div class="table-responsive" style="max-height:175px; overflow-y:auto; margin-bottom:0.75rem;">
+              <table class="data-table"><thead><tr><th>Name</th><th>User</th><th>Pass</th><th>Role</th><th>Action</th></tr></thead><tbody id="superAdminUsersBody"></tbody></table>
             </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="card" style="border-top: 4px solid #dc2626;">
-              <h3>🚨 6. Security Monitor (Failed Login Attempts)</h3>
-              <div class="table-responsive" style="max-height: 180px; overflow-y: auto;">
-                <table class="data-table"><thead><tr><th>समय</th><th>प्रयास किया गया Username</th><th>Status</th></tr></thead><tbody id="failedLoginsBody"></tbody></table>
-              </div>
-            </div>
-
-            <div class="card" style="border-top: 4px solid #dc2626;">
-              <h3>🧹 7. Database Cleanup &amp; Reset Tools</h3>
-              <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem;">टेस्टिंग के बाद डमी बिल, खर्च या लॉग्स साफ करने के लिए उपयोग करें:</p>
-              <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <button class="btn btn-danger btn-sm" onclick="cleanupDatabase('bills')">🗑️ Clear All Bills</button>
-                <button class="btn btn-danger btn-sm" onclick="cleanupDatabase('expenses')">🗑️ Clear Expenses</button>
-                <button class="btn btn-danger btn-sm" onclick="cleanupDatabase('logs')">🗑️ Clear Security Logs</button>
-              </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-danger btn-sm" onclick="cleanupDatabase('bills')">🗑️ Clear Bills</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="cleanupDatabase('expenses')">🗑️ Clear Expenses</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="cleanupDatabase('logs')">🗑️ Clear Logs</button>
             </div>
           </div>
         </div>
-
       </div>
-    </div>
 
-    <!-- Mobile App-Style Bottom Navigation Dock -->
-    <div class="mobile-bottom-dock no-print">
-      <button class="dock-btn" onclick="switchTab('tab-overview', null)"><span class="dock-ico">📊</span><span>Overview</span></button>
-      <button id="dockNewBill" class="dock-btn" onclick="openFreshBill()"><span class="dock-ico">🧾</span><span>New Bill</span></button>
-      <button id="dockAllBills" class="dock-btn" onclick="switchTab('tab-bills', null)"><span class="dock-ico">📂</span><span>Bills</span></button>
-      <button id="dockDue" class="dock-btn" onclick="switchTab('tab-due', null)"><span class="dock-ico">💰</span><span>Due</span></button>
-      <button class="dock-btn" onclick="document.getElementById('erpSidebar').classList.toggle('open')"><span class="dock-ico">☰</span><span>More</span></button>
-    </div>
-
-  </div>
-
-  <!-- Quick Rate Lookup Modal -->
-  <div id="quickRateModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:2000; align-items:center; justify-content:center; padding:1rem;">
-    <div class="card" style="max-width:520px; width:100%; margin:0;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
-        <h3>🧮 Quick Rate &amp; Stock Lookup</h3>
-        <button class="btn btn-danger btn-sm" onclick="document.getElementById('quickRateModal').style.display='none'">✕</button>
-      </div>
-      <input type="text" id="quickRateSearch" class="form-control" placeholder="सामान या सर्विस का नाम लिखकर तुरंत रेट देखें..." oninput="renderQuickRateModal()" style="margin-bottom:0.8rem;" />
-      <div class="table-responsive" style="max-height:260px; overflow-y:auto;">
-        <table class="data-table"><thead><tr><th>आइटम</th><th>रेट (₹)</th><th>Stock</th><th>वारंटी</th></tr></thead><tbody id="quickRateModalBody"></tbody></table>
-      </div>
     </div>
   </div>
 
-  <script src="css/script.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/erp-modules.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initErpChrome("dashboard");
+      initDashboardPage();
+    });
+  </script>
 </body>
 </html>
