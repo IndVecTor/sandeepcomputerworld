@@ -39,7 +39,7 @@ function generateLogoSVG(uid) {
   </svg>`;
 }
 
-// 2. Bilingual Dictionary
+// 2. Bilingual Dictionary (All Pages)
 const TRANSLATIONS = {
   hi: {
     nav_home: "होम (Home)", nav_services: "सेवाएं (Services)", nav_about: "हमारे बारे में", nav_contact: "संपर्क करें", nav_login: "ऑफिशियल लॉगिन",
@@ -56,11 +56,17 @@ const TRANSLATIONS = {
     wa_box_title: "💬 सीधे संदीप यादव जी को WhatsApp मैसेज भेजें",
     wa_box_sub: "अपनी समस्या लिखें और सीधे WhatsApp पर तुरंत जवाब पाएं",
     btn_send_wa: "WhatsApp पर मैसेज भेजें ➤",
-    about_title: "Sandeep Computer World के बारे में",
+    srv_badge: "IT Hardware, Chip-Level Repair & CCTV Solutions",
+    srv_hero_title: "हमारी सभी प्रोफेशनल <span>तकनीकी सेवाएं</span>",
+    srv_hero_desc: "लैपटॉप रिपेयरिंग, कस्टम कंप्यूटर असेंबलिंग, डेटा रिकवरी और घर-दुकान के लिए 24x7 HD/IP CCTV सिक्योरिटी इंस्टॉलेशन — सीधे प्रो. संदीप यादव की देखरेख में।",
+    abt_badge: "जीयनपुर, आज़मगढ़ का भरोसेमंद टेक ब्रांड",
+    abt_hero_sub: "ईमानदार तकनीकी सलाह, पारदर्शी बिलिंग और आधुनिक सिक्योरिटी समाधानों के साथ आपकी सेवा में समर्पित।",
+    about_title: "<span>Sandeep Computer World</span> के बारे में जानें",
     about_p1: "<strong>संदीप कंप्यूटर वर्ल्ड (Sandeep Computer World)</strong> जीयनपुर, आज़मगढ़ का एक प्रमुख और विश्वसनीय कंप्यूटर, लैपटॉप रिपेयरिंग और CCTV सिक्योरिटी सर्विस सेंटर है। इसके संस्थापक और मुख्य संचालक <strong>संदीप यादव (Sandeep Yadav)</strong> हैं।",
     about_p2: "हमारा उद्देश्य ग्राहकों को उचित दाम पर ईमानदार, तेज़ और टिकाऊ तकनीकी सेवा प्रदान करना है। चाहे आपके लैपटॉप में कोई खराबी हो या आपको अपने घर और दुकान की सुरक्षा के लिए CCTV कैमरा लगवाना हो—हम हर काम पूरी जिम्मेदारी के साथ करते हैं।",
-    contact_title: "हमसे संपर्क करें (Contact Us)",
-    contact_sub: "किसी भी पूछताछ या सर्विस बुकिंग के लिए सीधे कॉल या व्हाट्सएप करें",
+    cnt_badge: "24x7 WhatsApp Support & Shop Visit",
+    contact_title: "हमसे सीधे <span>संपर्क करें</span> (Contact Us)",
+    contact_sub: "किसी भी लैपटॉप रिपेयरिंग, कंप्यूटर सर्विस या CCTV कैमरा इंस्टॉलेशन की बुकिंग के लिए सीधे कॉल करें, WhatsApp करें या Google Maps से हमारी दुकान पर आएं।",
     login_sub_brand: "ऑफिशियल स्टाफ एवं एडमिन पोर्टल",
     back_home: "← वापस Home पर जाएं",
     login_title: "ऑफिशियल लॉगिन (Official Login)",
@@ -85,11 +91,17 @@ const TRANSLATIONS = {
     wa_box_title: "💬 Send Direct WhatsApp Message to Sandeep Yadav",
     wa_box_sub: "Describe your issue and get an instant reply on WhatsApp",
     btn_send_wa: "Send Message on WhatsApp ➤",
-    about_title: "About Sandeep Computer World",
+    srv_badge: "IT Hardware, Chip-Level Repair & CCTV Solutions",
+    srv_hero_title: "All Our Professional <span>Technical Services</span>",
+    srv_hero_desc: "Laptop repairing, custom PC assembling, data recovery, and 24x7 HD/IP CCTV security installation managed directly by Prop. Sandeep Yadav.",
+    abt_badge: "Trusted Tech Brand of Jiyanpur, Azamgarh",
+    abt_hero_sub: "Dedicated to serving you with honest technical advice, transparent billing, and modern security solutions.",
+    about_title: "About <span>Sandeep Computer World</span>",
     about_p1: "<strong>Sandeep Computer World</strong> is a leading and trusted computer, laptop repairing, and CCTV security service center in Jiyanpur, Azamgarh, founded and managed by <strong>Sandeep Yadav</strong>.",
     about_p2: "Our mission is to provide honest, fast, and durable technical services at fair prices. Whether your laptop needs repair or you want CCTV security for your home and shop, we deliver every job with complete dedication.",
-    contact_title: "Contact Us",
-    contact_sub: "Call or WhatsApp directly for any inquiry or service booking",
+    cnt_badge: "24x7 WhatsApp Support & Shop Visit",
+    contact_title: "Get In <span>Touch With Us</span> (Contact Us)",
+    contact_sub: "Call directly, message on WhatsApp, or visit our shop via Google Maps for any laptop, computer, or CCTV service booking.",
     login_sub_brand: "Official Staff & Admin Portal",
     back_home: "← Back to Home",
     login_title: "Official Login",
@@ -912,7 +924,6 @@ function renderBillsTable() {
     return matchText && matchFrom && matchTo && matchStatus;
   });
 
-  // Update Filtered Summary Cards
   const sumTotal = filtered.reduce((s, b) => s + Number(b.grandTotal || 0), 0);
   const sumPaid = filtered.reduce((s, b) => s + Number(b.paidAmount || 0), 0);
   const sumDue = filtered.reduce((s, b) => s + Number(b.dueAmount || 0), 0);
