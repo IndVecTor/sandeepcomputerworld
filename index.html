@@ -124,41 +124,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Interactive Instant Cost Estimator Widget -->
-    <div class="card bento-card" style="border-top: 4px solid var(--accent); background: linear-gradient(135deg, rgba(var(--glow-rgb), 0.06), transparent);">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
-        <div>
-          <h3 style="margin-bottom: 2px;">🧮 तुरंत अनुमानित खर्च जानें (Instant Rate Estimator)</h3>
-          <p style="font-size: 0.85rem; color: var(--muted);">अपनी ज़रूरत चुनें और घर बैठे तुरंत अनुमानित रेट देखें</p>
-        </div>
-        <span class="status-pill pill-paid">No Hidden Charges</span>
-      </div>
-
-      <div class="grid-4" style="align-items: end;">
-        <div class="form-group" style="margin-bottom: 0;">
-          <label>सर्विस / अपग्रेड चुनें</label>
-          <select id="estServiceType" class="form-control" onchange="calculateInstantEstimate()">
-            <option value="1450">📹 2MP HD CCTV Camera (Per Camera)</option>
-            <option value="2200">🚀 256GB NVMe / SATA SSD Upgrade</option>
-            <option value="3200">🚀 512GB NVMe SSD Upgrade</option>
-            <option value="300">💻 Laptop General Service &amp; Cleaning</option>
-            <option value="400">🪟 Windows 10/11 + Full Software</option>
-          </select>
-        </div>
-        <div class="form-group" style="margin-bottom: 0;">
-          <label>मात्रा (Quantity)</label>
-          <input type="number" id="estQtyInput" class="form-control" value="1" min="1" max="50" oninput="calculateInstantEstimate()" />
-        </div>
-        <div class="form-group" style="margin-bottom: 0;">
-          <label>अनुमानित खर्च (Est. Cost)</label>
-          <div id="estPriceOutput" style="font-size: 1.45rem; font-weight: 900; color: var(--primary); padding: 0.35rem 0;">₹1,450</div>
-        </div>
-        <div>
-          <button type="button" onclick="bookEstimateOnWhatsApp()" class="btn btn-whatsapp" style="width: 100%;">📲 WhatsApp पर बुक करें</button>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- Reviews & Quick WhatsApp Message -->
