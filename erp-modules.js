@@ -1,0 +1,860 @@
+// ==================== 1. DASHBOARD OVERVIEW, BI ANALYTICS & SUPER ADMIN ====================
+function initDashboardPage() {
+  const role = localStorage.getItem("scw_auth_role");
+  if (role === "superadmin") {
+    const saSection = document.getElementById("superadmin");
+    if (saSection) saSection.style.display = "block";
+    renderSuperAdminControls();
+  }
+  renderDashboardAnalytics();
+  renderAllBillsTable();
+  renderAmcReminders();
+}
+
+function addShopExpense(e) {
+  e.preventDefault();
+  const exps = getDB("scw_expenses", []);
+  exps.unshift({
+    id: Date.now(),
+    date: new Date().toISOString().slice(0, 10),
+    title: document.getElementById("expTitle").value.trim(),
+    cat: document.getElementById("expCat").value,
+    amount: parseFloat(document.getElementById("expAmount").value) || 0
+  });
+  setDB("scw_expenses", exps);
+  e.target.reset();
+  renderDashboardAnalytics();
+}
+
+function deleteShopExpense(id) {
+  setDB("scw_expenses", getDB("scw_expenses", []).filter(x => x.id !== id));
+  renderDashboardAnalytics();
+}
+
+function renderDashboardAnalytics() {
+  const allBills = getDB("scw_bills", []);
+  const allExps = getDB("scw_expenses", []);
+  const stock = getDB("scw_stock", []);
+  const range = document.getElementById("anaRangeFilter")?.value || "ALL";
+  const today = new Date().toISOString().slice(0, 10);
+  const thisMonth = today.slice(0, 7);
+
+  const filterRange = (arr) => {
+    if (range === "MONTH") return arr.filter(x => (x.date || "").startsWith(thisMonth));
+    if (range === "7DAYS") {
+      const d7 = new Date(); d7.setDate(d7.getDate() - 7);
+      return arr.filter(x => (x.date || "") >= d7.toISOString().slice(0, 10));
+    }
+    return arr;
+  };
+
+  const bills = filterRange(allBills);
+  const exps = filterRange(allExps);
+
+  // Today KPIs
+  const todayBills = allBills.filter(b => b.date === today);
+  const todaySales = todayBills.reduce((s, b) => s + Number(b.grandTotal || 0), 0);
+  const todayCash = todayBills.reduce((s, b) => s + Number(b.cashCollected ?? (b.payMode === "Cash" ? b.paidAmount : 0)), 0);
+  const todayUpi = todayBills.reduce((s, b) => s + Number(b.upiCollected ?? ((b.payMode || "").includes("UPI") ? b.paidAmount : 0)), 0);
+
+  const totalRev = bills.reduce((s, b) => s + Number(b.grandTotal || 0), 0);
+  const totalExp = exps.reduce((s, x) => s + Number(x.amount || 0), 0);
+  const netProfit = totalRev - totalExp;
+  const totalDue = allBills.reduce((s, b) => s + Number(b.dueAmount || 0), 0);
+  const stockVal = stock.reduce((s, it) => s + (Number(it.buyRate || 0) * Number(it.qty || 0)), 0);
+
+  const prevDate = new Date(); prevDate.setMonth(prevDate.getMonth() - 1);
+  const lastMonth = prevDate.toISOString().slice(0, 7);
+  const thisMRev = allBills.filter(b => (b.date || "").startsWith(thisMonth)).reduce((s, b) => s + Number(b.grandTotal || 0), 0);
+  const lastMRev = allBills.filter(b => (b.date || "").startsWith(lastMonth)).reduce((s, b) => s + Number(b.grandTotal || 0), 0);
+  const growth = lastMRev > 0 ? Math.round(((thisMRev - lastMRev) / lastMRev) * 100) : (thisMRev > 0 ? 100 : 0);
+
+  if (document.getElementById("statTodaySales")) document.getElementById("statTodaySales").innerText = "₹" + todaySales.toFixed(2);
+  if (document.getElementById("statTodayCashUpi")) document.getElementById("statTodayCashUpi").innerText = `Cash: ₹${todayCash.toFixed(0)} | UPI: ₹${todayUpi.toFixed(0)}`;
+  if (document.getElementById("statTotalRev")) document.getElementById("statTotalRev").innerText = "₹" + totalRev.toFixed(2);
+  if (document.getElementById("statMonthlyGrowth")) document.getElementById("statMonthlyGrowth").innerText = `${growth >= 0 ? "📈 +" : "📉 "}${growth}% vs Last Month`;
+  if (document.getElementById("statNetProfit")) {
+    const npEl = document.getElementById("statNetProfit");
+    npEl.innerText = "₹" + netProfit.toFixed(2);
+    npEl.style.color = netProfit >= 0 ? "#16a34a" : "#dc2626";
+  }
+  if (document.getElementById("statTotalExpSub")) document.getElementById("statTotalExpSub").innerText = `Expenses + Salary: ₹${totalExp.toFixed(0)}`;
+  if (document.getElementById("statTotalDue")) document.getElementById("statTotalDue").innerText = "₹" + totalDue.toFixed(2);
+  if (document.getElementById("statStockValuation")) document.getElementById("statStockValuation").innerText = `Stock Buy Value: ₹${stockVal.toFixed(0)}`;
+
+  // Profit Bar Chart
+  const profitBox = document.getElementById("anaProfitBarChart");
+  if (profitBox) {
+    const maxV = Math.max(totalRev, totalExp, Math.abs(netProfit), 1);
+    const items = [
+      { label: "💵 कुल बिक्री (Gross Sales)", val: totalRev, color: "#2563eb" },
+      { label: "📤 कुल खर्च व वेतन (Expenses + Salary)", val: totalExp, color: "#dc2626" },
+      { label: "🏆 शुद्ध मुनाफा (Net Profit)", val: Math.max(0, netProfit), color: "#16a34a" }
+    ];
+    profitBox.innerHTML = items.map(b => `
+      <div style="margin-bottom:13px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:4px;"><strong>${b.label}</strong><span>₹${b.val.toFixed(2)}</span></div>
+        <div style="background:rgba(148,163,184,0.2);height:13px;border-radius:8px;overflow:hidden;"><div style="width:${Math.round((b.val / maxV) * 100)}%;background:${b.color};height:100%;"></div></div>
+      </div>
+    `).join("");
+  }
+
+  // Category Split Chart
+  const catBox = document.getElementById("anaCategoryChart");
+  if (catBox) {
+    let cctv = 0, repair = 0, hw = 0;
+    bills.forEach(b => (b.items || []).forEach(it => {
+      const d = (it.desc || "").toLowerCase();
+      const a = Number(it.amount || 0);
+      if (d.includes("cctv") || d.includes("dvr") || d.includes("camera")) cctv += a;
+      else if (d.includes("repair") || d.includes("service") || d.includes("windows")) repair += a;
+      else hw += a;
+    }));
+    const base = Math.max(cctv + repair + hw, 1);
+    const cats = [
+      { name: "📹 CCTV & Security", val: cctv, color: "#f59e0b" },
+      { name: "🔧 Laptop / PC Repair", val: repair, color: "#0891b2" },
+      { name: "💾 Hardware / SSD / Parts", val: hw, color: "#7c3aed" }
+    ];
+    catBox.innerHTML = cats.map(c => {
+      const pct = (cctv + repair + hw) > 0 ? Math.round((c.val / base) * 100) : 0;
+      return `<div style="margin-bottom:13px;"><div style="display:flex;justify-content:space-between;font-size:0.86rem;margin-bottom:4px;"><strong>${c.name}</strong><span>₹${c.val.toFixed(2)} (${pct}%)</span></div><div style="background:rgba(148,163,184,0.2);height:13px;border-radius:8px;overflow:hidden;"><div style="width:${pct}%;background:${c.color};height:100%;"></div></div></div>`;
+    }).join("");
+  }
+
+  // Weekly Peak Graph
+  const weekBox = document.getElementById("anaWeeklyPeakChart");
+  if (weekBox) {
+    const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const sums = [0, 0, 0, 0, 0, 0, 0];
+    bills.forEach(b => { if (b.date) { const dow = new Date(b.date).getDay(); if (!isNaN(dow)) sums[dow] += Number(b.grandTotal || 0); } });
+    const maxD = Math.max(...sums, 1);
+    weekBox.innerHTML = `<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:140px;padding-top:10px;">
+      ${days.map((dn, i) => `<div style="text-align:center;"><small style="font-size:0.68rem;display:block;">₹${Math.round(sums[i])}</small><div style="height:${Math.max(8, Math.round((sums[i] / maxD) * 105))}px;background:var(--primary);border-radius:6px 6px 0 0;margin:0 auto;width:72%;"></div><strong style="font-size:0.76rem;">${dn}</strong></div>`).join("")}
+    </div>`;
+  }
+
+  // Expenses List
+  const expBody = document.getElementById("expensesListBody");
+  if (expBody) {
+    expBody.innerHTML = exps.length ? exps.map(x => `<tr><td>${x.date}</td><td><strong>${x.title}</strong></td><td><small>${x.cat}</small></td><td style="color:#dc2626;font-weight:700;">₹${Number(x.amount).toFixed(2)}</td><td><button class="btn btn-danger btn-sm" onclick="deleteShopExpense(${x.id})">✕</button></td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;">कोई खर्च दर्ज नहीं।</td></tr>`;
+  }
+}
+
+function setBillPreset(preset) {
+  const f = document.getElementById("filterFromDate");
+  const t = document.getElementById("filterToDate");
+  const today = new Date().toISOString().slice(0, 10);
+  if (preset === "today") { f.value = today; t.value = today; }
+  else if (preset === "month") { f.value = today.slice(0, 7) + "-01"; t.value = today; }
+  else { f.value = ""; t.value = ""; }
+  renderAllBillsTable();
+}
+
+function renderAllBillsTable() {
+  const bills = getDB("scw_bills", []);
+  const q = (document.getElementById("billSearchInput")?.value || "").toLowerCase();
+  const st = document.getElementById("filterStatusSelect")?.value || "ALL";
+  const fromD = document.getElementById("filterFromDate")?.value || "";
+  const toD = document.getElementById("filterToDate")?.value || "";
+
+  const filtered = bills.filter(b => {
+    const mText = b.custName.toLowerCase().includes(q) || b.billNo.toLowerCase().includes(q) || (b.custPhone || "").includes(q);
+    const mFrom = !fromD || b.date >= fromD;
+    const mTo = !toD || b.date <= toD;
+    const isDue = Number(b.dueAmount || 0) > 0;
+    const mSt = st === "ALL" || (st === "DUE" && isDue) || (st === "PAID" && !isDue);
+    return mText && mFrom && mTo && mSt;
+  });
+
+  const tbody = document.getElementById("allBillsBody");
+  if (!tbody) return;
+  tbody.innerHTML = filtered.length ? filtered.map(b => `
+    <tr>
+      <td><strong>${b.billNo}</strong></td><td>${b.date}</td>
+      <td><strong>${b.custName}</strong><br><small>${b.custPhone || "-"}</small></td>
+      <td><small>${(b.items || []).map(i => i.desc).join(", ")}</small></td>
+      <td>${b.payMode}</td><td><small>${b.referredBy || "-"}</small></td>
+      <td><strong>₹${Number(b.grandTotal).toFixed(2)}</strong></td>
+      <td>${Number(b.dueAmount) > 0 ? `<span class="status-pill pill-due">Due: ₹${Number(b.dueAmount).toFixed(2)}</span>` : `<span class="status-pill pill-paid">Paid</span>`}</td>
+      <td style="display:flex; gap:5px; flex-wrap:wrap;">
+        <a href="billing.html?bill=${b.billNo}" class="btn btn-primary btn-sm">🖨️ Open</a>
+        ${Number(b.dueAmount) > 0 ? `<button class="btn btn-whatsapp btn-sm" onclick="sendDueWhatsAppReminder('${b.billNo}')">📲 Reminder</button>` : ""}
+        ${Number(b.dueAmount) > 0 ? `<button class="btn btn-accent btn-sm" onclick="markBillAsPaid('${b.billNo}')">✅ Paid</button>` : ""}
+      </td>
+    </tr>
+  `).join("") : `<tr><td colspan="9" style="text-align:center;">कोई बिल नहीं मिला।</td></tr>`;
+}
+
+function sendDueWhatsAppReminder(billNo) {
+  const b = getDB("scw_bills", []).find(item => item.billNo === billNo);
+  if (!b) return;
+  const phone = (b.custPhone || "").replace(/\D/g, "");
+  if (phone.length < 10) { alert("⚠️ ग्राहक का 10 अंकों का मोबाइल नंबर उपलब्ध नहीं है!"); return; }
+  const waNumber = phone.length === 10 ? "91" + phone : phone;
+  const msg = `*SANDEEP COMPUTER WORLD* (जीयनपुर, आज़मगढ़)\n\nनमस्ते *${b.custName}* जी,\nयह आपके बकाया भुगतान (Payment Reminder) के संबंध में विनम्र संदेश है:\n\n🧾 *Bill No:* ${b.billNo}\n💰 *कुल बिल:* ₹${Number(b.grandTotal).toFixed(2)}\n⚠️ *शेष बकाया (Due):* ₹${Number(b.dueAmount).toFixed(2)}\n\nकृपया शीघ्र भुगतान करें।\nधन्यवाद! - *संदीप यादव* (7388245758)`;
+  window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+function markBillAsPaid(billNo) {
+  const bills = getDB("scw_bills", []);
+  const idx = bills.findIndex(b => b.billNo === billNo);
+  if (idx >= 0) {
+    bills[idx].paidAmount = bills[idx].grandTotal;
+    bills[idx].dueAmount = 0;
+    bills[idx].payStatus = "Paid (पूरा जमा)";
+    setDB("scw_bills", bills);
+    renderAllBillsTable();
+    renderDashboardAnalytics();
+  }
+}
+
+function renderAmcReminders() {
+  const tbody = document.getElementById("amcRemindersBody");
+  if (!tbody) return;
+  const nowMs = Date.now();
+  const list = getDB("scw_bills", []).map(b => {
+    const days = Math.floor((nowMs - new Date(b.date).getTime()) / (1000 * 60 * 60 * 24));
+    return { ...b, daysPassed: isNaN(days) ? 0 : days };
+  }).filter(b => b.daysPassed >= 170);
+
+  tbody.innerHTML = list.length ? list.map(b => `
+    <tr>
+      <td><strong>${b.billNo}</strong> (${b.date})</td>
+      <td><strong>${b.custName}</strong> (${b.custPhone || "-"})</td>
+      <td><small>${(b.items || []).map(i => i.desc).join(", ")}</small></td>
+      <td><span class="status-pill pill-warn">${b.daysPassed} Days Ago</span></td>
+      <td><button class="btn btn-whatsapp btn-sm" onclick="sendAmcWhatsApp('${b.billNo}')">📲 Service Follow-up</button></td>
+    </tr>
+  `).join("") : `<tr><td colspan="5" style="text-align:center;">अभी कोई 6-Month / 1-Year AMC रिमाइंडर पेंडिंग नहीं है।</td></tr>`;
+}
+
+function sendAmcWhatsApp(billNo) {
+  const b = getDB("scw_bills", []).find(x => x.billNo === billNo);
+  if (!b) return;
+  const phone = (b.custPhone || "").replace(/\D/g, "");
+  if (phone.length < 10) { alert("⚠️ मोबाइल नंबर उपलब्ध नहीं है!"); return; }
+  const waNumber = phone.length === 10 ? "91" + phone : phone;
+  const msg = `*SANDEEP COMPUTER WORLD* (जीयनपुर, आज़मगढ़)\n\nनमस्ते *${b.custName}* जी,\nआपके लैपटॉप / CCTV सिस्टम की नियमित सर्विस (AMC Checkup) का समय हो गया है। सर्विस बुक करने के लिए कॉल करें: *7388245758*\nधन्यवाद! - *प्रो. संदीप यादव*`;
+  window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+function exportBillsExcel() {
+  const bills = getDB("scw_bills", []);
+  exportTableToExcel("SCW_Bills", ["Bill No", "Date", "Customer", "Mobile", "Payment", "Referred By", "Total", "Paid", "Due"], bills.map(b => [b.billNo, b.date, b.custName, b.custPhone, b.payMode, b.referredBy || "", b.grandTotal, b.paidAmount, b.dueAmount]));
+}
+
+// Super Admin Functions
+function renderSuperAdminControls() {
+  const s = JSON.parse(localStorage.getItem("scw_social_links") || "{}");
+  if (document.getElementById("adminOfferActive")) document.getElementById("adminOfferActive").checked = !!s.offerActive;
+  if (document.getElementById("adminOfferText")) document.getElementById("adminOfferText").value = s.offerText || "";
+  if (document.getElementById("adminGmapsUrl")) document.getElementById("adminGmapsUrl").value = s.gmapsUrl || "";
+  if (document.getElementById("adminGreviewUrl")) document.getElementById("adminGreviewUrl").value = s.greviewUrl || "";
+  if (document.getElementById("adminFbUrl")) document.getElementById("adminFbUrl").value = s.facebook || "";
+  if (document.getElementById("adminIgUrl")) document.getElementById("adminIgUrl").value = s.instagram || "";
+
+  const br = JSON.parse(localStorage.getItem("scw_invoice_branding") || "{}");
+  if (document.getElementById("brandShopName")) document.getElementById("brandShopName").value = br.shopName || "SANDEEP COMPUTER WORLD";
+  if (document.getElementById("brandStartBillNo")) document.getElementById("brandStartBillNo").value = br.startBillNo || 1001;
+  if (document.getElementById("brandTagline")) document.getElementById("brandTagline").value = br.tagline || "";
+  if (document.getElementById("brandAddressLine")) document.getElementById("brandAddressLine").value = br.addressLine || "";
+  if (document.getElementById("adminDefaultGstin")) document.getElementById("adminDefaultGstin").value = br.defaultGstin || "";
+  if (document.getElementById("brandTerms")) document.getElementById("brandTerms").value = br.terms || "";
+
+  renderSuperAdminUsersTable();
+}
+
+function saveSocialLinks(e) {
+  e.preventDefault();
+  localStorage.setItem("scw_social_links", JSON.stringify({
+    offerActive: document.getElementById("adminOfferActive").checked,
+    offerText: document.getElementById("adminOfferText").value.trim(),
+    gmapsUrl: document.getElementById("adminGmapsUrl").value.trim(),
+    greviewUrl: document.getElementById("adminGreviewUrl").value.trim(),
+    facebook: document.getElementById("adminFbUrl").value.trim(),
+    instagram: document.getElementById("adminIgUrl").value.trim()
+  }));
+  alert("✅ Offer Banner व Links अपडेट हो गए!");
+}
+
+function saveInvoiceBranding(e) {
+  e.preventDefault();
+  localStorage.setItem("scw_invoice_branding", JSON.stringify({
+    shopName: document.getElementById("brandShopName").value.trim(),
+    startBillNo: parseInt(document.getElementById("brandStartBillNo").value, 10) || 1001,
+    tagline: document.getElementById("brandTagline").value.trim(),
+    addressLine: document.getElementById("brandAddressLine").value.trim(),
+    defaultGstin: document.getElementById("adminDefaultGstin").value.trim(),
+    terms: document.getElementById("brandTerms").value.trim()
+  }));
+  alert("✅ Invoice Branding अपडेट हो गई!");
+}
+
+function createNewUserAccount(e) {
+  e.preventDefault();
+  const displayName = document.getElementById("newDispName").value.trim();
+  const username = document.getElementById("newUsername").value.trim().toLowerCase();
+  const password = document.getElementById("newPassword").value.trim();
+  const role = document.getElementById("newUserRole").value;
+  const perms = {
+    createBill: document.getElementById("permCreateBill").checked,
+    allBills: document.getElementById("permAllBills").checked,
+    stock: document.getElementById("permStock").checked,
+    repairs: document.getElementById("permRepairs").checked,
+    hr: document.getElementById("permHr").checked,
+    due: document.getElementById("permDue").checked
+  };
+  const users = getSystemUsers();
+  if (users.some(u => u.username === username)) { alert("⚠️ यह Username पहले से मौजूद है!"); return; }
+  users.push({ id: "usr_" + Date.now(), displayName, username, password, role, perms });
+  localStorage.setItem("scw_system_users", JSON.stringify(users));
+  e.target.reset();
+  renderSuperAdminUsersTable();
+  alert("✅ नया यूज़र कस्टम परमिशन के साथ बन गया!");
+}
+
+function deleteSystemUser(id) {
+  const users = getSystemUsers();
+  if (users.length <= 1) return;
+  localStorage.setItem("scw_system_users", JSON.stringify(users.filter(u => u.id !== id)));
+  renderSuperAdminUsersTable();
+}
+
+function renderSuperAdminUsersTable() {
+  const tbody = document.getElementById("superAdminUsersBody");
+  if (!tbody) return;
+  tbody.innerHTML = getSystemUsers().map(u => `
+    <tr>
+      <td><strong>${u.displayName}</strong></td>
+      <td><code>${u.username}</code></td>
+      <td><code>${u.password}</code></td>
+      <td>${u.role}</td>
+      <td><button class="btn btn-danger btn-sm" onclick="deleteSystemUser('${u.id}')">✕</button></td>
+    </tr>
+  `).join("");
+}
+
+function cleanupDatabase(type) {
+  if (!confirm("⚠️ क्या आप वाकई यह डेटा हटाना चाहते हैं?")) return;
+  if (type === "bills") { localStorage.removeItem("scw_bills"); renderAllBillsTable(); renderDashboardAnalytics(); }
+  if (type === "expenses") { localStorage.removeItem("scw_expenses"); renderDashboardAnalytics(); }
+  if (type === "logs") { localStorage.removeItem("scw_failed_logins"); alert("✅ Security Logs साफ़ कर दिए गए।"); }
+}
+
+function exportFullSystemBackup() {
+  const backup = {
+    exportedAt: new Date().toISOString(),
+    users: getSystemUsers(),
+    bills: getDB("scw_bills", []),
+    expenses: getDB("scw_expenses", []),
+    stock: getDB("scw_stock", []),
+    repairs: getDB("scw_repairs", []),
+    suppliers: getDB("scw_suppliers", []),
+    employees: getDB("scw_employees", []),
+    attendance: getDB("scw_attendance", {}),
+    advances: getDB("scw_advances", [])
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `SCW_Master_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+}
+
+function restoreSystemBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const d = JSON.parse(e.target.result);
+      if (d.users) localStorage.setItem("scw_system_users", JSON.stringify(d.users));
+      if (d.bills) setDB("scw_bills", d.bills);
+      if (d.expenses) setDB("scw_expenses", d.expenses);
+      if (d.stock) setDB("scw_stock", d.stock);
+      if (d.repairs) setDB("scw_repairs", d.repairs);
+      if (d.suppliers) setDB("scw_suppliers", d.suppliers);
+      if (d.employees) setDB("scw_employees", d.employees);
+      if (d.attendance) setDB("scw_attendance", d.attendance);
+      if (d.advances) setDB("scw_advances", d.advances);
+      alert("✅ बैकअप रिकवर हो गया है!");
+      location.reload();
+    } catch (err) { alert("❌ गलत बैकअप फाइल!"); }
+  };
+  reader.readAsText(file);
+}
+
+// ==================== 2. DEDICATED INVENTORY HUB (inventory.html) ====================
+function initInventoryPage() {
+  renderFullInventoryTable();
+}
+
+function saveFullInventoryItem(e) {
+  e.preventDefault();
+  const stock = getDB("scw_stock", []);
+  const editIdx = parseInt(document.getElementById("invEditIndex").value, 10);
+  const item = {
+    id: editIdx >= 0 && stock[editIdx] ? stock[editIdx].id : Date.now(),
+    sku: document.getElementById("invSku").value.trim() || ("SCW-" + Math.floor(100 + Math.random() * 900)),
+    name: document.getElementById("invName").value.trim(),
+    brand: document.getElementById("invBrand").value.trim() || "Generic",
+    cat: document.getElementById("invCat").value,
+    buyRate: parseFloat(document.getElementById("invBuyRate").value) || 0,
+    rate: parseFloat(document.getElementById("invSellRate").value) || 0,
+    qty: parseInt(document.getElementById("invQty").value, 10) || 0,
+    minAlert: parseInt(document.getElementById("invMinAlert").value, 10) || 3,
+    hsn: document.getElementById("invHsn").value.trim() || "-",
+    rack: document.getElementById("invRack").value.trim() || "Main Shelf",
+    warranty: document.getElementById("invWarranty").value.trim() || "No Warranty"
+  };
+
+  if (editIdx >= 0 && stock[editIdx]) stock[editIdx] = item;
+  else stock.unshift(item);
+
+  setDB("scw_stock", stock);
+  cancelFullInventoryEdit();
+  renderFullInventoryTable();
+}
+
+function editFullInventoryItem(idx) {
+  const s = getDB("scw_stock", [])[idx];
+  if (!s) return;
+  document.getElementById("invEditIndex").value = idx;
+  document.getElementById("invSku").value = s.sku || "";
+  document.getElementById("invName").value = s.name;
+  document.getElementById("invBrand").value = s.brand || "";
+  document.getElementById("invCat").value = s.cat || "Hardware";
+  document.getElementById("invBuyRate").value = s.buyRate || 0;
+  document.getElementById("invSellRate").value = s.rate || 0;
+  document.getElementById("invQty").value = s.qty ?? 0;
+  document.getElementById("invMinAlert").value = s.minAlert ?? 3;
+  document.getElementById("invHsn").value = s.hsn || "";
+  document.getElementById("invRack").value = s.rack || "";
+  document.getElementById("invWarranty").value = s.warranty || "";
+  document.getElementById("invSubmitBtn").innerText = "💾 Update Item";
+  document.getElementById("invCancelBtn").style.display = "inline-flex";
+}
+
+function cancelFullInventoryEdit() {
+  document.getElementById("invEditIndex").value = "-1";
+  document.getElementById("fullInventoryForm")?.reset();
+  if (document.getElementById("invQty")) document.getElementById("invQty").value = 10;
+  if (document.getElementById("invMinAlert")) document.getElementById("invMinAlert").value = 3;
+  if (document.getElementById("invSubmitBtn")) document.getElementById("invSubmitBtn").innerText = "💾 Save Item";
+  if (document.getElementById("invCancelBtn")) document.getElementById("invCancelBtn").style.display = "none";
+}
+
+function deleteFullInventoryItem(idx) {
+  if (!confirm("क्या आप इस आइटम को हटाना चाहते हैं?")) return;
+  const stock = getDB("scw_stock", []);
+  stock.splice(idx, 1);
+  setDB("scw_stock", stock);
+  renderFullInventoryTable();
+}
+
+function renderFullInventoryTable() {
+  const stock = getDB("scw_stock", []);
+  const q = (document.getElementById("invSearchInput")?.value || "").toLowerCase();
+  const catF = document.getElementById("invFilterCat")?.value || "ALL";
+  const stF = document.getElementById("invFilterStock")?.value || "ALL";
+
+  // KPIs
+  const buyVal = stock.reduce((s, it) => s + (Number(it.buyRate || 0) * Number(it.qty || 0)), 0);
+  const sellVal = stock.reduce((s, it) => s + (Number(it.rate || 0) * Number(it.qty || 0)), 0);
+  const lowCount = stock.filter(it => Number(it.qty) <= Number(it.minAlert || 3)).length;
+
+  if (document.getElementById("invStatTotalSkus")) document.getElementById("invStatTotalSkus").innerText = stock.length;
+  if (document.getElementById("invStatBuyValue")) document.getElementById("invStatBuyValue").innerText = "₹" + buyVal.toFixed(0);
+  if (document.getElementById("invStatSellValue")) document.getElementById("invStatSellValue").innerText = "₹" + sellVal.toFixed(0);
+  if (document.getElementById("invStatLowCount")) document.getElementById("invStatLowCount").innerText = `${lowCount} Items`;
+
+  const tbody = document.getElementById("fullInventoryBody");
+  if (!tbody) return;
+
+  const filtered = stock.map((s, originalIdx) => ({ ...s, originalIdx })).filter(s => {
+    const mText = s.name.toLowerCase().includes(q) || (s.sku || "").toLowerCase().includes(q) || (s.brand || "").toLowerCase().includes(q) || (s.rack || "").toLowerCase().includes(q);
+    const mCat = catF === "ALL" || (s.cat || "Hardware") === catF;
+    const isLow = Number(s.qty) <= Number(s.minAlert || 3);
+    const mSt = stF === "ALL" || (stF === "LOW" && isLow) || (stF === "OK" && !isLow);
+    return mText && mCat && mSt;
+  });
+
+  tbody.innerHTML = filtered.length ? filtered.map(s => {
+    const profit = Number(s.rate || 0) - Number(s.buyRate || 0);
+    const isLow = Number(s.qty) <= Number(s.minAlert || 3);
+    return `
+      <tr>
+        <td><strong>${s.sku || "-"}</strong><br><small style="color:var(--muted);">📍 ${s.rack || "Main"}</small></td>
+        <td><strong>${s.name}</strong><br><small>${s.brand || "-"}</small></td>
+        <td>${s.cat || "-"}<br><small>HSN: ${s.hsn || "-"}</small></td>
+        <td>₹${Number(s.buyRate || 0).toFixed(0)}</td>
+        <td><strong>₹${Number(s.rate || 0).toFixed(0)}</strong></td>
+        <td style="color:#16a34a; font-weight:700;">+₹${profit.toFixed(0)}</td>
+        <td>${isLow ? `<span class="status-pill pill-due">⚠️ ${s.qty} Low</span>` : `<span class="status-pill pill-paid">${s.qty} pcs</span>`}</td>
+        <td>${s.warranty || "-"}</td>
+        <td style="display:flex; gap:5px;">
+          <button class="btn btn-accent btn-sm" onclick="editFullInventoryItem(${s.originalIdx})">✏️</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteFullInventoryItem(${s.originalIdx})">✕</button>
+        </td>
+      </tr>
+    `;
+  }).join("") : `<tr><td colspan="9" style="text-align:center;">कोई स्टॉक आइटम नहीं मिला।</td></tr>`;
+}
+
+function exportFullStockExcel() {
+  const stock = getDB("scw_stock", []);
+  exportTableToExcel("Full_Stock_Inventory", ["SKU", "Name", "Brand", "Category", "HSN", "Buy Rate", "Sell Rate", "Qty", "Rack", "Warranty"], stock.map(s => [s.sku, s.name, s.brand, s.cat, s.hsn, s.buyRate, s.rate, s.qty, s.rack, s.warranty]));
+}
+
+// ==================== 3. WORKSHOP KANBAN, WARRANTY CHECKER & SUPPLIERS (workshop.html) ====================
+function initWorkshopPage() {
+  renderKanbanBoard();
+  runWarrantySearch();
+  renderSupplierLedger();
+  const dl = document.getElementById("supStockDatalist");
+  if (dl) dl.innerHTML = getDB("scw_stock", []).map(s => `<option value="${s.name}">`).join("");
+}
+
+function addKanbanRepairJob(e) {
+  e.preventDefault();
+  const jobs = getDB("scw_repairs", []);
+  jobs.unshift({
+    jobId: "JOB-" + (101 + jobs.length),
+    date: new Date().toISOString().slice(0, 10),
+    custName: document.getElementById("repCustName").value.trim(),
+    custPhone: document.getElementById("repCustPhone").value.trim(),
+    device: document.getElementById("repDevice").value.trim(),
+    issue: document.getElementById("repIssue").value.trim(),
+    acc: document.getElementById("repAcc").value.trim() || "Only Device",
+    estCost: parseFloat(document.getElementById("repCost").value) || 0,
+    status: "Pending"
+  });
+  setDB("scw_repairs", jobs);
+  e.target.reset();
+  renderKanbanBoard();
+}
+
+function moveKanbanJob(jobId, nextStatus) {
+  const jobs = getDB("scw_repairs", []);
+  const idx = jobs.findIndex(j => j.jobId === jobId);
+  if (idx >= 0) {
+    jobs[idx].status = nextStatus;
+    setDB("scw_repairs", jobs);
+    renderKanbanBoard();
+  }
+}
+
+function renderKanbanBoard() {
+  const jobs = getDB("scw_repairs", []).filter(j => j.status !== "Delivered");
+  const pending = jobs.filter(j => j.status === "Pending");
+  const progress = jobs.filter(j => j.status === "In Progress");
+  const ready = jobs.filter(j => j.status === "Ready");
+
+  if (document.getElementById("kbCountPending")) document.getElementById("kbCountPending").innerText = pending.length;
+  if (document.getElementById("kbCountProgress")) document.getElementById("kbCountProgress").innerText = progress.length;
+  if (document.getElementById("kbCountReady")) document.getElementById("kbCountReady").innerText = ready.length;
+
+  const makeCard = (j, buttonsHtml) => `
+    <div class="kanban-card">
+      <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+        <strong style="color:var(--primary);">${j.jobId}</strong>
+        <small style="color:var(--muted);">${j.date}</small>
+      </div>
+      <div style="font-weight:800; font-size:0.9rem;">${j.custName} (${j.custPhone})</div>
+      <div style="font-size:0.82rem; margin:4px 0;">💻 <strong>${j.device}</strong> — ${j.issue}</div>
+      <div style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">🎒 Acc: ${j.acc || "-"} | Est: <strong>₹${j.estCost}</strong></div>
+      <div style="display:flex; gap:5px; flex-wrap:wrap;">${buttonsHtml}</div>
+    </div>
+  `;
+
+  if (document.getElementById("kanbanPendingList")) {
+    document.getElementById("kanbanPendingList").innerHTML = pending.map(j => makeCard(j, `<button class="btn btn-primary btn-sm" onclick="moveKanbanJob('${j.jobId}', 'In Progress')">▶ Start Work</button>`)).join("") || `<p style="font-size:0.8rem; color:var(--muted);">कोई पेंडिंग काम नहीं</p>`;
+  }
+  if (document.getElementById("kanbanProgressList")) {
+    document.getElementById("kanbanProgressList").innerHTML = progress.map(j => makeCard(j, `<button class="btn btn-whatsapp btn-sm" onclick="moveKanbanJob('${j.jobId}', 'Ready')">✅ Mark Ready</button>`)).join("") || `<p style="font-size:0.8rem; color:var(--muted);">कोई काम प्रगति पर नहीं</p>`;
+  }
+  if (document.getElementById("kanbanReadyList")) {
+    document.getElementById("kanbanReadyList").innerHTML = ready.map(j => {
+      const billUrl = `billing.html?repCust=${encodeURIComponent(j.custName)}&repPhone=${encodeURIComponent(j.custPhone)}&repDesc=${encodeURIComponent(j.device + " Repair (" + j.issue + ")")}&repCost=${j.estCost}`;
+      return makeCard(j, `<a href="${billUrl}" class="btn btn-accent btn-sm">🧾 Make Bill</a><button class="btn btn-outline btn-sm" onclick="moveKanbanJob('${j.jobId}', 'Delivered')">📦 Delivered</button>`);
+    }).join("") || `<p style="font-size:0.8rem; color:var(--muted);">कोई तैयार डिवाइस नहीं</p>`;
+  }
+}
+
+function exportRepairsExcel() {
+  exportTableToExcel("Repair_Jobs", ["Job ID", "Date", "Customer", "Mobile", "Device", "Issue", "Est Cost", "Status"], getDB("scw_repairs", []).map(j => [j.jobId, j.date, j.custName, j.custPhone, j.device, j.issue, j.estCost, j.status]));
+}
+
+// Serial Number Warranty Checker
+function runWarrantySearch() {
+  const q = (document.getElementById("warrantySearchInput")?.value || "").trim().toLowerCase();
+  const tbody = document.getElementById("warrantyResultsBody");
+  if (!tbody) return;
+
+  const bills = getDB("scw_bills", []);
+  const rows = [];
+  const nowMs = Date.now();
+
+  bills.forEach(b => {
+    (b.items || []).forEach(it => {
+      const match = !q || (it.serialNo || "").toLowerCase().includes(q) || b.billNo.toLowerCase().includes(q) || (b.custPhone || "").includes(q) || b.custName.toLowerCase().includes(q);
+      if (match && (it.serialNo || q !== "")) {
+        const daysUsed = Math.max(0, Math.floor((nowMs - new Date(b.date).getTime()) / (1000 * 60 * 60 * 24)));
+        rows.push(`
+          <tr>
+            <td><strong>${b.billNo}</strong><br><small>${b.date}</small></td>
+            <td><strong>${b.custName}</strong><br><small>${b.custPhone || "-"}</small></td>
+            <td>${it.desc}</td>
+            <td><code>${it.serialNo || "N/A"}</code></td>
+            <td><span class="status-pill pill-paid">${it.warranty || "No Warranty"}</span></td>
+            <td>${daysUsed} Days Ago</td>
+          </tr>
+        `);
+      }
+    });
+  });
+
+  tbody.innerHTML = rows.length ? rows.slice(0, 25).join("") : `<tr><td colspan="6" style="text-align:center;">Serial No., Bill No या मोबाइल लिखकर वारंटी जांचें।</td></tr>`;
+}
+
+// Supplier Purchase Ledger
+function addSupplierPurchase(e) {
+  e.preventDefault();
+  const dealer = document.getElementById("supDealerName").value.trim();
+  const invNo = document.getElementById("supInvNo").value.trim();
+  const itemName = document.getElementById("supItemName").value.trim();
+  const qty = parseInt(document.getElementById("supQty").value, 10) || 1;
+  const total = parseFloat(document.getElementById("supTotalAmt").value) || 0;
+  const paid = parseFloat(document.getElementById("supPaidAmt").value) || 0;
+  const note = document.getElementById("supNote").value.trim();
+
+  const sups = getDB("scw_suppliers", []);
+  sups.unshift({ id: Date.now(), date: new Date().toISOString().slice(0, 10), dealer, invNo, itemName, qty, total, paid, due: Math.max(0, total - paid), note });
+  setDB("scw_suppliers", sups);
+
+  // Auto Increment Stock Qty
+  const stock = getDB("scw_stock", []);
+  const sIdx = stock.findIndex(s => s.name.toLowerCase() === itemName.toLowerCase());
+  if (sIdx >= 0) {
+    stock[sIdx].qty = Number(stock[sIdx].qty || 0) + qty;
+  } else {
+    stock.unshift({ id: Date.now(), sku: "SCW-SUP-" + Math.floor(100 + Math.random() * 900), name: itemName, brand: dealer, cat: "Hardware", buyRate: qty > 0 ? Math.round(total / qty) : 0, rate: qty > 0 ? Math.round((total / qty) * 1.2) : 0, qty, minAlert: 3, rack: "New Stock", warranty: "1 Year" });
+  }
+  setDB("scw_stock", stock);
+
+  e.target.reset();
+  renderSupplierLedger();
+  alert(`✅ डीलर परचेज़ सेव हो गई और "${itemName}" का स्टॉक +${qty} बढ़ गया है!`);
+}
+
+function markSupplierPaid(id) {
+  const sups = getDB("scw_suppliers", []);
+  const idx = sups.findIndex(x => x.id === id);
+  if (idx >= 0) {
+    sups[idx].paid = sups[idx].total;
+    sups[idx].due = 0;
+    setDB("scw_suppliers", sups);
+    renderSupplierLedger();
+  }
+}
+
+function renderSupplierLedger() {
+  const tbody = document.getElementById("supplierLedgerBody");
+  if (!tbody) return;
+  const sups = getDB("scw_suppliers", []);
+  tbody.innerHTML = sups.length ? sups.map(s => `
+    <tr>
+      <td><strong>${s.invNo}</strong><br><small>${s.date}</small></td>
+      <td><strong>${s.dealer}</strong><br><small>${s.note || ""}</small></td>
+      <td>${s.itemName} (<strong>+${s.qty}</strong>)</td>
+      <td>₹${Number(s.total).toFixed(2)}</td>
+      <td>₹${Number(s.paid).toFixed(2)}</td>
+      <td>${Number(s.due) > 0 ? `<span class="status-pill pill-due">Due: ₹${Number(s.due).toFixed(2)}</span>` : `<span class="status-pill pill-paid">Paid</span>`}</td>
+      <td>${Number(s.due) > 0 ? `<button class="btn btn-primary btn-sm" onclick="markSupplierPaid(${s.id})">✅ Clear Due</button>` : "-"}</td>
+    </tr>
+  `).join("") : `<tr><td colspan="7" style="text-align:center;">कोई होलसेल परचेज़ एंट्री नहीं।</td></tr>`;
+}
+
+function exportSuppliersExcel() {
+  exportTableToExcel("Supplier_Purchases", ["Date", "Invoice", "Dealer", "Item", "Qty Added", "Total", "Paid", "Due"], getDB("scw_suppliers", []).map(s => [s.date, s.invNo, s.dealer, s.itemName, s.qty, s.total, s.paid, s.due]));
+}
+
+// ==================== 4. EMPLOYEES FULL RECORD, ATTENDANCE & PAYROLL (hr-staff.html) ====================
+function initHrPage() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (document.getElementById("empJoinDate")) document.getElementById("empJoinDate").value = today;
+  if (document.getElementById("attDateInput")) document.getElementById("attDateInput").value = today;
+  renderHrTables();
+}
+
+function addEmployeeRecord(e) {
+  e.preventDefault();
+  const emps = getDB("scw_employees", []);
+  emps.push({
+    id: "EMP-" + (101 + emps.length),
+    name: document.getElementById("empName").value.trim(),
+    role: document.getElementById("empRole").value.trim(),
+    phone: document.getElementById("empPhone").value.trim(),
+    salary: parseFloat(document.getElementById("empSalary").value) || 0,
+    joinDate: document.getElementById("empJoinDate").value,
+    idDoc: document.getElementById("empIdDoc").value.trim(),
+    address: document.getElementById("empAddress").value.trim()
+  });
+  setDB("scw_employees", emps);
+  e.target.reset();
+  renderHrTables();
+}
+
+function markEmployeeAttendance(empId, status) {
+  const date = document.getElementById("attDateInput").value || new Date().toISOString().slice(0, 10);
+  const att = getDB("scw_attendance", {});
+  if (!att[date]) att[date] = {};
+  att[date][empId] = status;
+  setDB("scw_attendance", att);
+  renderHrTables();
+}
+
+function addEmployeeAdvance(e) {
+  e.preventDefault();
+  const empId = document.getElementById("advEmpSelect").value;
+  const emps = getDB("scw_employees", []);
+  const emp = emps.find(x => x.id === empId);
+  if (!emp) return;
+
+  const advs = getDB("scw_advances", []);
+  advs.unshift({
+    id: Date.now(),
+    date: new Date().toISOString().slice(0, 10),
+    empId,
+    empName: emp.name,
+    amount: parseFloat(document.getElementById("advAmount").value) || 0,
+    note: document.getElementById("advNote").value.trim() || "Advance"
+  });
+  setDB("scw_advances", advs);
+  e.target.reset();
+  renderHrTables();
+}
+
+function renderHrTables() {
+  const emps = getDB("scw_employees", []);
+  const att = getDB("scw_attendance", {});
+  const advs = getDB("scw_advances", []);
+  const selDate = document.getElementById("attDateInput")?.value || new Date().toISOString().slice(0, 10);
+  const monthPrefix = selDate.slice(0, 7);
+
+  // Dropdown for Advance
+  const advSel = document.getElementById("advEmpSelect");
+  if (advSel) advSel.innerHTML = emps.map(e => `<option value="${e.id}">${e.name} (${e.role})</option>`).join("");
+
+  // Advances Table
+  const advBody = document.getElementById("empAdvancesBody");
+  if (advBody) {
+    advBody.innerHTML = advs.slice(0, 15).map(a => `<tr><td>${a.date}</td><td><strong>${a.empName}</strong></td><td style="color:#dc2626;font-weight:700;">₹${a.amount}</td><td><small>${a.note}</small></td></tr>`).join("") || `<tr><td colspan="4" style="text-align:center;">कोई एडवांस नहीं।</td></tr>`;
+  }
+
+  let presentTodayCount = 0;
+  let totalMonthAdvances = 0;
+  let totalBudget = 0;
+
+  const tbody = document.getElementById("employeesMasterBody");
+  if (!tbody) return;
+
+  tbody.innerHTML = emps.length ? emps.map(emp => {
+    totalBudget += Number(emp.salary || 0);
+    const todaySt = (att[selDate] && att[selDate][emp.id]) ? att[selDate][emp.id] : "Not Marked";
+    if (todaySt === "P") presentTodayCount++;
+
+    // Count month attendance
+    let pDays = 0, hDays = 0, aDays = 0;
+    Object.keys(att).filter(d => d.startsWith(monthPrefix)).forEach(d => {
+      const st = att[d][emp.id];
+      if (st === "P") pDays++;
+      else if (st === "H") hDays++;
+      else if (st === "A") aDays++;
+    });
+
+    const empAdvSum = advs.filter(a => a.empId === emp.id && a.date.startsWith(monthPrefix)).reduce((s, a) => s + Number(a.amount || 0), 0);
+    totalMonthAdvances += empAdvSum;
+
+    const perDay = Number(emp.salary || 0) / 30;
+    const deduction = (aDays * perDay) + (hDays * perDay * 0.5) + empAdvSum;
+    const netPayable = Math.max(0, Math.round(Number(emp.salary || 0) - deduction));
+
+    return `
+      <tr>
+        <td><strong>${emp.name}</strong> (${emp.id})<br><small>${emp.role} | 📞 ${emp.phone}</small></td>
+        <td>
+          <div style="display:flex; gap:4px;">
+            <button class="btn btn-sm ${todaySt === "P" ? "btn-whatsapp" : "btn-outline"}" onclick="markEmployeeAttendance('${emp.id}', 'P')">P</button>
+            <button class="btn btn-sm ${todaySt === "H" ? "btn-accent" : "btn-outline"}" onclick="markEmployeeAttendance('${emp.id}', 'H')">Half</button>
+            <button class="btn btn-sm ${todaySt === "A" ? "btn-danger" : "btn-outline"}" onclick="markEmployeeAttendance('${emp.id}', 'A')">A</button>
+          </div>
+        </td>
+        <td><span class="status-pill pill-paid">${pDays}P</span> <span class="status-pill pill-warn">${hDays}H</span> <span class="status-pill pill-due">${aDays}A</span></td>
+        <td>₹${Number(emp.salary).toFixed(0)}</td>
+        <td style="color:#dc2626;">- ₹${empAdvSum.toFixed(0)}</td>
+        <td><strong style="color:#16a34a; font-size:0.95rem;">₹${netPayable}</strong></td>
+        <td style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="generateAndSyncSalary('${emp.id}', ${pDays}, ${hDays}, ${aDays}, ${empAdvSum}, ${netPayable})">🧾 Pay &amp; Sync Expense</button>
+          <button class="btn btn-whatsapp btn-sm" onclick="sendSalaryWhatsApp('${emp.id}', ${netPayable}, ${empAdvSum})">📲 WA Slip</button>
+        </td>
+      </tr>
+    `;
+  }).join("") : `<tr><td colspan="7" style="text-align:center;">अभी कोई कर्मचारी दर्ज नहीं है।</td></tr>`;
+
+  if (document.getElementById("hrStatTotalStaff")) document.getElementById("hrStatTotalStaff").innerText = emps.length;
+  if (document.getElementById("hrStatPresentToday")) document.getElementById("hrStatPresentToday").innerText = presentTodayCount;
+  if (document.getElementById("hrStatTotalAdvance")) document.getElementById("hrStatTotalAdvance").innerText = "₹" + totalMonthAdvances.toFixed(0);
+  if (document.getElementById("hrStatMonthlyBudget")) document.getElementById("hrStatMonthlyBudget").innerText = "₹" + totalBudget.toFixed(0);
+}
+
+function generateAndSyncSalary(empId, pDays, hDays, aDays, advSum, netPayable) {
+  const emp = getDB("scw_employees", []).find(e => e.id === empId);
+  if (!emp) return;
+  const today = new Date().toISOString().slice(0, 10);
+
+  // Auto Expense Sync to Business Analytics
+  if (confirm(`क्या आप "${emp.name}" की सैलरी ₹${netPayable} पे करके इसे दुकान के खर्च (Expense Tracker) में ऑटो-सिंक करना चाहते हैं?`)) {
+    const exps = getDB("scw_expenses", []);
+    exps.unshift({
+      id: Date.now(),
+      date: today,
+      title: `Staff Salary Paid: ${emp.name} (${emp.role})`,
+      cat: "Staff Salary / Tea",
+      amount: netPayable
+    });
+    setDB("scw_expenses", exps);
+  }
+
+  // Show Printable A4 Salary Slip
+  const slipBox = document.getElementById("salarySlipBox");
+  const slipContent = document.getElementById("salarySlipContent");
+  if (slipBox && slipContent) {
+    slipBox.style.display = "block";
+    slipContent.innerHTML = `
+      <p><strong>Employee Name:</strong> ${emp.name} (${emp.id}) &nbsp;|&nbsp; <strong>Designation:</strong> ${emp.role}</p>
+      <p><strong>Mobile:</strong> ${emp.phone} &nbsp;|&nbsp; <strong>ID/UPI:</strong> ${emp.idDoc || "-"} &nbsp;|&nbsp; <strong>Date:</strong> ${today}</p>
+      <table class="bill-table" style="margin-top:0.85rem;">
+        <tr><th>Basic Monthly Salary</th><th>Attendance (P / Half / A)</th><th>Advance Deducted</th><th>Net Paid Salary</th></tr>
+        <tr><td>₹${Number(emp.salary).toFixed(2)}</td><td>${pDays} Present / ${hDays} Half / ${aDays} Absent</td><td>- ₹${advSum.toFixed(2)}</td><td><strong>₹${Number(netPayable).toFixed(2)}</strong></td></tr>
+      </table>
+      <p style="margin-top:1.2rem; text-align:right;"><strong>Authorized Signatory: संदीप यादव (Sandeep Computer World)</strong></p>
+    `;
+    slipBox.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function sendSalaryWhatsApp(empId, netPayable, advSum) {
+  const emp = getDB("scw_employees", []).find(e => e.id === empId);
+  if (!emp) return;
+  const phone = (emp.phone || "").replace(/\D/g, "");
+  if (phone.length < 10) { alert("⚠️ कर्मचारी का सही मोबाइल नंबर दर्ज नहीं है!"); return; }
+  const waNumber = phone.length === 10 ? "91" + phone : phone;
+  const msg = `*SANDEEP COMPUTER WORLD* (Salary Slip)\n\nनमस्ते *${emp.name}* जी (${emp.role}),\nआपका वेतन विवरण:\n💰 *Basic Salary:* ₹${emp.salary}\n💸 *Advance Deducted:* ₹${advSum}\n✅ *Net Paid Salary:* ₹${netPayable}\n\nधन्यवाद! - *प्रो. संदीप यादव*`;
+  window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+function exportEmployeesExcel() {
+  exportTableToExcel("Employees_Master_Record", ["ID", "Name", "Role", "Mobile", "Monthly Salary", "Join Date", "ID/UPI", "Address"], getDB("scw_employees", []).map(e => [e.id, e.name, e.role, e.phone, e.salary, e.joinDate, e.idDoc, e.address]));
+}
