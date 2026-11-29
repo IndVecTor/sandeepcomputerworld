@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock &amp; Inventory Hub | Sandeep Computer World</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/erp.css" />
+</head>
+<body>
+
+  <div id="erpWrapper" class="erp-wrapper">
+    <div id="erpSidebarSlot"></div>
+
+    <div class="erp-main">
+      <div id="erpTopbarSlot"></div>
+
+      <div class="module-banner">
+        <div>
+          <h2>📦 Dedicated Stock &amp; Inventory Hub (पूर्ण इन्वेंट्री डेटा)</h2>
+          <p style="font-size: 0.86rem; opacity: 0.9;">SKU कोड, Brand, Category, HSN, खरीद मूल्य (Purchase Rate), बिक्री मूल्य, Profit Margin %, Rack लोकेशन व Low-Stock अलर्ट</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="workshop.html#suppliers" class="btn btn-accent btn-sm">🚚 + Purchase Stock from Dealer</a>
+          <button type="button" class="btn btn-excel btn-sm" onclick="exportFullStockExcel()">📥 Export Full Inventory Excel</button>
+        </div>
+      </div>
+
+      <!-- Inventory Summary KPIs -->
+      <div class="grid-4" style="margin-bottom: 1.25rem;">
+        <div class="stat-card" style="border-left-color: var(--primary);">
+          <h4>कुल प्रोडक्ट्स (Total SKUs)</h4>
+          <div class="stat-val" id="invStatTotalSkus">0</div>
+        </div>
+        <div class="stat-card" style="border-left-color: #16a34a;">
+          <h4>कुल स्टॉक खरीद वैल्यू (Purchase Value)</h4>
+          <div class="stat-val" id="invStatBuyValue">₹0</div>
+        </div>
+        <div class="stat-card" style="border-left-color: #0d9488;">
+          <h4>कुल संभावित बिक्री वैल्यू (Retail Value)</h4>
+          <div class="stat-val" id="invStatSellValue">₹0</div>
+        </div>
+        <div class="stat-card" style="border-left-color: #dc2626;">
+          <h4>कम स्टॉक अलर्ट (Low / Out of Stock)</h4>
+          <div class="stat-val" id="invStatLowCount" style="color:#dc2626;">0 Items</div>
+        </div>
+      </div>
+
+      <!-- Add / Edit Full Inventory Item Form -->
+      <div class="card" style="border-top: 4px solid var(--primary);">
+        <h3 id="invFormTitle">➕ नया सामान / सर्विस इन्वेंट्री में जोड़ें (Full Stock Entry)</h3>
+        <form id="fullInventoryForm" onsubmit="saveFullInventoryItem(event)">
+          <input type="hidden" id="invEditIndex" value="-1" />
+          <div class="grid-4">
+            <div class="form-group">
+              <label>SKU / Item Code</label>
+              <input type="text" id="invSku" class="form-control" placeholder="जैसे: SCW-SSD-512" />
+            </div>
+            <div class="form-group">
+              <label>सामान / सर्विस का नाम*</label>
+              <input type="text" id="invName" class="form-control" placeholder="जैसे: 512GB NVMe SSD" required />
+            </div>
+            <div class="form-group">
+              <label>कंपनी / Brand</label>
+              <input type="text" id="invBrand" class="form-control" placeholder="HP / Dell / CP Plus / WD" />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="invCat" class="form-control">
+                <option value="CCTV">📹 CCTV &amp; Security</option>
+                <option value="Hardware">💾 Laptop / PC Hardware</option>
+                <option value="Accessories">🖱️ Accessories &amp; Cables</option>
+                <option value="Repair">🔧 Repairing Service</option>
+                <option value="Software">🪟 Software / OS</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-4">
+            <div class="form-group">
+              <label>खरीद मूल्य (Purchase Rate ₹)</label>
+              <input type="number" id="invBuyRate" class="form-control" value="0" min="0" />
+            </div>
+            <div class="form-group">
+              <label>बिक्री मूल्य (Selling Rate ₹)*</label>
+              <input type="number" id="invSellRate" class="form-control" placeholder="0" min="0" required />
+            </div>
+            <div class="form-group">
+              <label>उपलब्ध मात्रा (Available Qty)*</label>
+              <input type="number" id="invQty" class="form-control" value="10" min="0" required />
+            </div>
+            <div class="form-group">
+              <label>Minimum Alert Level</label>
+              <input type="number" id="invMinAlert" class="form-control" value="3" min="0" />
+            </div>
+          </div>
+
+          <div class="grid-4" style="align-items: end;">
+            <div class="form-group">
+              <label>HSN / SAC Code</label>
+              <input type="text" id="invHsn" class="form-control" placeholder="8471 / 8525" />
+            </div>
+            <div class="form-group">
+              <label>Rack / Shelf Location</label>
+              <input type="text" id="invRack" class="form-control" placeholder="Rack-A1 / Shelf-2" />
+            </div>
+            <div class="form-group">
+              <label>वारंटी (Warranty)</label>
+              <input type="text" id="invWarranty" class="form-control" placeholder="1 Year / 3 Years" />
+            </div>
+            <div class="form-group" style="display:flex; gap:6px;">
+              <button type="submit" id="invSubmitBtn" class="btn btn-primary" style="flex:1;">💾 Save Item</button>
+              <button type="button" id="invCancelBtn" class="btn btn-danger" style="display:none;" onclick="cancelFullInventoryEdit()">✕</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Inventory Search & Filter Bar -->
+      <div class="card">
+        <div class="grid-3" style="margin-bottom: 1rem;">
+          <input type="text" id="invSearchInput" class="form-control" placeholder="🔍 SKU, नाम, Brand या Rack खोजें..." oninput="renderFullInventoryTable()" />
+          <select id="invFilterCat" class="form-control" onchange="renderFullInventoryTable()">
+            <option value="ALL">सभी Categories</option>
+            <option value="CCTV">📹 CCTV &amp; Security</option>
+            <option value="Hardware">💾 Laptop / PC Hardware</option>
+            <option value="Accessories">🖱️ Accessories &amp; Cables</option>
+            <option value="Repair">🔧 Repairing Service</option>
+            <option value="Software">🪟 Software / OS</option>
+          </select>
+          <select id="invFilterStock" class="form-control" onchange="renderFullInventoryTable()">
+            <option value="ALL">सभी स्टॉक स्थिति</option>
+            <option value="LOW">⚠️ केवल Low / Out of Stock</option>
+            <option value="OK">✅ पर्याप्त स्टॉक (In Stock)</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>SKU / Rack</th>
+                <th>Product Name &amp; Brand</th>
+                <th>Category / HSN</th>
+                <th>Buy Rate</th>
+                <th>Sell Rate</th>
+                <th>Profit / Unit</th>
+                <th>Stock Qty</th>
+                <th>Warranty</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="fullInventoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/erp-modules.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initErpChrome("inventory");
+      initInventoryPage();
+    });
+  </script>
+</body>
+</html>
