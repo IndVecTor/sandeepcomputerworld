@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCTV Site Survey &amp; Package Estimator | Sandeep Computer World</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/erp.css" />
+</head>
+<body>
+
+  <div id="erpWrapper" class="erp-wrapper">
+    <div id="erpSidebarSlot"></div>
+
+    <div class="erp-main">
+      <div id="erpTopbarSlot"></div>
+
+      <div class="module-banner">
+        <div>
+          <h2>📹 CCTV Site Survey &amp; Instant Package Estimator</h2>
+          <p style="font-size: 0.86rem; opacity: 0.9;">कैमरों की संख्या, ब्रांड, Hard Disk और तार चुनकर तुरंत कोटेशन तैयार करें, WhatsApp करें या A4 बिल में बदलें</p>
+        </div>
+        <a href="billing.html" class="btn btn-accent btn-sm">🧾 Direct Billing Studio</a>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left: Interactive CCTV Package Builder -->
+        <div class="card" style="border-top: 4px solid var(--primary);">
+          <h3>⚙️ 1. कैमरा व सिस्टम कॉन्फ़िगरेशन चुनें</h3>
+          <form onsubmit="calculateCctvPackage(event)">
+            <div class="grid-2" style="gap:8px;">
+              <div class="form-group">
+                <label>ग्राहक का नाम*</label>
+                <input type="text" id="cctvCustName" class="form-control" placeholder="ग्राहक / दुकान का नाम" required />
+              </div>
+              <div class="form-group">
+                <label>मोबाइल नंबर*</label>
+                <input type="text" id="cctvCustPhone" class="form-control" placeholder="10 अंकों का नंबर" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>साइट का पता (Site Location)</label>
+              <input type="text" id="cctvCustAddress" class="form-control" placeholder="जीयनपुर / गाँव / मार्केट का नाम" />
+            </div>
+
+            <div class="grid-2" style="gap:8px;">
+              <div class="form-group">
+                <label>ब्रांड चुनें (Camera Brand)</label>
+                <select id="cctvBrand" class="form-control" onchange="calculateCctvPackage()">
+                  <option value="CP Plus">CP Plus (HD / Color Night Vision)</option>
+                  <option value="Hikvision">Hikvision (Turbo HD / ColorVu)</option>
+                  <option value="Dahua">Dahua (Full-Color Series)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>कैमरों की कुल संख्या (Total Cameras)</label>
+                <select id="cctvCamCount" class="form-control" onchange="calculateCctvPackage()">
+                  <option value="2">2 Camera Setup (4-Ch DVR)</option>
+                  <option value="4" selected>4 Camera Setup (4-Ch DVR)</option>
+                  <option value="6">6 Camera Setup (8-Ch DVR)</option>
+                  <option value="8">8 Camera Setup (8-Ch DVR)</option>
+                  <option value="12">12 Camera Setup (16-Ch DVR)</option>
+                  <option value="16">16 Camera Setup (16-Ch DVR)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:8px;">
+              <div class="form-group">
+                <label>प्रत्येक कैमरा रेट (Selling ₹)</label>
+                <input type="number" id="cctvCamRate" class="form-control" value="1450" min="0" oninput="calculateCctvPackage()" />
+              </div>
+              <div class="form-group">
+                <label>DVR / NVR यूनिट रेट (₹)</label>
+                <input type="number" id="cctvDvrRate" class="form-control" value="3500" min="0" oninput="calculateCctvPackage()" />
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:8px;">
+              <div class="form-group">
+                <label>Surveillance Hard Disk (HDD)</label>
+                <select id="cctvHddSelect" class="form-control" onchange="calculateCctvPackage()">
+                  <option value="0|No HDD">No HDD (0 ₹)</option>
+                  <option value="2200|500GB Surveillance HDD">500GB Surveillance HDD (₹2,200)</option>
+                  <option value="3600|1TB Surveillance HDD" selected>1TB Surveillance HDD (₹3,600)</option>
+                  <option value="5400|2TB Surveillance HDD">2TB Surveillance HDD (₹5,400)</option>
+                  <option value="8800|4TB Surveillance HDD">4TB Surveillance HDD (₹8,800)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Coaxial / CAT6 Wire (Meters)</label>
+                <select id="cctvWireSelect" class="form-control" onchange="calculateCctvPackage()">
+                  <option value="1200|90 Meter 3+1 Copper Wire Roll">90 Meter Bundle (₹1,200)</option>
+                  <option value="2300|180 Meter 3+1 Copper Wire">180 Meter (2 Rolls - ₹2,300)</option>
+                  <option value="3400|270 Meter 3+1 Copper Wire">270 Meter (3 Rolls - ₹3,400)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:8px;">
+              <div class="form-group">
+                <label>SMPS Power Supply, BNC/DC &amp; Rack (₹)</label>
+                <input type="number" id="cctvAccRate" class="form-control" value="1100" min="0" oninput="calculateCctvPackage()" />
+              </div>
+              <div class="form-group">
+                <label>इंस्टॉलेशन व मोबाइल सेटअप चार्ज (₹)</label>
+                <input type="number" id="cctvInstallCharge" class="form-control" value="1600" min="0" oninput="calculateCctvPackage()" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:0.7rem;">✅ Submit &amp; Update Estimate</button>
+          </form>
+        </div>
+
+        <!-- Right: Live Itemized CCTV Estimate Summary -->
+        <div class="card" style="border-top: 4px solid #16a34a; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+              <h3 style="margin:0;">📋 2. लाइव CCTV कोटेशन सारांश</h3>
+              <span class="status-pill pill-paid">Ready Estimate</span>
+            </div>
+
+            <div style="background:rgba(var(--glow-rgb),0.06); padding:0.75rem 1rem; border-radius:10px; border:1px solid var(--border); margin-bottom:1rem; font-size:0.86rem;">
+              <div><strong>ग्राहक:</strong> <span id="estPrevCust">________________</span> (<span id="estPrevPhone">-</span>)</div>
+              <div><strong>ब्रांड व सेटअप:</strong> <span id="estPrevBrand">CP Plus</span> &bull; <span id="estPrevSite">Giyanpur, Azamgarh</span></div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr><th>क्र.</th><th>उपकरण / विवरण</th><th>Qty</th><th>Rate (₹)</th><th>Total (₹)</th></tr>
+                </thead>
+                <tbody id="cctvEstimateItemsBody"></tbody>
+              </table>
+            </div>
+
+            <div style="margin-top:1rem; padding:0.9rem 1.1rem; background:#fef9c3; color:#0f172a; border-radius:10px; border:1.5px solid #facc15; display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:1rem;">कुल अनुमानित पैकेज राशि (Grand Estimate):</strong>
+              <strong id="cctvGrandEstimateTotal" style="font-size:1.35rem; color:#b91c1c;">₹0.00</strong>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:1.25rem; padding-top:1rem; border-top:1px dashed var(--border);">
+            <button type="button" class="btn btn-whatsapp" style="flex:1;" onclick="sendCctvEstimateWhatsApp()">📲 Send Estimate on WhatsApp</button>
+            <button type="button" class="btn btn-primary" style="flex:1;" onclick="convertCctvEstimateToInvoice()">🧾 Convert to A4 Invoice</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/erp-modules.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initErpChrome("cctv");
+      calculateCctvPackage();
+    });
+  </script>
+</body>
+</html>
