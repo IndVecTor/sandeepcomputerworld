@@ -119,7 +119,7 @@
         </div>
       </div>
 
-      <!-- AMC Service Reminders (Toggleable from Super Admin) -->
+      <!-- AMC Service Reminders -->
       <div id="amc" class="card" style="border-top: 4px solid #f59e0b;">
         <div id="amcSectionCard">
           <h3>🔔 AMC एवं 6-Month / 1-Year Service Follow-up Reminders</h3>
@@ -148,89 +148,24 @@
           </div>
         </div>
 
-        <!-- MASTER FEATURE & MODULE CONTROL PANEL -->
         <div class="card" style="border-top: 4px solid #facc15;">
           <h3>🎛️ 1. Master Feature &amp; Module Switches (सभी फीचर्स का ऑन/ऑफ कंट्रोल)</h3>
-          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:1rem;">नीचे दिए गए किसी भी फीचर या टैब को चालू (ON) या बंद (OFF) करके <strong>Final Submit</strong> दबाएं:</p>
-
           <form onsubmit="saveMasterFeatureFlags(event)">
             <div class="grid-3" style="margin-bottom: 1rem;">
-              <div class="sa-switch-card">
-                <div>
-                  <strong>📱 A4 Invoice UPI QR Code</strong>
-                  <small style="display:block; color:var(--muted);">बिल पर स्कैन पेमेंट QR कोड दिखाएं</small>
-                </div>
-                <input type="checkbox" id="flagInvQr" />
-              </div>
-
-              <div class="sa-switch-card">
-                <div>
-                  <strong>🔵 Digital Authorized Round Stamp</strong>
-                  <small style="display:block; color:var(--muted);">बिल पर दुकान की गोल मुहर दिखाएं</small>
-                </div>
-                <input type="checkbox" id="flagInvStamp" />
-              </div>
-
-              <div class="sa-switch-card">
-                <div>
-                  <strong>👥 Customers &amp; Udhaar CRM Tab</strong>
-                  <small style="display:block; color:var(--muted);">ग्राहक खाता व किस्त जमा मॉड्यूल</small>
-                </div>
-                <input type="checkbox" id="flagModCustomers" />
-              </div>
-
-              <div class="sa-switch-card">
-                <div>
-                  <strong>📹 CCTV Package Estimator Tab</strong>
-                  <small style="display:block; color:var(--muted);">2/4/8/16 कैमरा पैकेज कैलकुलेटर</small>
-                </div>
-                <input type="checkbox" id="flagModCctv" />
-              </div>
-
-              <div class="sa-switch-card">
-                <div>
-                  <strong>📈 Summary Reports Hub Tab</strong>
-                  <small style="display:block; color:var(--muted);">मल्टी-ईयर PDF/Excel रिपोर्ट हब</small>
-                </div>
-                <input type="checkbox" id="flagModReports" />
-              </div>
-
-              <div class="sa-switch-card">
-                <div>
-                  <strong>🔧 Workshop Kanban &amp; Warranty</strong>
-                  <small style="display:block; color:var(--muted);">रिपेयरिंग बोर्ड व सीरियल चेकर</small>
-                </div>
-                <input type="checkbox" id="flagModWorkshop" />
-              </div>
-
-              <div class="sa-switch-card">
-                <div>
-                  <strong>👷 Employees &amp; HR Payroll Tab</strong>
-                  <small style="display:block; color:var(--muted);">स्टाफ हाज़िरी व सैलरी स्लिप</small>
-                </div>
-                <input type="checkbox" id="flagModHr" />
-              </div>
-
-              <div class="sa-switch-card">
-                <div>
-                  <strong>🔔 6-Month / 1-Year AMC Reminders</strong>
-                  <small style="display:block; color:var(--muted);">डैशबोर्ड पर सर्विस फॉलो-अप अलर्ट</small>
-                </div>
-                <input type="checkbox" id="flagModAmc" />
-              </div>
-
-              <div class="sa-switch-card">
-                <div>
-                  <strong>💸 Technician Commission Ledger</strong>
-                  <small style="display:block; color:var(--muted);">बिलिंग में रेफरल कमीशन रिकॉर्ड</small>
-                </div>
-                <input type="checkbox" id="flagModComm" />
-              </div>
+              <div class="sa-switch-card"><div><strong>📱 A4 Invoice UPI QR Code</strong><small style="display:block; color:var(--muted);">बिल पर स्कैन पेमेंट QR कोड दिखाएं</small></div><input type="checkbox" id="flagInvQr" /></div>
+              <div class="sa-switch-card"><div><strong>🔵 Digital Authorized Round Stamp</strong><small style="display:block; color:var(--muted);">बिल पर दुकान की गोल मुहर दिखाएं</small></div><input type="checkbox" id="flagInvStamp" /></div>
+              <div class="sa-switch-card"><div><strong>👥 Customers &amp; Udhaar CRM Tab</strong><small style="display:block; color:var(--muted);">ग्राहक खाता व किस्त जमा मॉड्यूल</small></div><input type="checkbox" id="flagModCustomers" /></div>
+              <div class="sa-switch-card"><div><strong>📹 CCTV Package Estimator Tab</strong><small style="display:block; color:var(--muted);">2/4/8/16 कैमरा पैकेज कैलकुलेटर</small></div><input type="checkbox" id="flagModCctv" /></div>
+              <div class="sa-switch-card"><div><strong>📈 Summary Reports Hub Tab</strong><small style="display:block; color:var(--muted);">मल्टी-ईयर PDF/Excel रिपोर्ट हब</small></div><input type="checkbox" id="flagModReports" /></div>
+              <div class="sa-switch-card"><div><strong>🔧 Workshop Kanban &amp; Warranty</strong><small style="display:block; color:var(--muted);">रिपेयरिंग बोर्ड व सीरियल चेकर</small></div><input type="checkbox" id="flagModWorkshop" /></div>
+              <div class="sa-switch-card"><div><strong>👷 Employees &amp; HR Payroll Tab</strong><small style="display:block; color:var(--muted);">स्टाफ हाज़िरी व सैलरी स्लिप</small></div><input type="checkbox" id="flagModHr" /></div>
+              <div class="sa-switch-card"><div><strong>🔔 6-Month / 1-Year AMC Reminders</strong><small style="display:block; color:var(--muted);">डैशबोर्ड पर सर्विस फॉलो-अप अलर्ट</small></div><input type="checkbox" id="flagModAmc" /></div>
+              <div class="sa-switch-card"><div><strong>💸 Technician Commission Ledger</strong><small style="display:block; color:var(--muted);">बिलिंग में रेफरल कमीशन रिकॉर्ड</small></div><input type="checkbox" id="flagModComm" /></div>
             </div>
 
             <div class="grid-2" style="align-items:end; background:rgba(var(--glow-rgb),0.05); padding:0.85rem; border-radius:10px; border:1px dashed var(--primary);">
               <div class="form-group" style="margin-bottom:0;">
-                <label>💳 Shop UPI ID (A4 Invoice QR Code के लिए — जैसे: 7388245758@ybl या sandeep@okicici)</label>
+                <label>💳 Shop UPI ID (A4 Invoice QR Code के लिए)</label>
                 <input type="text" id="flagUpiIdInput" class="form-control" placeholder="7388245758@upi" />
               </div>
               <button type="submit" class="btn btn-primary" style="width:100%; padding:0.7rem;">✅ Final Submit Master Controls</button>
@@ -238,7 +173,6 @@
           </form>
         </div>
 
-        <!-- 5 Global Themes -->
         <div class="card">
           <h3>🎨 2. Global Theme &amp; Look Studio (5 थीम्स)</h3>
           <div class="grid-3">
@@ -251,7 +185,6 @@
         </div>
 
         <div class="grid-2">
-          <!-- Live Offer Banner & Links -->
           <div class="card">
             <h3>📢 3. Public Website Offer Banner, Maps &amp; Social Links</h3>
             <form onsubmit="saveSocialLinks(event)">
@@ -272,7 +205,6 @@
             </form>
           </div>
 
-          <!-- Invoice Branding -->
           <div class="card">
             <h3>🧾 4. Invoice Branding &amp; Terms</h3>
             <form onsubmit="saveInvoiceBranding(event)">
@@ -295,16 +227,16 @@
           <div class="card">
             <h3>👤 5. Create Staff User &amp; Custom Permissions</h3>
             <form onsubmit="createNewUserAccount(event)">
-              <div class="form-group"><input type="text" id="newDispName" class="form-control" placeholder="पूरा नाम / पद नाम (जैसे: Rahul - Billing)*" required /></div>
+              <div class="form-group"><input type="text" id="newDispName" class="form-control" placeholder="पूरा नाम / पद नाम*" required /></div>
               <div class="grid-2" style="gap:8px;">
                 <div class="form-group"><input type="text" id="newUsername" class="form-control" placeholder="Username*" required /></div>
                 <div class="form-group"><input type="text" id="newPassword" class="form-control" placeholder="Password*" required /></div>
               </div>
               <div class="form-group">
                 <select id="newUserRole" class="form-control">
-                  <option value="staff">Staff / Operator (नीचे चुनी परमिशन लागू)</option>
-                  <option value="owner">Shop Owner (All Modules)</option>
-                  <option value="superadmin">Super Admin (Master Control)</option>
+                  <option value="staff">Staff / Operator</option>
+                  <option value="owner">Shop Owner</option>
+                  <option value="superadmin">Super Admin</option>
                 </select>
               </div>
               <div class="tick-group" style="margin-bottom:0.8rem;">

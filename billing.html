@@ -18,7 +18,6 @@
     <div id="erpSidebarSlot"></div>
 
     <div class="erp-main">
-      <!-- Mode Switcher Banner -->
       <div class="module-banner no-print">
         <div>
           <h2 id="billingPageHeading">🧾 Focused Billing &amp; A4 Invoice Studio</h2>
@@ -43,7 +42,6 @@
         </div>
       </div>
 
-      <!-- Focused Billing Form -->
       <div class="card no-print">
         <div class="grid-4">
           <div class="form-group">
@@ -85,7 +83,6 @@
         </div>
         <div id="itemsContainer"></div>
 
-        <!-- Payment & Split -->
         <div class="grid-3" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border);">
           <div class="form-group">
             <label>💳 पेमेंट माध्यम (Split Cash + UPI सपोर्ट):</label>
@@ -122,7 +119,6 @@
           </div>
         </div>
 
-        <!-- Explicit Final Submit Action Bar -->
         <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1.5px dashed var(--border); display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
           <button type="button" onclick="finalSubmitBillOnly()" class="btn btn-primary" style="padding: 0.72rem 1.4rem; font-size: 0.94rem;">✅ Final Submit</button>
           <button type="button" onclick="saveAndPrintInvoice()" class="btn btn-accent">🖨️ Final Submit &amp; Print A4</button>
@@ -199,7 +195,6 @@
 2. वारंटी केवल कंपनी की शर्तों के अनुसार ही मान्य होगी।</div>
               </div>
 
-              <!-- Optional UPI Payment QR Code (Controlled by Super Admin) -->
               <div id="invQrCodeBox" style="display:none; margin-top: 8px; padding: 6px 10px; border: 1px dashed #94a3b8; border-radius: 6px; background: #fff;">
                 <table style="border-collapse:collapse;">
                   <tr>
@@ -230,7 +225,6 @@
           <tr>
             <td style="width: 55%; vertical-align: bottom;"><p style="font-weight: 700; color: #0f172a;">धन्यवाद! सेवा का अवसर देने के लिए आभार।</p></td>
             <td style="width: 45%; text-align: center; vertical-align: bottom;">
-              <!-- Optional Digital Round Stamp (Controlled by Super Admin) -->
               <div id="invDigitalStampBox" style="display:none;">
                 <div class="digital-round-stamp">
                   <span>SANDEEP COMPUTER<br>WORLD</span>
@@ -245,7 +239,6 @@
         </table>
       </div>
 
-      <!-- Saved Quotations & Commission Summary -->
       <div class="grid-2 no-print" style="margin-top: 1.5rem;">
         <div class="card">
           <h3>📋 सेव किए गए Quotations / Estimates</h3>
