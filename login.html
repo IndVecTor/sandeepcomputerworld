@@ -5,31 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ऑफिशियल स्टाफ एवं एडमिन लॉगिन | Sandeep Computer World</title>
   <link rel="stylesheet" href="css/style.css" />
-  <style>
-    .login-logo-box { width: 92px !important; height: 92px !important; max-width: 92px; margin: 0 auto 0.75rem; overflow: hidden; }
-    .inject-logo svg { width: 100% !important; height: 100% !important; max-width: 100%; display: block; }
-  </style>
 </head>
 <body>
 
   <div class="login-split-layout">
+    <!-- Left Animated Brand Stage -->
     <div class="login-brand-side">
-      <div class="login-logo-box inject-logo"></div>
-      <h1 style="color: var(--accent); font-size: 1.55rem; letter-spacing: 0.5px; margin-bottom: 0.35rem;">SANDEEP COMPUTER WORLD</h1>
-      <p style="font-size: 0.92rem; color: #e2e8f0; margin-bottom: 1.25rem;" data-i18n="login_sub_brand">ऑफिशियल स्टाफ एवं एडमिन कमांड पोर्टल — जीयनपुर, आज़मगढ़</p>
-      <div id="loginLiveClock" class="status-pill" style="background: rgba(255,255,255,0.12); color: #fff; margin-bottom: 1.4rem;"></div>
+      <div class="login-logo-stage inject-logo" title="Click to replay logo assembly animation"></div>
+      <h1 style="color: #facc15; font-size: 1.75rem; font-weight: 800; letter-spacing: 0.6px; margin-bottom: 0.35rem;">SANDEEP COMPUTER WORLD</h1>
+      <p style="font-size: 0.94rem; color: #e2e8f0; margin-bottom: 1.25rem; max-width: 420px;" data-i18n="login_sub_brand">ऑफिशियल स्टाफ एवं एडमिन कमांड पोर्टल — जीयनपुर, आज़मगढ़</p>
+      <div id="loginLiveClock" class="status-pill" style="background: rgba(255,255,255,0.12); color: #ffffff; margin-bottom: 1.5rem; font-size: 0.82rem; padding: 0.35rem 0.9rem;"></div>
       <a href="index.html" class="btn btn-accent btn-sm" data-i18n="back_home">← वापस मुख्य वेबसाइट (Home) पर जाएं</a>
     </div>
 
+    <!-- Right Clean Login Form -->
     <div class="login-form-side">
       <div class="login-card">
-        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 1rem;">
-          <button id="langToggleBtn" type="button" class="control-btn" style="background: var(--bg); color: var(--text); border-color: var(--border);" onclick="toggleLanguage()">🌐 English</button>
-          <button id="themeToggleBtn" type="button" class="control-btn" style="background: var(--bg); color: var(--text); border-color: var(--border);" onclick="toggleTheme()">🌙 Dark</button>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 1.1rem;">
+          <button id="langToggleBtn" type="button" class="control-btn" style="background: var(--bg); color: var(--text); border-color: var(--border);" onclick="toggleLanguage()">English</button>
+          <button id="themeToggleBtn" type="button" class="control-btn" style="background: var(--bg); color: var(--text); border-color: var(--border);" onclick="toggleTheme()">Dark</button>
         </div>
 
-        <h2 style="font-size: 1.4rem; margin-bottom: 0.3rem;" data-i18n="login_title">ऑफिशियल लॉगिन (Official Login)</h2>
-        <p style="color: var(--muted); font-size: 0.86rem; margin-bottom: 1.2rem;" data-i18n="login_desc">बिलिंग सिस्टम, इन्वेंट्री, HR और एडमिन कंट्रोल के लिए लॉगिन करें</p>
+        <span class="section-kicker">Authorized Access Only</span>
+        <h2 style="font-size: 1.48rem; font-weight: 800; margin-bottom: 0.3rem;" data-i18n="login_title">ऑफिशियल लॉगिन (Official Login)</h2>
+        <p style="color: var(--muted); font-size: 0.86rem; margin-bottom: 1.35rem;" data-i18n="login_desc">बिलिंग सिस्टम, इन्वेंट्री, HR और एडमिन कंट्रोल के लिए लॉगिन करें</p>
 
         <form onsubmit="handleLogin(event)">
           <div class="form-group">
@@ -51,7 +50,7 @@
             <small id="capsLockWarning" style="display: none; color: #dc2626; font-weight: 700; margin-top: 4px;">⚠️ Caps Lock चालू (ON) है!</small>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem; font-size: 0.95rem;" data-i18n="login_btn">🔐 सुरक्षित लॉगिन करें</button>
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.78rem; font-size: 0.95rem; margin-top: 0.35rem;" data-i18n="login_btn">🔐 सुरक्षित लॉगिन करें</button>
         </form>
       </div>
     </div>
