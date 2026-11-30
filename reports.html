@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summary Reports &amp; Profit Audit Hub | Sandeep Computer World</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/erp.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <div id="erpWrapper" class="erp-wrapper">
+    <div id="erpSidebarSlot"></div>
+
+    <div class="erp-main">
+      <div id="erpTopbarSlot"></div>
+
+      <!-- Banner -->
+      <div class="module-banner no-print">
+        <div>
+          <h2>📈 Summary Report Hub (संपूर्ण बिज़नेस, खरीद-बिक्री, मुनाफा व ऑडिट रिपोर्ट)</h2>
+          <p style="font-size: 0.86rem; opacity: 0.9;">कितने भी साल पुरानी तारीख चुनकर <strong>Submit</strong> दबाएं और पूरी रिपोर्ट <strong>PDF या Excel</strong> में डाउनलोड करें</p>
+        </div>
+
+        <!-- Dual Export Selector (PDF + Excel) -->
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; background:rgba(255,255,255,0.12); padding:6px 10px; border-radius:12px; border:1px solid rgba(255,255,255,0.22);">
+          <select id="repExportFormatSelect" class="form-control" style="width:auto; padding:5px 8px; font-size:0.82rem; font-weight:700;">
+            <option value="PDF">📄 Download Report as PDF (A4)</option>
+            <option value="EXCEL">📊 Download Report as Excel (CSV)</option>
+            <option value="BOTH">⚡ Download Both (PDF + Excel)</option>
+          </select>
+          <button type="button" class="btn btn-accent btn-sm" onclick="executeSelectedReportExport()">⬇️ Submit &amp; Export</button>
+          <button type="button" class="btn btn-sm" style="background:#fff; color:#0f172a;" onclick="window.print()">🖨️ Print</button>
+        </div>
+      </div>
+
+      <!-- Unrestricted Multi-Year Custom Date Filter Form with Explicit Submit Button -->
+      <div class="card no-print" style="border-top: 4px solid var(--primary);">
+        <form onsubmit="submitSummaryReportFilter(event)">
+          <div class="grid-4" style="align-items: end;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label>⚡ त्वरित अवधि / साल चुनें (Quick / Year)</label>
+              <select id="repPresetSelect" class="form-control" onchange="applyReportPresetDates()">
+                <option value="ALL">🌐 All Time (अब तक का पूरा रिकॉर्ड)</option>
+                <option value="TODAY">📅 Today (आज की रिपोर्ट)</option>
+                <option value="YESTERDAY">📅 Yesterday (कल की रिपोर्ट)</option>
+                <option value="7DAYS">📆 Last 7 Days (पिछले 7 दिन)</option>
+                <option value="THIS_MONTH">📆 This Month (इस महीने)</option>
+                <option value="LAST_MONTH">📆 Last Month (पिछला महीना)</option>
+                <option value="YR_2026">🗓️ Full Year 2026</option>
+                <option value="YR_2025">🗓️ Full Year 2025</option>
+                <option value="YR_2024">🗓️ Full Year 2024</option>
+                <option value="YR_2023">🗓️ Full Year 2023</option>
+                <option value="CUSTOM">🎯 Custom Date (नीचे कोई भी पुरानी तारीख चुनें)</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label>📅 From Date (शुरुआती तारीख — कोई भी साल)</label>
+              <input type="date" id="repFromDate" class="form-control" onchange="document.getElementById('repPresetSelect').value='CUSTOM'" />
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label>📅 To Date (अंतिम तारीख)</label>
+              <input type="date" id="repToDate" class="form-control" onchange="document.getElementById('repPresetSelect').value='CUSTOM'" />
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <button type="submit" class="btn btn-primary" style="width:100%; padding:0.68rem; font-size:0.92rem;">✅ Submit</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- PRINTABLE / PDF REPORT CONTAINER -->
+      <div id="printableSummaryReport">
+        <!-- Report Header Strip -->
+        <div class="card" style="background: linear-gradient(135deg, #0f172a, #1e293b); color:#fff; border-left: 5px solid var(--accent);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h3 style="color:var(--accent); margin-bottom:3px;">SANDEEP COMPUTER WORLD — MASTER SUMMARY REPORT</h3>
+              <p style="font-size:0.84rem; color:#cbd5e1; margin:0;">📍 जीयनपुर, आज़मगढ़ | प्रो. संदीप यादव (7388245758)</p>
+            </div>
+            <div style="text-align:right; font-size:0.84rem;">
+              <div><strong>Report Period:</strong> <span id="repActiveRangeLabel" style="color:var(--accent);">All Time (Complete History)</span></div>
+              <div style="color:#94a3b8; font-size:0.76rem;">Generated On: <span id="repGeneratedTimestamp"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. TRUE PROFIT & PURCHASE COST KPI CARDS -->
+        <div class="grid-4" style="margin-bottom: 1.25rem;">
+          <div class="stat-card" style="border-left-color: #2563eb;">
+            <h4>1. कुल बिक्री (Total Sales Revenue)</h4>
+            <div class="stat-val" id="repKpiSales">₹0.00</div>
+            <small id="repKpiBillCount" style="color:var(--muted);">0 Invoices</small>
+          </div>
+          <div class="stat-card" style="border-left-color: #7c3aed;">
+            <h4>2. सामान की खरीद लागत (Purchase Cost)</h4>
+            <div class="stat-val" id="repKpiBuyCost" style="color:#7c3aed;">₹0.00</div>
+            <small style="color:var(--muted);">गुप्त खरीद लागत (COGS)</small>
+          </div>
+          <div class="stat-card" style="border-left-color: #0d9488;">
+            <h4>3. सामान का मार्जिन (Product Gross Profit)</h4>
+            <div class="stat-val" id="repKpiGrossMargin" style="color:#0d9488;">₹0.00</div>
+            <small id="repKpiMarginPct" style="color:var(--muted);">0% Margin</small>
+          </div>
+          <div class="stat-card" style="border-left-color: #16a34a;">
+            <h4>4. असली शुद्ध मुनाफा (Final Net Profit)</h4>
+            <div class="stat-val" id="repKpiNetProfit" style="color:#16a34a;">₹0.00</div>
+            <small id="repKpiExpDeducted" style="color:var(--muted);">Expenses &amp; Salary: ₹0</small>
+          </div>
+        </div>
+
+        <!-- 2. PAYMENT REGISTER & UDHAAR AGING SUMMARY -->
+        <div class="grid-2">
+          <div class="card" style="border-top: 4px solid #16a34a;">
+            <h3>💳 5. कैशबुक व पेमेंट कलेक्शन रिपोर्ट (Cash vs UPI vs Due)</h3>
+            <table class="data-table">
+              <thead><tr><th>Payment Mode</th><th>Collected / Due Amount (₹)</th><th>Share</th></tr></thead>
+              <tbody id="repPaymentBreakdownBody"></tbody>
+            </table>
+          </div>
+
+          <div class="card" style="border-top: 4px solid #dc2626;">
+            <h3>⏳ 6. ग्राहक बकाया / उधार एजिंग रिपोर्ट (Udhaar Aging)</h3>
+            <div class="table-responsive" style="max-height: 220px; overflow-y: auto;">
+              <table class="data-table">
+                <thead><tr><th>Bill &amp; Date</th><th>Customer</th><th>Days Pending</th><th>Due (₹)</th></tr></thead>
+                <tbody id="repUdhaarAgingBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. ITEM-WISE SALES, PURCHASE COST & PROFIT RANKING -->
+        <div class="card" style="border-top: 4px solid #7c3aed;">
+          <h3>🏆 7. आइटम-वाइज़ खरीद, बिक्री व शुद्ध मुनाफा रिपोर्ट (Item-Wise Profit Ranking)</h3>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>क्र.</th>
+                  <th>Item / Service Name</th>
+                  <th>Qty Sold</th>
+                  <th>Total Buy Cost (खरीद लागत ₹)</th>
+                  <th>Total Sales (कुल बिक्री ₹)</th>
+                  <th>Net Item Profit (शुद्ध मुनाफा ₹)</th>
+                </tr>
+              </thead>
+              <tbody id="repItemProfitBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. STOCK VALUATION, WORKSHOP, SUPPLIER & HR SUMMARY -->
+        <div class="grid-2">
+          <div class="card" style="border-top: 4px solid var(--primary);">
+            <h3>📦 8. गोदाम स्टॉक, डीलर खरीद व HR सारांश</h3>
+            <table class="data-table">
+              <tbody id="repAuditSummaryBody"></tbody>
+            </table>
+          </div>
+
+          <div class="card" style="border-top: 4px solid #f59e0b;">
+            <h3>🔧 9. वर्कशॉप रिपेयरिंग व टेक्नीशियन कमीशन रिपोर्ट</h3>
+            <table class="data-table">
+              <tbody id="repWorkshopSummaryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/erp-modules.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initErpChrome("reports");
+      initSummaryReportsPage();
+    });
+  </script>
+</body>
+</html>

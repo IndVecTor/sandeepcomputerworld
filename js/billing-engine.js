@@ -64,7 +64,8 @@ function populateStockDatalist() {
   const stock = getDB("scw_stock", []);
   const dl = document.getElementById("stockSuggestionsDatalist");
   if (!dl) return;
-  dl.innerHTML = stock.map(item => `<option value="${item.name}">₹${item.rate} | Stock: ${item.qty}</option>`).join("");
+  // Strictly show ONLY Selling Rate (rate), NEVER buyRate
+  dl.innerHTML = stock.map(item => `<option value="${item.name}">Sell Rate: ₹${item.rate} | Stock: ${item.qty}</option>`).join("");
 }
 
 function handleMobileLookup() {
@@ -105,6 +106,7 @@ function handleItemNameInput(inputEl) {
   if (matched) {
     const row = inputEl.closest(".item-row");
     if (row) {
+      // Strictly auto-fill ONLY Selling Rate
       row.querySelector(".item-rate").value = matched.rate;
       row.querySelector(".item-warranty").value = matched.warranty || "No Warranty";
     }
@@ -169,10 +171,12 @@ function updateBillPreview() {
     refLine.style.display = "none";
   }
 
+  const stock = getDB("scw_stock", []);
   const rows = document.querySelectorAll(".item-row");
   const tbody = document.getElementById("prevItemsBody");
   tbody.innerHTML = "";
   let subTotal = 0;
+  let totalCostOfGoods = 0;
   const itemsList = [];
 
   rows.forEach((row, index) => {
@@ -185,7 +189,14 @@ function updateBillPreview() {
     const gross = qty * rate;
     const amount = Math.max(0, gross - (gross * disPct) / 100);
     subTotal += amount;
-    itemsList.push({ desc, serialNo, warranty, qty, rate, disPct, amount });
+
+    // Lookup secret purchase cost from stock for Summary Report Profit Analysis (never shown on bill)
+    const matchedStock = stock.find(s => s.name.toLowerCase() === desc.trim().toLowerCase());
+    const unitBuyCost = matchedStock ? (Number(matchedStock.buyRate) || 0) : 0;
+    const totalItemCost = unitBuyCost * qty;
+    totalCostOfGoods += totalItemCost;
+
+    itemsList.push({ desc, serialNo, warranty, qty, rate, disPct, amount, unitBuyCost, totalItemCost });
 
     const descHtml = serialNo ? `${desc}<br><small style="color:#475569;"><strong>S/N:</strong> ${serialNo}</small>` : desc;
     tbody.innerHTML += `<tr><td>${index + 1}</td><td>${descHtml}</td><td>${warranty}</td><td>${qty}</td><td>₹${rate.toFixed(2)}</td><td>${disPct}%</td><td>₹${amount.toFixed(2)}</td></tr>`;
@@ -279,6 +290,7 @@ function updateBillPreview() {
     gstin: document.getElementById("shopGstin").value.trim(),
     items: itemsList,
     subTotal,
+    totalCostOfGoods,
     discount,
     gstAmount,
     grandTotal,
@@ -307,7 +319,7 @@ function deductStockForInvoice(itemsList) {
 function persistCurrentDocument() {
   const data = updateBillPreview();
   if (!data.custName) {
-    alert("कृपया ग्राहक का नाम जरूर लिखें!");
+    alert("⚠️ कृपया ग्राहक का नाम जरूर लिखें!");
     return null;
   }
   saveCustomerPermanently(data.custName, data.custPhone, data.custAddress);
@@ -335,10 +347,17 @@ function persistCurrentDocument() {
   }
 }
 
+function finalSubmitBillOnly() {
+  const saved = persistCurrentDocument();
+  if (!saved) return;
+  alert(`✅ Final Submit सफल! ${saved.docMode === "QUOTATION" ? "Quotation" : "Invoice"} (${saved.billNo}) पक्का सेव हो गया है और स्टॉक अपडेट हो गया है।`);
+  updateNextDocNo();
+}
+
 function convertQuotationToInvoice() {
   document.querySelector(`input[name="docMode"][value="INVOICE"]`).checked = true;
   toggleDocMode();
-  alert("✅ अब यह Quotation पक्के A4 Invoice में बदल गया है! Print या Save दबाकर पक्का बिल सेव करें।");
+  alert("✅ अब यह Quotation पक्के A4 Invoice में बदल गया है! अब Final Submit दबाकर सेव करें।");
 }
 
 function saveAndPrintInvoice() {
