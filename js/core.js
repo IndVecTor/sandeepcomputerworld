@@ -1,6 +1,35 @@
 const OWNER_WA = "917388245758";
+let DEFERRED_PWA_PROMPT = null;
 
-// 0. Master Feature Control Flags (Controlled by Super Admin)
+// 0. Register Live PWA Service Worker & Install Prompt Handler
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  DEFERRED_PWA_PROMPT = e;
+  document.querySelectorAll(".pwa-install-btn").forEach(btn => {
+    btn.style.display = "inline-flex";
+  });
+});
+
+async function triggerPwaInstall() {
+  if (!DEFERRED_PWA_PROMPT) {
+    alert("📱 इस ऐप को इंस्टॉल करने के लिए अपने ब्राउज़र के मेनू (⋮) से 'Install App' या 'Add to Home Screen' चुनें।");
+    return;
+  }
+  DEFERRED_PWA_PROMPT.prompt();
+  await DEFERRED_PWA_PROMPT.userChoice;
+  DEFERRED_PWA_PROMPT = null;
+  document.querySelectorAll(".pwa-install-btn").forEach(btn => {
+    btn.style.display = "none";
+  });
+}
+
+// 1. Master Feature Control Flags (Controlled by Super Admin)
 function getFeatureFlags() {
   const saved = localStorage.getItem("scw_feature_flags");
   const defaults = {
@@ -18,7 +47,7 @@ function getFeatureFlags() {
   return saved ? { ...defaults, ...JSON.parse(saved) } : defaults;
 }
 
-// 1. Self-Assembling Mechanical SVG Logo Generator
+// 2. Self-Assembling Mechanical SVG Logo Generator
 function generateLogoSVG(uid) {
   return `<svg class="scw-animated-logo" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="display:block; overflow:visible;">
     <defs>
@@ -74,7 +103,7 @@ function generateLogoSVG(uid) {
   </svg>`;
 }
 
-// 2. Database & Excel Helpers
+// 3. Database & Excel Helpers
 function getDB(key, fallback = []) {
   const data = localStorage.getItem(key);
   return data ? JSON.parse(data) : fallback;
@@ -103,7 +132,7 @@ function exportTableToExcel(filename, headers, rows) {
   document.body.removeChild(link);
 }
 
-// 3. Themes, Dark Mode & Bilingual Support
+// 4. Themes, Dark Mode & Bilingual Support
 function setGlobalLook(lookName) {
   localStorage.setItem("scw_global_look", lookName);
   applyGlobalLook(lookName);
@@ -196,7 +225,7 @@ function applyLanguage(lang) {
   });
 }
 
-// 4. Users, Login & RBAC Permissions
+// 5. Users, Login & RBAC Permissions
 function getSystemUsers() {
   const saved = localStorage.getItem("scw_system_users");
   if (saved) return JSON.parse(saved);
@@ -284,10 +313,10 @@ function toggleSlimSidebar() {
   sb.classList.toggle("slim-mode");
   const isSlim = sb.classList.contains("slim-mode");
   localStorage.setItem("scw_slim_sidebar", isSlim ? "1" : "0");
-  if (bar) bar.style.left = isSlim ? "76px" : "265px";
+  if (bar) bar.style.left = isSlim ? "72px" : "255px";
 }
 
-// 5. Shared ERP Chrome (Collapsible Sidebar + Floating Glass Top Header + Super Admin Module Flags)
+// 6. Shared ERP Chrome (Full-Width 2-Row Top Command Header + Zero-Repetition Separate Animated Left Sidebar)
 function initErpChrome(activePage) {
   const wrapper = document.getElementById("erpWrapper");
   if (!wrapper) return;
@@ -325,88 +354,126 @@ function initErpChrome(activePage) {
   const isFull = role === "superadmin" || role === "owner";
   const isSlimSaved = localStorage.getItem("scw_slim_sidebar") === "1";
 
+  // Wrap Sidebar + Main inside .erp-body-shell below Full-Width 2-Row Topbar
   const sidebarSlot = document.getElementById("erpSidebarSlot");
+  const mainEl = wrapper.querySelector(".erp-main");
+  const topbarSlot = document.getElementById("erpTopbarSlot");
+
+  // 1. Render Full-Width 2-Row Top Command Header (Row 1: Brand + Logo | Row 2: Primary Animated Tabs)
+  if (topbarSlot) {
+    topbarSlot.innerHTML = `
+      <header class="erp-full-topbar no-print">
+        <div class="topbar-row-brand">
+          <div class="topbar-brand-left">
+            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.12); color:#fff; padding:4px 9px;" onclick="document.getElementById('erpSidebar').classList.toggle('open')">☰</button>
+            <div style="width:46px; height:46px; flex-shrink:0; cursor:pointer;" onclick="replayLogoAssembly(this)">${generateLogoSVG("top_brand_logo")}</div>
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="topbar-brand-title">SANDEEP COMPUTER WORLD</span>
+                <span class="live-online-pill">● LIVE PWA</span>
+              </div>
+              <div class="topbar-brand-sub">जीयनपुर, आज़मगढ़ &nbsp;•&nbsp; लॉगिन: <strong style="color:#facc15;">${activeUser ? activeUser.displayName : "Admin"}</strong></div>
+            </div>
+          </div>
+
+          <div class="topbar-actions-group">
+            <button type="button" class="pwa-install-btn btn btn-whatsapp btn-sm" style="display:${DEFERRED_PWA_PROMPT ? "inline-flex" : "none"};" onclick="triggerPwaInstall()">📲 Install App</button>
+            <button type="button" class="cmd-trigger-glass" onclick="openCommandPalette()">
+              <span>🔍 Quick Search</span>
+              <span class="cmd-kbd">Ctrl+K</span>
+            </button>
+            <button id="themeToggleBtn" type="button" class="btn btn-accent btn-sm" onclick="toggleTheme()">🌙 Dark</button>
+            <a href="index.html" target="_blank" class="btn btn-sm" style="background:rgba(255,255,255,0.12); color:#fff;">🌐 Website</a>
+            <button type="button" class="btn btn-danger btn-sm" onclick="logoutUser()">🚪 Exit</button>
+          </div>
+        </div>
+
+        <!-- Row 2: Full-Length Animated Primary Operation Tabs (NOT repeated in Sidebar) -->
+        <nav class="topbar-row-tabs">
+          <a href="dashboard.html" class="top-anim-tab ${activePage === "dashboard" ? "active-tab" : ""}">
+            <span class="tab-ico">📊</span><span>BI Analytics</span>
+          </a>
+          ${(isFull || p.createBill) ? `
+          <a href="billing.html" class="top-anim-tab ${activePage === "billing" ? "active-tab" : ""}">
+            <span class="tab-ico">🧾</span><span>Billing Studio</span>
+          </a>` : ""}
+          ${(isFull || p.stock) ? `
+          <a href="inventory.html" class="top-anim-tab ${activePage === "inventory" ? "active-tab" : ""}">
+            <span class="tab-ico">📦</span><span>Stock &amp; Inventory</span>
+            ${lowStockCount > 0 ? `<span class="top-tab-badge" style="background:#dc2626;color:#fff;">${lowStockCount} Low</span>` : `<span class="top-tab-badge">${stock.length}</span>`}
+          </a>` : ""}
+          ${(flags.modCustomers && (isFull || p.due)) ? `
+          <a href="customers.html" class="top-anim-tab ${activePage === "customers" ? "active-tab" : ""}">
+            <span class="tab-ico">👥</span><span>Customers &amp; Udhaar</span>
+          </a>` : ""}
+          ${(flags.modCctvPlanner && (isFull || p.createBill)) ? `
+          <a href="cctv-planner.html" class="top-anim-tab ${activePage === "cctv" ? "active-tab" : ""}">
+            <span class="tab-ico">📹</span><span>CCTV Estimator</span>
+          </a>` : ""}
+          ${(flags.modReports && (isFull || p.analytics)) ? `
+          <a href="reports.html" class="top-anim-tab ${activePage === "reports" ? "active-tab" : ""}">
+            <span class="tab-ico">📈</span><span>Summary Reports</span>
+          </a>` : ""}
+        </nav>
+      </header>
+    `;
+  }
+
+  // 2. Render Zero-Repetition Separate Animated Left Sidebar (Workshop, Warranty, Suppliers, HR, Expenses, AMC, Super Admin)
   if (sidebarSlot) {
     sidebarSlot.innerHTML = `
       <aside id="erpSidebar" class="erp-sidebar ${isSlimSaved ? "slim-mode" : ""} no-print">
         <div>
-          <div class="sidebar-brand">
-            <div style="display:flex; align-items:center; gap:10px; overflow:hidden;">
-              <div style="width:42px; height:42px; flex-shrink:0;">${generateLogoSVG("sb_logo")}</div>
-              <div class="sb-text-hide">
-                <div style="color:#facc15; font-size:0.86rem; font-weight:900; line-height:1.15;">SANDEEP COMPUTER</div>
-                <span style="font-size:0.68rem; color:#cbd5e1;">Focused ERP Suite v5.0</span>
-              </div>
-            </div>
-            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.12); color:#fff; padding:2px 7px;" title="Toggle Slim Sidebar" onclick="toggleSlimSidebar()">⇄</button>
+          <div class="sidebar-top-ctrl">
+            <span class="sb-text-hide" style="font-size:0.74rem; font-weight:800; color:#facc15; letter-spacing:0.6px;">LAB, HR &amp; ADMIN</span>
+            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.12); color:#fff; padding:2px 8px;" title="Toggle Slim Sidebar" onclick="toggleSlimSidebar()">⇄</button>
           </div>
 
           <ul class="sidebar-menu">
-            <li class="sb-cat-title sb-text-hide">ANALYTICS &amp; REPORTS</li>
-            <li><a href="dashboard.html" class="sidebar-link ${activePage === "dashboard" ? "active" : ""}" title="BI Analytics Dashboard"><span class="sb-left"><span>📊</span><span class="sb-text-hide">BI Analytics</span></span></a></li>
-            ${(flags.modReports && (isFull || p.analytics)) ? `<li><a href="reports.html" class="sidebar-link ${activePage === "reports" ? "active" : ""}" title="Summary Reports Hub"><span class="sb-left"><span>📈</span><span class="sb-text-hide">Summary Reports</span></span><span class="sb-pill sb-text-hide">PDF/XLS</span></a></li>` : ""}
+            ${(flags.modWorkshop && (isFull || p.repairs)) ? `
+              <li class="sb-cat-title sb-text-hide">SERVICE LAB &amp; DEALERS</li>
+              <li><a href="workshop.html" class="sidebar-link ${activePage === "workshop" ? "active" : ""}" title="Workshop Repair Kanban"><span class="sb-left"><span class="sb-ico">🔧</span><span class="sb-text-hide">Workshop Kanban</span></span><span class="sb-pill sb-text-hide">${pendingRep}</span></a></li>
+              <li><a href="workshop.html#warranty" class="sidebar-link" title="Serial Warranty Checker"><span class="sb-left"><span class="sb-ico">🔍</span><span class="sb-text-hide">Warranty Checker</span></span></a></li>
+              <li><a href="workshop.html#suppliers" class="sidebar-link" title="Wholesale Suppliers"><span class="sb-left"><span class="sb-ico">🚚</span><span class="sb-text-hide">Supplier Khata</span></span></a></li>
+            ` : ""}
 
-            <li class="sb-cat-title sb-text-hide">BILLING, CRM &amp; CCTV</li>
-            ${(isFull || p.createBill) ? `<li><a href="billing.html" class="sidebar-link ${activePage === "billing" ? "active" : ""}" title="A4 Billing Studio (Alt+B)"><span class="sb-left"><span>🧾</span><span class="sb-text-hide">Billing Studio</span></span><span class="sb-pill sb-text-hide">Alt+B</span></a></li>` : ""}
-            ${(flags.modCustomers && (isFull || p.due)) ? `<li><a href="customers.html" class="sidebar-link ${activePage === "customers" ? "active" : ""}" title="Customers & Udhaar Khata"><span class="sb-left"><span>👥</span><span class="sb-text-hide">Customers &amp; Udhaar</span></span></a></li>` : ""}
-            ${(flags.modCctvPlanner && (isFull || p.createBill)) ? `<li><a href="cctv-planner.html" class="sidebar-link ${activePage === "cctv" ? "active" : ""}" title="CCTV Package Estimator"><span class="sb-left"><span>📹</span><span class="sb-text-hide">CCTV Estimator</span></span></a></li>` : ""}
+            ${(flags.modHr && (isFull || p.hr)) ? `
+              <li class="sb-cat-title sb-text-hide">STAFF &amp; PAYROLL</li>
+              <li><a href="hr-staff.html" class="sidebar-link ${activePage === "hr" ? "active" : ""}" title="Employees & Payroll"><span class="sb-left"><span class="sb-ico">👷</span><span class="sb-text-hide">Employees &amp; HR</span></span></a></li>
+            ` : ""}
 
-            <li class="sb-cat-title sb-text-hide">GODOWN, LAB &amp; HR</li>
-            ${(isFull || p.stock) ? `<li><a href="inventory.html" class="sidebar-link ${activePage === "inventory" ? "active" : ""}" title="Stock & Inventory (Alt+I)"><span class="sb-left"><span>📦</span><span class="sb-text-hide">Stock &amp; Inventory</span></span>${lowStockCount > 0 ? `<span class="sb-pill sb-text-hide" style="background:#dc2626;color:#fff;">${lowStockCount} Low</span>` : `<span class="sb-pill sb-text-hide">${stock.length}</span>`}</a></li>` : ""}
-            ${(flags.modWorkshop && (isFull || p.repairs)) ? `<li><a href="workshop.html" class="sidebar-link ${activePage === "workshop" ? "active" : ""}" title="Workshop & Warranty"><span class="sb-left"><span>🔧</span><span class="sb-text-hide">Workshop &amp; Warranty</span></span><span class="sb-pill sb-text-hide">${pendingRep}</span></a></li>` : ""}
-            ${(flags.modHr && (isFull || p.hr)) ? `<li><a href="hr-staff.html" class="sidebar-link ${activePage === "hr" ? "active" : ""}" title="Employees & Payroll"><span class="sb-left"><span>👷</span><span class="sb-text-hide">Employees &amp; HR</span></span></a></li>` : ""}
-            ${role === "superadmin" ? `<li><a href="dashboard.html#superadmin" class="sidebar-link" style="border:1px dashed #facc15;" title="Super Admin Master Control"><span class="sb-left"><span>🛡️</span><span class="sb-text-hide">Super Admin Control</span></span></a></li>` : ""}
+            <li class="sb-cat-title sb-text-hide">SHOP OPERATIONS</li>
+            <li><a href="dashboard.html#expenses" class="sidebar-link" title="Daily Shop Expenses"><span class="sb-left"><span class="sb-ico">💸</span><span class="sb-text-hide">Shop Expenses</span></span></a></li>
+            ${flags.modAmcAlerts !== false ? `<li><a href="dashboard.html#amc" class="sidebar-link" title="AMC Service Reminders"><span class="sb-left"><span class="sb-ico">🔔</span><span class="sb-text-hide">AMC Reminders</span></span></a></li>` : ""}
+
+            ${role === "superadmin" ? `
+              <li class="sb-cat-title sb-text-hide">MASTER COMMAND</li>
+              <li><a href="dashboard.html#superadmin" class="sidebar-link" style="border:1px dashed #facc15;" title="Super Admin Master Control"><span class="sb-left"><span class="sb-ico">🛡️</span><span class="sb-text-hide">Super Admin Control</span></span></a></li>
+            ` : ""}
           </ul>
         </div>
 
         <div class="sidebar-support-box sb-text-hide">
           <div style="color:#facc15; font-weight:800; margin-bottom:3px;">📞 Direct Tech Support</div>
-          <div style="color:#cbd5e1; margin-bottom:6px;">प्रो. संदीप यादव: 7388245758</div>
-          <div style="display:flex; gap:6px;">
-            <a href="index.html" target="_blank" class="btn btn-accent btn-sm" style="flex:1;">🌐 Site</a>
-            <button type="button" onclick="logoutUser()" class="btn btn-danger btn-sm" style="flex:1;">🚪 Exit</button>
-          </div>
+          <div style="color:#cbd5e1;">प्रो. संदीप यादव: 7388245758</div>
         </div>
       </aside>
     `;
   }
 
-  const topbarSlot = document.getElementById("erpTopbarSlot");
-  if (topbarSlot) {
-    topbarSlot.innerHTML = `
-      <div class="erp-topbar-glass no-print">
-        <div class="topbar-brand-capsule">
-          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.14); color:#fff; padding:2px 7px;" onclick="document.getElementById('erpSidebar').classList.toggle('open')">☰</button>
-          <span style="font-size:0.84rem; font-weight:800; color:#f8fafc;">${activeUser ? activeUser.displayName : "Sandeep Computer"}</span>
-          <span class="live-online-pill">● LIVE</span>
-        </div>
-
-        <div class="topbar-nav-dock">
-          <a href="dashboard.html" class="top-nav-tab ${activePage === "dashboard" ? "active-tab" : ""}">📊 Analytics</a>
-          ${(isFull || p.createBill) ? `<a href="billing.html" class="top-nav-tab ${activePage === "billing" ? "active-tab" : ""}">🧾 Billing</a>` : ""}
-          ${(isFull || p.stock) ? `<a href="inventory.html" class="top-nav-tab ${activePage === "inventory" ? "active-tab" : ""}">📦 Stock <span class="top-tab-badge">${stock.length}</span></a>` : ""}
-          ${(flags.modCustomers && (isFull || p.due)) ? `<a href="customers.html" class="top-nav-tab ${activePage === "customers" ? "active-tab" : ""}">👥 Customers</a>` : ""}
-          ${(flags.modCctvPlanner && (isFull || p.createBill)) ? `<a href="cctv-planner.html" class="top-nav-tab ${activePage === "cctv" ? "active-tab" : ""}">📹 CCTV Calc</a>` : ""}
-          ${(flags.modReports && (isFull || p.analytics)) ? `<a href="reports.html" class="top-nav-tab ${activePage === "reports" ? "active-tab" : ""}">📈 Reports</a>` : ""}
-          ${(flags.modWorkshop && (isFull || p.repairs)) ? `<a href="workshop.html" class="top-nav-tab ${activePage === "workshop" ? "active-tab" : ""}">🔧 Workshop</a>` : ""}
-          ${(flags.modHr && (isFull || p.hr)) ? `<a href="hr-staff.html" class="top-nav-tab ${activePage === "hr" ? "active-tab" : ""}">👷 HR</a>` : ""}
-        </div>
-
-        <div class="topbar-actions-group">
-          <button type="button" class="cmd-trigger-glass" onclick="openCommandPalette()">
-            <span>🔍 Search</span>
-            <span class="cmd-kbd">Ctrl+K</span>
-          </button>
-          <button id="themeToggleBtn" type="button" class="btn btn-accent btn-sm" onclick="toggleTheme()">🌙 Dark</button>
-        </div>
-      </div>
-    `;
+  // Group Sidebar + Main inside .erp-body-shell
+  if (sidebarSlot && mainEl && !wrapper.querySelector(".erp-body-shell")) {
+    const shell = document.createElement("div");
+    shell.className = "erp-body-shell";
+    wrapper.appendChild(shell);
+    shell.appendChild(sidebarSlot);
+    shell.appendChild(mainEl);
   }
 
   const footerInject = document.createElement("div");
   footerInject.innerHTML = `
-    <div class="desktop-status-bar no-print" style="left:${isSlimSaved ? "76px" : "265px"};">
-      <div>🟢 Focused Workspace Mode &nbsp;|&nbsp; Shortcuts: <strong>Alt+B</strong> Bill • <strong>Alt+I</strong> Stock • <strong>Alt+R</strong> Reports</div>
+    <div class="desktop-status-bar no-print" style="left:${isSlimSaved ? "72px" : "255px"};">
+      <div>🟢 Live PWA Mode &nbsp;|&nbsp; Shortcuts: <strong>Alt+B</strong> Bill • <strong>Alt+I</strong> Stock • <strong>Alt+R</strong> Reports</div>
       <div>आज के बिल: <strong style="color:#facc15;">${todayBills.length}</strong> &nbsp;|&nbsp; आज की बिक्री: <strong style="color:#4ade80;">₹${todaySales.toFixed(2)}</strong> &nbsp;|&nbsp; पेंडिंग रिपेयर: <strong style="color:#fbbf24;">${pendingRep}</strong></div>
       <div id="liveFooterClock"></div>
     </div>
@@ -417,7 +484,7 @@ function initErpChrome(activePage) {
       <a href="inventory.html" class="dock-btn"><span>📦</span><span>Stock</span></a>
       <a href="customers.html" class="dock-btn"><span>👥</span><span>CRM</span></a>
       <a href="reports.html" class="dock-btn"><span>📈</span><span>Report</span></a>
-      <button type="button" class="dock-btn" onclick="document.getElementById('erpSidebar').classList.toggle('open')"><span>☰</span><span>More</span></button>
+      <button type="button" class="dock-btn" onclick="document.getElementById('erpSidebar').classList.toggle('open')"><span>☰</span><span>Lab/HR</span></button>
     </div>
 
     <div id="cmdPaletteModal" class="cmd-backdrop no-print" onclick="if(event.target===this) closeCommandPalette()">

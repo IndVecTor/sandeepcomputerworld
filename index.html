@@ -3,308 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sandeep Computer World | Laptop Repair, Custom PC &amp; CCTV Solutions - Jiyanpur, Azamgarh</title>
+  <meta name="theme-color" content="#dc2626" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Sandeep Computer World | Laptop Repair, Computer &amp; CCTV Camera - Jiyanpur, Azamgarh</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-  <div id="liveOfferBanner" class="offer-ticker-bar" style="display: none;"></div>
+  <div id="liveOfferBar" class="live-offer-ticker" style="display: none;"></div>
 
-  <!-- Top Business Hours & Direct Support Strip -->
-  <div class="utility-strip">
-    <div class="utility-inner">
-      <span>जीयनपुर बाजार, तहसील सगड़ी, जिला आज़मगढ़ (उ.प्र.) &bull; समय: सुबह 9:30 से रात 8:00 बजे तक</span>
-      <span>प्रो. संदीप यादव &bull; हेल्पलाइन: <a href="tel:+917388245758" style="color:#facc15; font-weight:700;">+91 7388245758</a></span>
-    </div>
-  </div>
-
-  <!-- Balanced & Crisp Main Header -->
-  <header>
-    <div class="nav-container">
-      <a href="index.html" class="brand">
-        <div class="brand-logo-box inject-logo" title="Click to replay logo assembly"></div>
-        <div class="brand-text">
+  <header class="main-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-box">
+        <div class="brand-logo-wrap inject-logo"></div>
+        <div class="brand-title">
           <h1>SANDEEP COMPUTER WORLD</h1>
-          <span>लैपटॉप रिपेयरिंग, कंप्यूटर व CCTV सिक्योरिटी सेंटर &bull; जीयनपुर, आज़मगढ़</span>
+          <span>जीयनपुर, आज़मगढ़ • प्रो. संदीप यादव</span>
         </div>
       </a>
-      <nav>
-        <ul>
-          <li><a href="index.html" class="active" data-i18n="nav_home">होम</a></li>
-          <li><a href="services.html" data-i18n="nav_services">सेवाएं</a></li>
-          <li><a href="about.html" data-i18n="nav_about">हमारे बारे में</a></li>
-          <li><a href="contact.html" data-i18n="nav_contact">संपर्क करें</a></li>
-          <li><a href="login.html" class="btn-login-nav" data-i18n="nav_login">Staff / Admin Login</a></li>
-        </ul>
-        <div class="topbar-controls">
-          <button id="langToggleBtn" type="button" class="control-btn" onclick="toggleLanguage()">English</button>
-          <button id="themeToggleBtn" type="button" class="control-btn" onclick="toggleTheme()">Dark</button>
-        </div>
-      </nav>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active" data-i18n="nav_home">होम</a></li>
+        <li><a href="services.html" data-i18n="nav_services">सेवाएं</a></li>
+        <li><a href="about.html" data-i18n="nav_about">हमारे बारे में</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">संपर्क करें</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button type="button" class="pwa-install-btn btn btn-whatsapp btn-sm" style="display: none;" onclick="triggerPwaInstall()">📲 Install App</button>
+        <button id="langToggleBtn" class="btn btn-outline btn-sm" style="color:#fff; border-color:rgba(255,255,255,0.28);" onclick="toggleLanguage()">English</button>
+        <button id="themeToggleBtn" class="btn btn-accent btn-sm" onclick="toggleTheme()">🌙 Dark</button>
+        <a href="login.html" class="btn btn-primary btn-sm" data-i18n="nav_login">Staff / Admin Login</a>
+      </div>
     </div>
   </header>
 
-  <!-- Modern Hero Section with Clean Self-Assembling Brand Stage -->
-  <section class="hero-modern-v2">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow-tag" data-i18n="hero_badge">जीयनपुर व आज़मगढ़ का भरोसेमंद टेक व सिक्योरिटी सेंटर</div>
-        <h2 data-i18n="hero_title">लैपटॉप रिपेयरिंग, कंप्यूटर और <span>CCTV कैमरा</span> का भरोसेमंद समाधान</h2>
-        <p data-i18n="hero_desc">प्रो. संदीप यादव द्वारा संचालित — चिप-लेवल लैपटॉप रिपेयरिंग, हाई-स्पीड NVMe SSD अपग्रेड और घर, दुकान व स्कूल के लिए 24x7 HD/IP CCTV कैमरा इंस्टॉलेशन।</p>
-        <div class="hero-btns">
-          <a href="tel:+917388245758" class="btn btn-accent" data-i18n="btn_call">
-            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            कॉल करें: 7388245758
-          </a>
-          <a href="https://wa.me/917388245758" target="_blank" class="btn btn-whatsapp" data-i18n="btn_wa">
-            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            Direct WhatsApp
-          </a>
-        </div>
-      </div>
-
-      <!-- Well-Aligned Self-Assembling Brand Stage -->
-      <div class="hero-brand-stage">
-        <div class="stage-logo-holder inject-logo" title="Click to replay logo assembly animation"></div>
-        <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:1px; color:#facc15; font-weight:800;">Proprietor &amp; Chief Engineer</div>
-        <h3 style="font-size:1.28rem; color:#ffffff; margin:2px 0;">संदीप यादव (Sandeep Yadav)</h3>
-        <p style="font-size:0.84rem; color:#cbd5e1; margin-bottom:0;">जीयनपुर, तहसील सगड़ी, जिला आज़मगढ़ (उ.प्र.)</p>
-
-        <div class="stage-divider"></div>
-
-        <div class="stage-info-grid">
-          <div class="stage-info-pill">
-            <strong>⚡ Same-Day Repair</strong>
-            <span style="color:#e2e8f0;">SSD &amp; Chip-Level Lab</span>
-          </div>
-          <div class="stage-info-pill">
-            <strong>📹 24x7 CCTV Live</strong>
-            <span style="color:#e2e8f0;">CP Plus &amp; Hikvision</span>
-          </div>
-          <div class="stage-info-pill">
-            <strong>🧾 Digital A4 Bill</strong>
-            <span style="color:#e2e8f0;">Serial No. Warranty</span>
-          </div>
-          <div class="stage-info-pill">
-            <strong>📞 Direct Helpline</strong>
-            <span style="color:#e2e8f0;">+91 7388245758</span>
-          </div>
-        </div>
-        <div class="dynamic-socials social-links"></div>
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-badge" data-i18n="hero_badge">जीयनपुर व आज़मगढ़ का भरोसेमंद टेक व सिक्योरिटी सेंटर</div>
+      <h2 data-i18n="hero_title">लैपटॉप रिपेयरिंग, कंप्यूटर और <span>CCTV कैमरा</span> का भरोसेमंद समाधान</h2>
+      <p data-i18n="hero_desc">प्रो. संदीप यादव द्वारा संचालित — चिप-लेवल लैपटॉप रिपेयरिंग, हाई-स्पीड NVMe SSD अपग्रेड और घर, दुकान व स्कूल के लिए 24x7 HD/IP CCTV कैमरा इंस्टॉलेशन।</p>
+      <div class="hero-actions">
+        <a href="tel:+917388245758" class="btn btn-primary" data-i18n="btn_call">कॉल करें: 7388245758</a>
+        <a href="https://wa.me/917388245758?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%B8%E0%A4%82%E0%A4%A6%E0%A5%80%E0%A4%AA%20%E0%A4%AF%E0%A4%BE%E0%A4%A6%E0%A4%B5%20%E0%A4%9C%E0%A5%80,%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20SANDEEP%20COMPUTER%20WORLD%20%E0%A4%B8%E0%A5%87%20%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BF%E0%A4%B8%20%E0%A4%95%E0%A5%80%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" class="btn btn-whatsapp" data-i18n="btn_wa">Direct WhatsApp</a>
+        <button type="button" class="pwa-install-btn btn btn-accent" style="display: none;" onclick="triggerPwaInstall()">📲 Install App</button>
       </div>
     </div>
   </section>
 
-  <!-- Service Guarantees Strip -->
-  <div class="sla-strip">
-    <div class="sla-inner">
-      <div class="sla-item">
-        <div class="sla-icon-box"><svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-        <span>Same-Day SSD व रिपेयर डिलीवरी</span>
+  <section class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="sec_services_title">हमारी प्रमुख सेवाएं (Our Core Services)</h2>
+        <p data-i18n="sec_services_sub">लैपटॉप, डेस्कटॉप कंप्यूटर और CCTV सिक्योरिटी सिस्टम की बिक्री, इंस्टॉलेशन व रिपेयरिंग</p>
       </div>
-      <div class="sla-item">
-        <div class="sla-icon-box"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <span>100% ओरिजिनल व सील-पैक पार्ट्स</span>
+      <div class="grid-3">
+        <div class="service-card">
+          <div class="service-icon">💻</div>
+          <h3 data-i18n="card1_title">चिप-लेवल लैपटॉप रिपेयरिंग व अपग्रेड</h3>
+          <p data-i18n="card1_desc">HP, Dell, Lenovo, Asus व Acer लैपटॉप की मदरबोर्ड रिपेयरिंग, स्क्रीन, बैटरी और NVMe SSD अपग्रेड।</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🖥️</div>
+          <h3 data-i18n="card2_title">डेस्कटॉप कंप्यूटर व डेटा रिकवरी</h3>
+          <p data-i18n="card2_desc">ऑफिस, दुकान व ऑनलाइन सेंटर के लिए कस्टम PC असेंबलिंग, Windows इंस्टॉलेशन और डेटा रिकवरी।</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📹</div>
+          <h3 data-i18n="card3_title">CCTV कैमरा इंस्टॉलेशन एवं AMC</h3>
+          <p data-i18n="card3_desc">घर, दुकान, बैंक, स्कूल और गोदाम के लिए HD, Color Night Vision और Wi-Fi IP CCTV कैमरे।</p>
+        </div>
       </div>
-      <div class="sla-item">
-        <div class="sla-icon-box"><svg class="svg-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-        <span>मोबाइल पर 24x7 CCTV लाइव व्यू</span>
-      </div>
-      <div class="sla-item">
-        <div class="sla-icon-box"><svg class="svg-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-        <span>पारदर्शी रेट व डिजिटल बिलिंग</span>
-      </div>
-    </div>
-  </div>
 
-  <!-- Core Technical Services Catalog -->
-  <section class="section">
-    <div class="section-header">
-      <span class="section-kicker">Technical &amp; Security Division</span>
-      <h2 data-i18n="sec_services_title">हमारी प्रमुख सेवाएं (Our Core Services)</h2>
-      <p data-i18n="sec_services_sub">लैपटॉप, डेस्कटॉप कंप्यूटर और CCTV सिक्योरिटी सिस्टम की बिक्री, इंस्टॉलेशन व रिपेयरिंग</p>
-    </div>
-
-    <div class="grid-3">
-      <div class="service-panel">
-        <div class="service-panel-top">
-          <div class="service-icon-badge">
-            <svg class="svg-icon-lg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+      <div class="whatsapp-inquiry-box" style="margin-top: 3rem;">
+        <h2 data-i18n="wa_box_title">सीधे संदीप यादव जी को WhatsApp मैसेज भेजें</h2>
+        <p style="color:#cbd5e1; margin-bottom:1.25rem;" data-i18n="wa_box_sub">अपनी डिवाइस की समस्या या CCTV आवश्यकता लिखें — सीधे वर्कशॉप से जवाब पाएं</p>
+        <form onsubmit="sendOwnerWhatsApp(event)">
+          <div class="grid-3">
+            <div class="form-group"><input type="text" id="waCustName" class="form-control" placeholder="आपका नाम *" required /></div>
+            <div class="form-group"><input type="tel" id="waCustPhone" class="form-control" placeholder="आपका मोबाइल नंबर *" required /></div>
+            <div class="form-group">
+              <select id="waServiceType" class="form-control">
+                <option value="Laptop Repairing / Upgrade">Laptop Repairing / SSD Upgrade</option>
+                <option value="Desktop Computer Sales & Service">Desktop Computer Sales &amp; Service</option>
+                <option value="CCTV Camera Installation">CCTV Camera Installation / Repair</option>
+                <option value="Printer / Networking / AMC">Printer / Networking / AMC</option>
+              </select>
+            </div>
           </div>
-          <span class="turnaround-tag">Same-Day Service</span>
-        </div>
-        <h3 data-i18n="card1_title">चिप-लेवल लैपटॉप रिपेयरिंग व अपग्रेड</h3>
-        <p style="color:var(--muted); font-size:0.9rem; margin-top:0.4rem;" data-i18n="card1_desc">HP, Dell, Lenovo, Asus व Acer लैपटॉप की मदरबोर्ड रिपेयरिंग, स्क्रीन, बैटरी और NVMe SSD अपग्रेड।</p>
-        <ul class="clean-checklist">
-          <li>No-Power, Dead Motherboard व Charging IC रिपेयर</li>
-          <li>256GB / 512GB NVMe SSD से 10 गुना तेज़ स्पीड</li>
-          <li>ओरिजिनल LED स्क्रीन, कीबोर्ड व हिंज रिप्लेसमेंट</li>
-        </ul>
-        <a href="services.html" class="btn btn-outline btn-sm" style="width:100%;">विस्तृत सेवा सूची देखें &rarr;</a>
-      </div>
-
-      <div class="service-panel">
-        <div class="service-panel-top">
-          <div class="service-icon-badge" style="color:#16a34a; background:rgba(22,163,74,0.1);">
-            <svg class="svg-icon-lg" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-          </div>
-          <span class="turnaround-tag">On-Site Setup</span>
-        </div>
-        <h3 data-i18n="card3_title">CCTV कैमरा इंस्टॉलेशन एवं AMC</h3>
-        <p style="color:var(--muted); font-size:0.9rem; margin-top:0.4rem;" data-i18n="card3_desc">घर, दुकान, बैंक, स्कूल और गोदाम के लिए HD, Color Night Vision और Wi-Fi IP CCTV कैमरे।</p>
-        <ul class="clean-checklist">
-          <li>CP Plus, Hikvision व Dahua के 2, 4, 8 व 16 कैमरा सेटअप</li>
-          <li>मोबाइल ऐप पर 24x7 लाइव व्यू और रिकॉर्डिंग प्लेबैक</li>
-          <li>पुराने खराब कैमरे, DVR व केबल की रिपेयरिंग</li>
-        </ul>
-        <a href="services.html" class="btn btn-outline btn-sm" style="width:100%;">CCTV पैकेज देखें &rarr;</a>
-      </div>
-
-      <div class="service-panel">
-        <div class="service-panel-top">
-          <div class="service-icon-badge" style="color:#d97706; background:rgba(217,119,6,0.1);">
-            <svg class="svg-icon-lg" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
-          </div>
-          <span class="turnaround-tag">Custom Build</span>
-        </div>
-        <h3 data-i18n="card2_title">डेस्कटॉप कंप्यूटर व डेटा रिकवरी</h3>
-        <p style="color:var(--muted); font-size:0.9rem; margin-top:0.4rem;" data-i18n="card2_desc">ऑफिस, दुकान व ऑनलाइन सेंटर के लिए कस्टम PC असेंबलिंग, Windows इंस्टॉलेशन और डेटा रिकवरी।</p>
-        <ul class="clean-checklist">
-          <li>Core i3 / i5 / i7 नए डेस्कटॉप कंप्यूटर सेटअप</li>
-          <li>Windows 10/11, MS Office, ड्राइवर्स व एंटीवायरस</li>
-          <li>हार्ड डिस्क व पेन ड्राइव से ज़रूरी डेटा रिकवरी</li>
-        </ul>
-        <a href="services.html" class="btn btn-outline btn-sm" style="width:100%;">कंप्यूटर सेवाएं देखें &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Recent Field Work & Workshop Standards -->
-  <section class="section" style="padding-top:0;">
-    <div class="section-header">
-      <span class="section-kicker">Field Work &amp; Workshop Lab</span>
-      <h2>जीयनपुर व आज़मगढ़ में हमारे प्रमुख प्रोजेक्ट्स</h2>
-      <p>स्थानीय व्यापारियों, संस्थानों और घरों में किए गए वास्तविक इंस्टॉलेशन और रिपेयर कार्य</p>
-    </div>
-
-    <div class="showcase-grid">
-      <div class="showcase-tile">
-        <div class="showcase-visual">
-          <span style="font-size:0.74rem; color:#facc15; font-weight:700; text-transform:uppercase;">Commercial Security</span>
-          <div>
-            <h4 style="font-size:1.08rem; margin-bottom:4px;">8-Channel Color Night Vision CCTV</h4>
-            <small style="color:#cbd5e1;">जीयनपुर मार्केट शोरूम व गोदाम सेटअप</small>
-          </div>
-        </div>
-        <div class="showcase-body">
-          <p style="font-size:0.86rem; color:var(--muted);">CP Plus 2.4MP Full-Color कैमरे, 1TB Surveillance HDD और मोबाइल लाइव मॉनिटरिंग के साथ कंप्लीट वायरिंग।</p>
-        </div>
-      </div>
-
-      <div class="showcase-tile">
-        <div class="showcase-visual" style="border-bottom-color:#16a34a;">
-          <span style="font-size:0.74rem; color:#4ade80; font-weight:700; text-transform:uppercase;">Hardware Performance</span>
-          <div>
-            <h4 style="font-size:1.08rem; margin-bottom:4px;">Laptop NVMe SSD &amp; RAM Upgrade</h4>
-            <small style="color:#cbd5e1;">स्लो लैपटॉप को 12 सेकंड में बूट होने लायक बनाया</small>
-          </div>
-        </div>
-        <div class="showcase-body">
-          <p style="font-size:0.86rem; color:var(--muted);">पुराने डेटा को सुरक्षित रखते हुए WD/Crucial NVMe SSD और Windows 11 Pro का क्लीन इंस्टॉलेशन।</p>
-        </div>
-      </div>
-
-      <div class="showcase-tile">
-        <div class="showcase-visual" style="border-bottom-color:#f59e0b;">
-          <span style="font-size:0.74rem; color:#facc15; font-weight:700; text-transform:uppercase;">Chip-Level Diagnostics</span>
-          <div>
-            <h4 style="font-size:1.08rem; margin-bottom:4px;">Motherboard Power &amp; Hinge Restoration</h4>
-            <small style="color:#cbd5e1;">सगड़ी व आज़मगढ़ क्षेत्र के ग्राहकों की त्वरित सेवा</small>
-          </div>
-        </div>
-        <div class="showcase-body">
-          <p style="font-size:0.86rem; color:var(--muted);">बिना पूरा मदरबोर्ड बदले सटीक फॉल्ट ट्रेसिंग द्वारा किफायती दरों पर स्थायी रिपेयरिंग।</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Customer Feedback, Live Location & Direct Inquiry -->
-  <section class="section" style="padding-top: 0;">
-    <div class="grid-2">
-      <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
-        <div>
-          <span class="section-kicker">Verified Local Feedback</span>
-          <h3 style="margin-bottom:0.75rem;">ग्राहकों के अनुभव व लोकेशन</h3>
-          <div id="publicReviewsList"></div>
-        </div>
-
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1rem;">
-          <a id="publicGmapsLink" href="https://maps.google.com/?q=Jiyanpur,Azamgarh,Uttar+Pradesh" target="_blank" class="btn btn-primary btn-sm">Google Maps पर लोकेशन खोलें</a>
-          <a id="publicGreviewLink" href="https://maps.google.com/?q=Jiyanpur,Azamgarh,Uttar+Pradesh" target="_blank" class="btn btn-outline btn-sm">Google पर अपना अनुभव लिखें</a>
-        </div>
-      </div>
-
-      <div class="card" style="border-top: 4px solid var(--primary);">
-        <span class="section-kicker">Direct Desk</span>
-        <h3 style="margin-bottom:0.35rem;" data-i18n="wa_box_title">सीधे संदीप यादव जी को WhatsApp मैसेज भेजें</h3>
-        <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 1rem;" data-i18n="wa_box_sub">अपनी डिवाइस की समस्या या CCTV आवश्यकता लिखें — सीधे वर्कशॉप से जवाब पाएं</p>
-        <form onsubmit="sendWhatsAppMessage(event)">
-          <div class="form-group"><input type="text" id="waName" class="form-control" placeholder="आपका पूरा नाम *" required /></div>
-          <div class="form-group">
-            <select id="waService" class="form-control">
-              <option value="Laptop Repair">लैपटॉप रिपेयरिंग / SSD अपग्रेड</option>
-              <option value="CCTV Installation">CCTV कैमरा नया लगवाना है</option>
-              <option value="Computer Service">डेस्कटॉप कंप्यूटर / सॉफ्टवेयर</option>
-              <option value="CCTV Repair">पुराना CCTV रिपेयर / सर्विस</option>
-            </select>
-          </div>
-          <div class="form-group"><textarea id="waMsg" class="form-control" rows="2" placeholder="अपनी समस्या या गाँव/बाजार का नाम लिखें..." required></textarea></div>
-          <button type="submit" class="btn btn-whatsapp" style="width: 100%;" data-i18n="btn_send_wa">WhatsApp पर मैसेज भेजें</button>
+          <div class="form-group"><textarea id="waMessageText" class="form-control" rows="2" placeholder="अपनी समस्या या कैमरा संख्या लिखें... *" required></textarea></div>
+          <button type="submit" class="btn btn-whatsapp" data-i18n="btn_send_wa">WhatsApp पर मैसेज भेजें</button>
         </form>
       </div>
     </div>
   </section>
 
-  <a href="https://wa.me/917388245758" target="_blank" class="floating-wa">
-    <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-    WhatsApp Support
-  </a>
-
-  <footer>
-    <div class="footer-grid">
-      <div>
-        <h3 style="color: #facc15; margin-bottom: 0.5rem;">SANDEEP COMPUTER WORLD</h3>
-        <p style="font-size:0.9rem;">जीयनपुर, आज़मगढ़ का भरोसेमंद कंप्यूटर, लैपटॉप रिपेयरिंग और CCTV कैमरा इंस्टॉलेशन सेंटर।</p>
-        <div class="dynamic-socials social-links" style="justify-content:flex-start;"></div>
-      </div>
-      <div>
-        <h4 style="color: #ffffff; margin-bottom: 0.6rem;">नेविगेशन (Quick Links)</h4>
-        <p style="font-size:0.88rem; line-height:2;">
-          <a href="index.html">होम (Home)</a><br>
-          <a href="services.html">हमारी सेवाएं (Services)</a><br>
-          <a href="about.html">हमारे बारे में (About Us)</a><br>
-          <a href="contact.html">संपर्क करें (Contact)</a><br>
-          <a href="login.html" style="color: #facc15; font-weight:700;">Official Staff / Admin Portal</a>
-        </p>
-      </div>
-      <div>
-        <h4 style="color: #ffffff; margin-bottom: 0.6rem;">कार्यशाला व संपर्क विवरण</h4>
-        <p style="font-size:0.88rem; line-height:1.9;">
-          <strong>संचालक:</strong> प्रो. संदीप यादव (Sandeep Yadav)<br>
-          <strong>मोबाइल:</strong> +91 7388245758<br>
-          <strong>पता:</strong> जीयनपुर, तहसील सगड़ी, जिला आज़मगढ़ (उ.प्र.)<br>
-          <strong>समय:</strong> सोमवार – रविवार, सुबह 9:30 से रात 8:00 बजे तक
-        </p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Sandeep Computer World, Jiyanpur (Azamgarh). All Rights Reserved.</span>
-      <span>Authorized IT Repair &amp; Security Systems</span>
+  <footer class="main-footer">
+    <div class="container">
+      <div style="width: 60px; height: 60px; margin: 0 auto 0.75rem;" class="inject-logo"></div>
+      <p style="color:#facc15; font-weight:800; font-size:1rem;">SANDEEP COMPUTER WORLD — जीयनपुर, आज़मगढ़ (उ.प्र.)</p>
+      <p style="margin-top:4px;">प्रो. संदीप यादव | मोबाइल: +91 7388245758</p>
+      <div id="dynamicSocialRow" style="margin-top: 0.75rem; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;"></div>
     </div>
   </footer>
 
-  <script src="js/core.js" defer></script>
-  <script src="js/public-data.js" defer></script>
+  <a href="https://wa.me/917388245758" target="_blank" class="floating-wa-btn" title="Chat on WhatsApp">💬</a>
+
+  <script src="js/core.js"></script>
+  <script src="js/public-data.js"></script>
 </body>
 </html>
