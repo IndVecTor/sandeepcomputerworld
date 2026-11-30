@@ -3,59 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ऑफिशियल स्टाफ एवं एडमिन लॉगिन | Sandeep Computer World</title>
+  <meta name="theme-color" content="#dc2626" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Official Staff &amp; Admin Login | Sandeep Computer World</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-  <div class="login-split-layout">
-    <!-- Left Animated Brand Stage -->
-    <div class="login-brand-side">
-      <div class="login-logo-stage inject-logo" title="Click to replay logo assembly animation"></div>
-      <h1 style="color: #facc15; font-size: 1.75rem; font-weight: 800; letter-spacing: 0.6px; margin-bottom: 0.35rem;">SANDEEP COMPUTER WORLD</h1>
-      <p style="font-size: 0.94rem; color: #e2e8f0; margin-bottom: 1.25rem; max-width: 420px;" data-i18n="login_sub_brand">ऑफिशियल स्टाफ एवं एडमिन कमांड पोर्टल — जीयनपुर, आज़मगढ़</p>
-      <div id="loginLiveClock" class="status-pill" style="background: rgba(255,255,255,0.12); color: #ffffff; margin-bottom: 1.5rem; font-size: 0.82rem; padding: 0.35rem 0.9rem;"></div>
-      <a href="index.html" class="btn btn-accent btn-sm" data-i18n="back_home">← वापस मुख्य वेबसाइट (Home) पर जाएं</a>
+  <div class="login-shell">
+    <!-- Top Floating Controls -->
+    <div style="width: 100%; max-width: 440px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <a href="index.html" class="btn btn-outline btn-sm" data-i18n="back_home">← वापस मुख्य वेबसाइट (Home) पर जाएं</a>
+      <div style="display: flex; gap: 6px;">
+        <button id="langToggleBtn" type="button" class="btn btn-outline btn-sm" onclick="toggleLanguage()">English</button>
+        <button id="themeToggleBtn" type="button" class="btn btn-accent btn-sm" onclick="toggleTheme()">🌙 Dark</button>
+      </div>
     </div>
 
-    <!-- Right Clean Login Form -->
-    <div class="login-form-side">
-      <div class="login-card">
-        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 1.1rem;">
-          <button id="langToggleBtn" type="button" class="control-btn" style="background: var(--bg); color: var(--text); border-color: var(--border);" onclick="toggleLanguage()">English</button>
-          <button id="themeToggleBtn" type="button" class="control-btn" style="background: var(--bg); color: var(--text); border-color: var(--border);" onclick="toggleTheme()">Dark</button>
+    <!-- Centered Login Card with Loop Animated Logo -->
+    <div class="login-card">
+      <div style="text-align: center; margin-bottom: 1.25rem;">
+        <div class="inject-logo loop-logo-wrap" style="width: 112px; height: 112px; margin: 0 auto 0.75rem; cursor: pointer;" title="Sandeep Computer World"></div>
+        <h2 style="font-size: 1.35rem; font-weight: 900; color: var(--primary); margin-bottom: 3px;">SANDEEP COMPUTER WORLD</h2>
+        <p style="font-size: 0.8rem; color: var(--muted); font-weight: 600;" data-i18n="login_sub_brand">ऑफिशियल स्टाफ एवं एडमिन कमांड पोर्टल — जीयनपुर, आज़मगढ़</p>
+        <div id="loginLiveClock" style="margin-top: 6px; display: inline-block; background: rgba(var(--glow-rgb), 0.1); color: var(--primary); padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;"></div>
+      </div>
+
+      <div style="border-top: 1px dashed var(--border); padding-top: 1rem; margin-bottom: 1rem;">
+        <h3 style="font-size: 1.05rem; margin-bottom: 2px;" data-i18n="login_title">ऑफिशियल लॉगिन (Official Login)</h3>
+        <p style="font-size: 0.8rem; color: var(--muted);" data-i18n="login_desc">बिलिंग सिस्टम, इन्वेंट्री, HR और एडमिन कंट्रोल के लिए लॉगिन करें</p>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginUserSelect" data-i18n="login_role_lbl">यूज़र अकाउंट चुनें (Select Account)</label>
+          <select id="loginUserSelect" class="form-control" required></select>
         </div>
 
-        <span class="section-kicker">Authorized Access Only</span>
-        <h2 style="font-size: 1.48rem; font-weight: 800; margin-bottom: 0.3rem;" data-i18n="login_title">ऑफिशियल लॉगिन (Official Login)</h2>
-        <p style="color: var(--muted); font-size: 0.86rem; margin-bottom: 1.35rem;" data-i18n="login_desc">बिलिंग सिस्टम, इन्वेंट्री, HR और एडमिन कंट्रोल के लिए लॉगिन करें</p>
+        <div class="form-group">
+          <label for="loginUser" data-i18n="login_user_lbl">यूज़रनेम (Username)</label>
+          <input type="text" id="loginUser" class="form-control" placeholder="sandeep या admin लिखें" autocomplete="username" required />
+        </div>
 
-        <form onsubmit="handleLogin(event)">
-          <div class="form-group">
-            <label data-i18n="login_role_lbl">यूज़र अकाउंट चुनें (Select Account)</label>
-            <select id="loginUserSelect" class="form-control"></select>
+        <div class="form-group">
+          <label for="loginPass" data-i18n="login_pass_lbl">पासवर्ड (Password)</label>
+          <div style="display: flex; gap: 6px;">
+            <input type="password" id="loginPass" class="form-control" placeholder="••••••••" autocomplete="current-password" onkeyup="checkCapsLock(event)" required />
+            <button type="button" class="btn btn-outline btn-sm" onclick="togglePasswordVisibility()" title="Show/Hide Password">👁️</button>
           </div>
+          <small id="capsLockWarning" style="display: none; color: #dc2626; font-weight: 800; margin-top: 4px;">⚠️ चेतावनी: आपके कीबोर्ड का Caps Lock चालू (ON) है!</small>
+        </div>
 
-          <div class="form-group">
-            <label data-i18n="login_user_lbl">यूज़रनेम (Username)</label>
-            <input type="text" id="loginUser" class="form-control" placeholder="Username डालें..." required />
-          </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem; font-size: 0.95rem; margin-top: 0.4rem;" data-i18n="login_btn">सुरक्षित लॉगिन करें</button>
+      </form>
 
-          <div class="form-group">
-            <label data-i18n="login_pass_lbl">पासवर्ड (Password)</label>
-            <div style="display: flex; gap: 6px;">
-              <input type="password" id="loginPass" class="form-control" placeholder="••••••••" onkeyup="checkCapsLock(event)" required />
-              <button type="button" class="btn btn-outline btn-sm" onclick="togglePasswordVisibility()">👁️</button>
-            </div>
-            <small id="capsLockWarning" style="display: none; color: #dc2626; font-weight: 700; margin-top: 4px;">⚠️ Caps Lock चालू (ON) है!</small>
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.78rem; font-size: 0.95rem; margin-top: 0.35rem;" data-i18n="login_btn">🔐 सुरक्षित लॉगिन करें</button>
-        </form>
+      <div style="margin-top: 1.15rem; padding-top: 0.85rem; border-top: 1px solid var(--border); text-align: center; font-size: 0.78rem; color: var(--muted);">
+        <span>प्रो. संदीप यादव &bull; तकनीकी सहायता: +91 7388245758</span>
       </div>
     </div>
   </div>
 
-  <script src="js/core.js" defer></script>
+  <script src="js/core.js"></script>
 </body>
 </html>
