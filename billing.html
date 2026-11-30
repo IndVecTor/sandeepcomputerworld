@@ -21,7 +21,7 @@
       <div class="module-banner no-print">
         <div>
           <h2 id="billingPageHeading">🧾 नया A4 इनवॉइस बनाएं (Smart Billing &amp; Split Payment)</h2>
-          <p style="font-size: 0.86rem; opacity: 0.9;">मोबाइल से ऑटो-फिल, आइटम डिस्क %, Serial No. वारंटी, Split Payment (Cash+UPI) व Quotation मोड</p>
+          <p style="font-size: 0.86rem; opacity: 0.9;">आइटम चुनते ही केवल बिक्री मूल्य (Selling Rate) ऑटो-फिल होगा • पूरा विवरण भरकर <strong>Final Submit</strong> दबाएं</p>
         </div>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
@@ -63,7 +63,7 @@
             <input type="text" id="referredByInput" class="form-control" placeholder="किसने भेजा / टेक्नीशियन का नाम" oninput="updateBillPreview()" />
           </div>
           <div class="form-group">
-            <label>💸 Commission (₹ या %)</label>
+            <label>💸 Commission (₹)</label>
             <input type="number" id="commissionAmountInput" class="form-control" value="0" min="0" placeholder="0" oninput="updateBillPreview()" />
           </div>
           <div id="gstNumberBox" class="form-group" style="display: none;">
@@ -71,19 +71,19 @@
             <input type="text" id="shopGstin" class="form-control" placeholder="09XXXXX1234X1Z5" oninput="updateBillPreview()" />
           </div>
           <div class="form-group" style="display:flex; align-items:end;">
-            <button type="button" id="convertQuoteBtn" class="btn btn-whatsapp btn-sm" style="display:none; width:100%;" onclick="convertQuotationToInvoice()">⚡ Convert Quotation to Final Invoice</button>
+            <button type="button" id="convertQuoteBtn" class="btn btn-whatsapp btn-sm" style="display:none; width:100%;" onclick="convertQuotationToInvoice()">⚡ Convert Quotation to Invoice</button>
           </div>
         </div>
 
         <datalist id="stockSuggestionsDatalist"></datalist>
         <div style="display:flex; justify-content:space-between; align-items:center; margin: 0.75rem 0 0.4rem;">
-          <h4 style="margin:0;">सामान / सर्विस व Serial No. विवरण:</h4>
+          <h4 style="margin:0;">सामान / सर्विस व Serial No. विवरण (केवल बिक्री मूल्य):</h4>
           <button type="button" onclick="addItemRow()" class="btn btn-accent btn-sm">+ नया आइटम जोड़ें</button>
         </div>
 
         <!-- Column Labels -->
         <div class="no-print" style="display: grid; grid-template-columns: 2fr 1fr 0.85fr 0.55fr 0.85fr 0.6fr auto; gap: 6px; font-size: 0.74rem; font-weight: 800; color: var(--muted); margin-bottom: 4px;">
-          <span>Item / Service Name</span><span>Serial No. (Warranty)</span><span>Warranty</span><span>Qty</span><span>Rate (₹)</span><span>Dis %</span><span></span>
+          <span>Item / Service Name</span><span>Serial No. (Warranty)</span><span>Warranty</span><span>Qty</span><span>Sell Rate (₹)</span><span>Dis %</span><span></span>
         </div>
         <div id="itemsContainer"></div>
 
@@ -123,6 +123,15 @@
             <input type="number" id="billDiscount" class="form-control" value="0" min="0" oninput="updateBillPreview()" />
             <small style="color:var(--muted); font-size:0.74rem;">आइटम-वाइज़ छूट के अलावा अतिरिक्त सीधा डिस्काउंट</small>
           </div>
+        </div>
+
+        <!-- Explicit Final Submit Action Bar -->
+        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1.5px dashed var(--border); display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
+          <button type="button" onclick="finalSubmitBillOnly()" class="btn btn-primary" style="padding: 0.72rem 1.4rem; font-size: 0.94rem;">✅ Final Submit</button>
+          <button type="button" onclick="saveAndPrintInvoice()" class="btn btn-accent">🖨️ Final Submit &amp; Print A4</button>
+          <button type="button" onclick="downloadPdfOnly()" class="btn btn-excel">📥 Final Submit &amp; Download PDF</button>
+          <button type="button" onclick="sendPdfOnWhatsApp()" class="btn btn-whatsapp">📄 Send PDF on WhatsApp</button>
+          <button type="button" onclick="sendTextDetailsOnWhatsApp()" class="btn btn-outline">💬 Text on WhatsApp</button>
         </div>
       </div>
 
@@ -212,14 +221,6 @@
             <td style="width: 42%; text-align: center;"><p style="margin-bottom: 24px; color: #475569;">हस्ताक्षर (Authorized Signatory)</p><strong style="color: #0f172a;">संदीप यादव (Sandeep Computer World)</strong></td>
           </tr>
         </table>
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="no-print" style="margin-top: 1.35rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
-        <button type="button" onclick="saveAndPrintInvoice()" class="btn btn-primary">🖨️ Save &amp; Print A4</button>
-        <button type="button" onclick="downloadPdfOnly()" class="btn btn-accent">📥 1-Click Download PDF</button>
-        <button type="button" onclick="sendPdfOnWhatsApp()" class="btn btn-whatsapp">📄 Send PDF on WhatsApp</button>
-        <button type="button" onclick="sendTextDetailsOnWhatsApp()" class="btn btn-excel">💬 Send Text on WhatsApp</button>
       </div>
 
       <!-- Saved Quotations & Commission Summary -->

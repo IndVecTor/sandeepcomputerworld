@@ -17,12 +17,12 @@
 
       <div class="module-banner">
         <div>
-          <h2>📦 Dedicated Stock &amp; Inventory Hub (पूर्ण इन्वेंट्री डेटा)</h2>
-          <p style="font-size: 0.86rem; opacity: 0.9;">SKU कोड, Brand, Category, HSN, खरीद मूल्य (Purchase Rate), बिक्री मूल्य, Profit Margin %, Rack लोकेशन व Low-Stock अलर्ट</p>
+          <h2>📦 Dedicated Stock &amp; Inventory Hub (खरीद व बिक्री मूल्य प्रबंधक)</h2>
+          <p style="font-size: 0.86rem; opacity: 0.9;">एक ही लाइन में खरीद मूल्य (Buy Rate) और बिक्री मूल्य (Sell Rate) डालें — बिलिंग में केवल बिक्री मूल्य ही दिखेगा</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="workshop.html#suppliers" class="btn btn-accent btn-sm">🚚 + Purchase Stock from Dealer</a>
-          <button type="button" class="btn btn-excel btn-sm" onclick="exportFullStockExcel()">📥 Export Full Inventory Excel</button>
+          <a href="reports.html" class="btn btn-accent btn-sm">📈 Profit &amp; Stock Summary Report</a>
+          <button type="button" class="btn btn-excel btn-sm" onclick="exportFullStockExcel()">📥 Export Inventory Excel</button>
         </div>
       </div>
 
@@ -32,33 +32,35 @@
           <h4>कुल प्रोडक्ट्स (Total SKUs)</h4>
           <div class="stat-val" id="invStatTotalSkus">0</div>
         </div>
-        <div class="stat-card" style="border-left-color: #16a34a;">
-          <h4>कुल स्टॉक खरीद वैल्यू (Purchase Value)</h4>
+        <div class="stat-card" style="border-left-color: #2563eb;">
+          <h4>कुल खरीद लागत (Total Buy Value)</h4>
           <div class="stat-val" id="invStatBuyValue">₹0</div>
         </div>
-        <div class="stat-card" style="border-left-color: #0d9488;">
-          <h4>कुल संभावित बिक्री वैल्यू (Retail Value)</h4>
+        <div class="stat-card" style="border-left-color: #16a34a;">
+          <h4>कुल संभावित बिक्री (Retail Value)</h4>
           <div class="stat-val" id="invStatSellValue">₹0</div>
         </div>
         <div class="stat-card" style="border-left-color: #dc2626;">
-          <h4>कम स्टॉक अलर्ट (Low / Out of Stock)</h4>
+          <h4>कम स्टॉक अलर्ट (Low Stock)</h4>
           <div class="stat-val" id="invStatLowCount" style="color:#dc2626;">0 Items</div>
         </div>
       </div>
 
-      <!-- Add / Edit Full Inventory Item Form -->
+      <!-- Add / Edit Full Inventory Item Form with Single-Row Buy & Sell Rate + Live Margin -->
       <div class="card" style="border-top: 4px solid var(--primary);">
-        <h3 id="invFormTitle">➕ नया सामान / सर्विस इन्वेंट्री में जोड़ें (Full Stock Entry)</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.85rem;">
+          <h3 id="invFormTitle" style="margin:0;">➕ नया सामान / सर्विस जोड़ें (Single-Row Buy &amp; Sell Entry)</h3>
+          <div id="liveMarginPreviewBadge" class="live-margin-pill">💰 Profit Margin: +₹0 (0%)</div>
+        </div>
+
         <form id="fullInventoryForm" onsubmit="saveFullInventoryItem(event)">
           <input type="hidden" id="invEditIndex" value="-1" />
+
+          <!-- Row 1: Name, Brand, Category & SKU -->
           <div class="grid-4">
             <div class="form-group">
-              <label>SKU / Item Code</label>
-              <input type="text" id="invSku" class="form-control" placeholder="जैसे: SCW-SSD-512" />
-            </div>
-            <div class="form-group">
               <label>सामान / सर्विस का नाम*</label>
-              <input type="text" id="invName" class="form-control" placeholder="जैसे: 512GB NVMe SSD" required />
+              <input type="text" id="invName" class="form-control" placeholder="जैसे: 256GB NVMe SSD / 2MP Camera" required />
             </div>
             <div class="form-group">
               <label>कंपनी / Brand</label>
@@ -74,27 +76,35 @@
                 <option value="Software">🪟 Software / OS</option>
               </select>
             </div>
+            <div class="form-group">
+              <label>SKU / Item Code</label>
+              <input type="text" id="invSku" class="form-control" placeholder="ऑटो या कस्टम कोड" />
+            </div>
           </div>
 
-          <div class="grid-4">
-            <div class="form-group">
-              <label>खरीद मूल्य (Purchase Rate ₹)</label>
-              <input type="number" id="invBuyRate" class="form-control" value="0" min="0" />
+          <!-- Row 2: Single-Row Buy Rate + Sell Rate + Stock Qty + Alert -->
+          <div class="grid-4" style="background: rgba(var(--glow-rgb), 0.05); padding: 0.75rem; border-radius: 10px; border: 1px dashed var(--primary); margin-bottom: 0.85rem;">
+            <div class="form-group" style="margin-bottom:0;">
+              <label style="color:#2563eb;">🛒 खरीद मूल्य (Buy / Cost Rate ₹)*</label>
+              <input type="number" id="invBuyRate" class="form-control" value="0" min="0" step="any" oninput="updateLiveMarginBadge()" required />
+              <small style="font-size:0.72rem; color:var(--muted);">केवल Summary Report में दिखेगा</small>
             </div>
-            <div class="form-group">
-              <label>बिक्री मूल्य (Selling Rate ₹)*</label>
-              <input type="number" id="invSellRate" class="form-control" placeholder="0" min="0" required />
+            <div class="form-group" style="margin-bottom:0;">
+              <label style="color:#16a34a;">🏷️ बिक्री मूल्य (Selling Rate ₹)*</label>
+              <input type="number" id="invSellRate" class="form-control" placeholder="0" min="0" step="any" oninput="updateLiveMarginBadge()" required />
+              <small style="font-size:0.72rem; color:var(--muted);">बिलिंग में केवल यही रेट दिखेगा</small>
             </div>
-            <div class="form-group">
-              <label>उपलब्ध मात्रा (Available Qty)*</label>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>📦 उपलब्ध मात्रा (Stock Qty)*</label>
               <input type="number" id="invQty" class="form-control" value="10" min="0" required />
             </div>
-            <div class="form-group">
-              <label>Minimum Alert Level</label>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>⚠️ Minimum Alert Level</label>
               <input type="number" id="invMinAlert" class="form-control" value="3" min="0" />
             </div>
           </div>
 
+          <!-- Row 3: HSN, Rack, Warranty & Explicit Submit Button -->
           <div class="grid-4" style="align-items: end;">
             <div class="form-group">
               <label>HSN / SAC Code</label>
@@ -109,7 +119,7 @@
               <input type="text" id="invWarranty" class="form-control" placeholder="1 Year / 3 Years" />
             </div>
             <div class="form-group" style="display:flex; gap:6px;">
-              <button type="submit" id="invSubmitBtn" class="btn btn-primary" style="flex:1;">💾 Save Item</button>
+              <button type="submit" id="invSubmitBtn" class="btn btn-primary" style="flex:1; padding:0.68rem;">✅ Submit</button>
               <button type="button" id="invCancelBtn" class="btn btn-danger" style="display:none;" onclick="cancelFullInventoryEdit()">✕</button>
             </div>
           </div>
@@ -142,8 +152,8 @@
                 <th>SKU / Rack</th>
                 <th>Product Name &amp; Brand</th>
                 <th>Category / HSN</th>
-                <th>Buy Rate</th>
-                <th>Sell Rate</th>
+                <th>Buy Rate (खरीद)</th>
+                <th>Sell Rate (बिक्री)</th>
                 <th>Profit / Unit</th>
                 <th>Stock Qty</th>
                 <th>Warranty</th>
