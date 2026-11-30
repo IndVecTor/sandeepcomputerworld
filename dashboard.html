@@ -3,62 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Master Command Dashboard &amp; BI Analytics | Sandeep Computer World</title>
+  <title>Executive Command Dashboard | Sandeep Computer World</title>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/erp.css" />
 </head>
 <body>
 
   <div id="erpWrapper" class="erp-wrapper">
-    <!-- Modular Sidebar Slot -->
     <div id="erpSidebarSlot"></div>
 
-    <!-- Main Content -->
     <div class="erp-main">
-      <!-- Modular Floating Glass Topbar Slot -->
       <div id="erpTopbarSlot"></div>
 
-      <!-- 1. COMMAND OVERVIEW & KPI CARDS -->
+      <!-- Executive Welcome Banner with Animated Logo -->
       <div class="module-banner">
-        <div>
-          <h2>📊 बिज़नेस ओवरव्यू व BI कमांड सेंटर</h2>
-          <p style="font-size: 0.86rem; opacity: 0.9;">Sandeep Computer World — आज की बिक्री, स्टॉक वैल्यू, शुद्ध मुनाफा, बकाया व AMC अलर्ट</p>
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div style="width:58px; height:58px; flex-shrink:0;" class="inject-logo" title="Click to replay logo assembly"></div>
+          <div>
+            <h2 style="margin-bottom:2px;">Executive Command Center &amp; Live BI</h2>
+            <p style="font-size: 0.85rem; opacity: 0.88; margin:0;">Sandeep Computer World — आज की बिक्री, असली मुनाफा, स्टॉक वैल्यू, बकाया व AMC अलर्ट</p>
+          </div>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <a href="billing.html" class="btn btn-accent btn-sm">+ नया A4 बिल / Quotation</a>
           <a href="reports.html" class="btn btn-sm" style="background:#fff; color:#0f172a;">📈 Summary Reports Hub</a>
-          <button type="button" class="btn btn-excel btn-sm" onclick="exportBillsExcel()">📥 Export Bills Excel</button>
+          <button type="button" class="btn btn-excel btn-sm" onclick="exportBillsExcel()">📥 Export Excel</button>
         </div>
       </div>
 
+      <!-- Quick-Launch Action Tiles -->
+      <div class="quick-launch-grid">
+        <a href="billing.html" class="quick-launch-tile">
+          <div class="ql-badge" style="background:rgba(220,38,38,0.12); color:#dc2626;">🧾</div>
+          <div><strong style="display:block; font-size:0.9rem;">Create A4 Invoice</strong><small style="color:var(--muted);">GST / Cash / Split Bill</small></div>
+        </a>
+        <a href="inventory.html" class="quick-launch-tile">
+          <div class="ql-badge" style="background:rgba(37,99,235,0.12); color:#2563eb;">📦</div>
+          <div><strong style="display:block; font-size:0.9rem;">Stock &amp; Margins</strong><small style="color:var(--muted);">Buy &amp; Sell Rate Entry</small></div>
+        </a>
+        <a href="reports.html" class="quick-launch-tile">
+          <div class="ql-badge" style="background:rgba(22,163,74,0.12); color:#16a34a;">📈</div>
+          <div><strong style="display:block; font-size:0.9rem;">Summary Reports</strong><small style="color:var(--muted);">Multi-Year PDF &amp; Excel</small></div>
+        </a>
+        <a href="workshop.html" class="quick-launch-tile">
+          <div class="ql-badge" style="background:rgba(217,119,6,0.14); color:#d97706;">🔧</div>
+          <div><strong style="display:block; font-size:0.9rem;">Workshop Kanban</strong><small style="color:var(--muted);">Repairs &amp; Warranty</small></div>
+        </a>
+      </div>
+
+      <!-- New Bento KPI Cards -->
       <div class="grid-4" style="margin-bottom: 1.35rem;">
-        <div class="stat-card" style="border-left-color: #16a34a;">
-          <h4>आज की बिक्री (Today's Sales)</h4>
+        <div class="kpi-bento-card" style="border-top: 4px solid #16a34a;">
+          <div class="kpi-card-top">
+            <h4>आज की बिक्री (Today's Sales)</h4>
+            <div class="kpi-icon-pill" style="background:rgba(22,163,74,0.12); color:#16a34a;">₹</div>
+          </div>
           <div class="stat-val" id="statTodaySales">₹0.00</div>
-          <small id="statTodayCashUpi" style="color:var(--muted);">Cash: ₹0 | UPI: ₹0</small>
+          <small id="statTodayCashUpi" style="color:var(--muted); margin-top:4px;">Cash: ₹0 | UPI: ₹0</small>
         </div>
-        <div class="stat-card" style="border-left-color: var(--primary);">
-          <h4>कुल बिक्री (Gross Sales)</h4>
+
+        <div class="kpi-bento-card" style="border-top: 4px solid var(--primary);">
+          <div class="kpi-card-top">
+            <h4>कुल बिक्री (Gross Sales)</h4>
+            <div class="kpi-icon-pill" style="background:rgba(var(--glow-rgb),0.12); color:var(--primary);">📊</div>
+          </div>
           <div class="stat-val" id="statTotalRev">₹0.00</div>
-          <small id="statMonthlyGrowth" style="color:#16a34a; font-weight:700;">📈 +0% vs Last Month</small>
+          <small id="statMonthlyGrowth" style="color:#16a34a; font-weight:700; margin-top:4px;">📈 +0% vs Last Month</small>
         </div>
-        <div class="stat-card" style="border-left-color: #0d9488;">
-          <h4>शुद्ध मुनाफा (Net Profit)</h4>
+
+        <div class="kpi-bento-card" style="border-top: 4px solid #0d9488;">
+          <div class="kpi-card-top">
+            <h4>असली शुद्ध मुनाफा (Net Profit)</h4>
+            <div class="kpi-icon-pill" style="background:rgba(13,148,136,0.12); color:#0d9488;">🏆</div>
+          </div>
           <div class="stat-val" id="statNetProfit" style="color:#16a34a;">₹0.00</div>
-          <small id="statTotalExpSub" style="color:var(--muted);">Expenses + Salary: ₹0</small>
+          <small id="statTotalExpSub" style="color:var(--muted); margin-top:4px;">Cost + Exp + Salary: ₹0</small>
         </div>
-        <div class="stat-card" style="border-left-color: #dc2626;">
-          <h4>कुल बकाया राशि (Total Due)</h4>
+
+        <div class="kpi-bento-card" style="border-top: 4px solid #dc2626;">
+          <div class="kpi-card-top">
+            <h4>कुल बकाया राशि (Total Due)</h4>
+            <div class="kpi-icon-pill" style="background:rgba(220,38,38,0.12); color:#dc2626;">⏳</div>
+          </div>
           <div class="stat-val" id="statTotalDue" style="color:#dc2626;">₹0.00</div>
-          <small id="statStockValuation" style="color:var(--muted);">Stock Value: ₹0</small>
+          <small id="statStockValuation" style="color:var(--muted); margin-top:4px;">Stock Buy Value: ₹0</small>
         </div>
       </div>
 
-      <!-- 2. BI ANALYTICS + EXPENSE & NET PROFIT STUDIO -->
+      <!-- BI Analytics + Profit/Expense Studio -->
       <div class="grid-2">
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:0.75rem;">
-            <h3 style="margin:0;">💰 Sales vs Expenses &amp; Salary = Net Profit</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:0.85rem;">
+            <h3 style="margin:0;">💰 Sales vs Purchase Cost &amp; Expenses = Net Profit</h3>
             <div style="display:flex; gap:6px; align-items:center;">
               <select id="anaRangeFilter" class="form-control" style="width:auto; padding:4px 8px; font-size:0.8rem;">
                 <option value="ALL">All Time</option>
@@ -102,7 +138,7 @@
         </div>
       </div>
 
-      <!-- 3. ALL BILLS & UDHAAR KHATA EXPLORER -->
+      <!-- All Bills & Udhaar Khata -->
       <div id="bills" class="card" style="border-top: 4px solid var(--primary);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.85rem;">
           <h3 style="margin:0;">📂 सभी बिल एवं उधार खाता (All Bills &amp; Udhaar Ledger)</h3>
@@ -137,7 +173,7 @@
         </div>
       </div>
 
-      <!-- 4. AMC / 6-MONTH & 1-YEAR SERVICE REMINDERS -->
+      <!-- AMC Service Reminders -->
       <div class="card" style="border-top: 4px solid #f59e0b;">
         <h3>🔔 AMC एवं 6-Month / 1-Year Service Follow-up Reminders</h3>
         <div class="table-responsive">
@@ -148,7 +184,7 @@
         </div>
       </div>
 
-      <!-- 5. SUPER ADMIN MASTER HUB (Visible only to Super Admin) -->
+      <!-- Super Admin Master Hub -->
       <div id="superadmin" style="display: none;">
         <div class="module-banner" style="margin-top: 1.5rem;">
           <div>
@@ -164,7 +200,6 @@
           </div>
         </div>
 
-        <!-- 5 Global Themes -->
         <div class="card">
           <h3>🎨 1. Global Theme &amp; Look Studio (5 थीम्स)</h3>
           <div class="grid-3">
@@ -177,7 +212,6 @@
         </div>
 
         <div class="grid-2">
-          <!-- Live Offer Banner & Links -->
           <div class="card">
             <h3>📢 2. Live Offer Banner, Maps &amp; Social Links</h3>
             <form onsubmit="saveSocialLinks(event)">
@@ -198,7 +232,6 @@
             </form>
           </div>
 
-          <!-- Invoice Branding -->
           <div class="card">
             <h3>🧾 3. Invoice Branding &amp; Terms</h3>
             <form onsubmit="saveInvoiceBranding(event)">
@@ -217,7 +250,6 @@
           </div>
         </div>
 
-        <!-- Custom Checkbox Permissions User Creator & Active Users -->
         <div class="grid-2">
           <div class="card">
             <h3>👤 4. Create Staff User &amp; Custom Permissions</h3>

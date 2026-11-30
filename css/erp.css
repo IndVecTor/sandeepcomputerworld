@@ -1,25 +1,25 @@
-/* ==================== MODULAR ERP & MODERN GLASS HEADER LAYOUT ==================== */
+/* ==================== EXECUTIVE ERP & MODERN GLASS LAYOUT ==================== */
 .erp-wrapper {
   display: flex;
   min-height: 100vh;
   background: var(--bg);
 }
 
-/* Sticky Grouped Desktop ERP Sidebar with Bottom Support Footer */
+/* Sticky Grouped Desktop ERP Sidebar */
 .erp-sidebar {
-  width: 260px;
+  width: 265px;
   position: sticky;
   top: 0;
   height: 100vh;
-  background: linear-gradient(175deg, var(--hero-bg-1) 0%, var(--hero-bg-2) 100%);
+  background: linear-gradient(180deg, #070b14 0%, #0f172a 100%);
   color: #ffffff;
-  padding: 0.9rem 0.7rem 0.7rem;
+  padding: 1rem 0.75rem 0.8rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   flex-shrink: 0;
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.25);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 6px 0 28px rgba(0, 0, 0, 0.25);
   z-index: 200;
   overflow-y: auto;
 }
@@ -28,9 +28,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 0.75rem;
-  margin-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .sidebar-menu {
@@ -41,11 +41,11 @@
 }
 
 .sb-cat-title {
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 800;
-  letter-spacing: 0.85px;
-  color: #94a3b8;
-  margin: 0.6rem 0 0.2rem 0.55rem;
+  letter-spacing: 0.9px;
+  color: #64748b;
+  margin: 0.65rem 0 0.25rem 0.6rem;
   text-transform: uppercase;
 }
 
@@ -54,27 +54,28 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.54rem 0.75rem;
+  padding: 0.56rem 0.78rem;
   border-radius: 10px;
   border: none;
   background: transparent;
-  color: #e2e8f0;
+  color: #cbd5e1;
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   text-align: left;
-  transition: 0.18s ease;
+  transition: all 0.2s ease;
 }
 
 .sidebar-link:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
+  transform: translateX(2px);
 }
 
 .sidebar-link.active {
-  background: var(--primary);
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(var(--glow-rgb), 0.45);
+  box-shadow: 0 4px 14px rgba(var(--glow-rgb), 0.45);
 }
 
 .sb-left {
@@ -84,20 +85,20 @@
 }
 
 .sb-pill {
-  background: rgba(250, 204, 21, 0.22);
-  color: var(--accent);
-  padding: 1px 7px;
+  background: rgba(250, 204, 21, 0.18);
+  color: #facc15;
+  padding: 2px 7px;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 800;
 }
 
 .sidebar-support-box {
   margin-top: 1rem;
-  padding: 0.75rem;
+  padding: 0.8rem;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 0.76rem;
 }
 
@@ -105,16 +106,16 @@
 .erp-main {
   flex: 1;
   min-width: 0;
-  padding: 0.85rem 1.15rem 3.8rem;
+  padding: 0.9rem 1.25rem 4rem;
 }
 
-/* ==================== NEW MODERN FLOATING GLASS TOP HEADER ==================== */
+/* ==================== FLOATING GLASS TOP HEADER ==================== */
 .erp-topbar-glass {
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.94));
+  background: linear-gradient(135deg, rgba(10, 15, 28, 0.96), rgba(22, 32, 51, 0.94));
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   padding: 0.65rem 1rem;
   display: flex;
@@ -122,16 +123,16 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 1.1rem;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+  margin-bottom: 1.15rem;
+  box-shadow: 0 10px 28px rgba(10, 15, 28, 0.22);
 }
 
 .topbar-brand-capsule {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   padding: 0.32rem 0.75rem;
   border-radius: 999px;
 }
@@ -140,24 +141,23 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: rgba(34, 197, 94, 0.18);
+  background: rgba(34, 197, 94, 0.16);
   color: #4ade80;
-  border: 1px solid rgba(74, 222, 128, 0.4);
+  border: 1px solid rgba(74, 222, 128, 0.38);
   padding: 2px 8px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 800;
 }
 
-/* Segmented Pill Navigation Dock in Top Header */
 .topbar-nav-dock {
   display: flex;
   align-items: center;
   gap: 4px;
-  background: rgba(9, 13, 22, 0.55);
+  background: rgba(7, 11, 20, 0.6);
   padding: 4px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   flex-wrap: wrap;
 }
 
@@ -165,7 +165,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 0.4rem 0.78rem;
+  padding: 0.42rem 0.8rem;
   border-radius: 9px;
   font-size: 0.8rem;
   font-weight: 700;
@@ -182,12 +182,12 @@
 .top-nav-tab.active-tab {
   background: linear-gradient(135deg, var(--primary), var(--primary-hover));
   color: #ffffff;
-  border: 1px solid var(--accent);
+  border: 1px solid rgba(250, 204, 21, 0.55);
   box-shadow: 0 4px 12px rgba(var(--glow-rgb), 0.45);
 }
 
 .top-tab-badge {
-  background: var(--accent);
+  background: #facc15;
   color: #0f172a;
   padding: 1px 6px;
   border-radius: 999px;
@@ -205,9 +205,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.09);
   color: #f8fafc;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   padding: 0.38rem 0.75rem;
   border-radius: 10px;
   font-size: 0.78rem;
@@ -216,8 +216,8 @@
 }
 
 .cmd-kbd {
-  background: rgba(15, 23, 42, 0.8);
-  color: var(--accent);
+  background: rgba(15, 23, 42, 0.85);
+  color: #facc15;
   border: 1px solid rgba(250, 204, 21, 0.35);
   padding: 1px 5px;
   border-radius: 5px;
@@ -225,31 +225,115 @@
   font-weight: 800;
 }
 
+/* ==================== EXECUTIVE BANNER & NEW BENTO KPI CARDS ==================== */
 .module-banner {
-  background: linear-gradient(135deg, var(--hero-bg-1), var(--hero-bg-2));
+  background: radial-gradient(circle at 85% 20%, rgba(var(--glow-rgb), 0.25), transparent 55%),
+              linear-gradient(135deg, var(--hero-bg-1), var(--hero-bg-2));
   color: #ffffff;
-  padding: 1.15rem 1.4rem;
-  border-radius: 15px;
+  padding: 1.25rem 1.5rem;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-bottom: 1.2rem;
-  border-left: 5px solid var(--accent);
+  gap: 1rem;
+  margin-bottom: 1.3rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 5px solid #facc15;
+  box-shadow: 0 10px 26px rgba(7, 11, 20, 0.16);
+}
+
+.kpi-bento-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.15rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.kpi-bento-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+
+.kpi-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.kpi-card-top h4 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0;
+}
+
+.kpi-icon-pill {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 800;
 }
 
 .stat-card {
-  background: var(--card-solid);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-left: 5px solid var(--primary);
-  border-radius: 13px;
-  padding: 1rem;
+  border-radius: 14px;
+  padding: 1.05rem;
   box-shadow: var(--shadow);
 }
 
 .stat-card h4 { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.3rem; }
-.stat-val { font-size: 1.38rem; font-weight: 900; }
+.stat-val { font-size: 1.48rem; font-weight: 900; letter-spacing: -0.02em; }
+
+/* Quick Action Shortcut Strip on Dashboard */
+.quick-launch-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+}
+
+.quick-launch-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+}
+
+.quick-launch-tile:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.ql-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
 
 /* Live Profit Margin Badge in Inventory */
 .live-margin-pill {
@@ -268,10 +352,10 @@
 /* Tables */
 .table-responsive { overflow-x: auto; }
 .data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-.data-table th, .data-table td { padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--border); text-align: left; }
-.data-table th { background: rgba(148, 163, 184, 0.12); font-weight: 800; white-space: nowrap; }
+.data-table th, .data-table td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); text-align: left; }
+.data-table th { background: rgba(148, 163, 184, 0.1); font-weight: 800; white-space: nowrap; }
 
-/* ==================== KANBAN BOARD (WORKSHOP TRACKER) ==================== */
+/* Kanban Board */
 .kanban-board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -299,7 +383,7 @@
 }
 
 .kanban-card {
-  background: var(--card-solid);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 11px;
   padding: 0.85rem;
@@ -307,12 +391,12 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-/* ==================== COMMAND PALETTE MODAL (Ctrl + K) ==================== */
+/* Command Palette Modal */
 .cmd-backdrop {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(9, 13, 22, 0.72);
+  background: rgba(7, 11, 20, 0.75);
   backdrop-filter: blur(6px);
   z-index: 3000;
   align-items: flex-start;
@@ -321,7 +405,7 @@
 }
 
 .cmd-box {
-  background: var(--card-solid);
+  background: var(--surface);
   border: 1.5px solid var(--primary);
   border-radius: 16px;
   width: 94%;
@@ -330,16 +414,16 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
-/* ==================== DESKTOP & MOBILE BOTTOM STATUS BAR ==================== */
+/* Bottom Desktop & Mobile Dock */
 .desktop-status-bar {
   position: fixed;
   bottom: 0;
-  left: 260px;
+  left: 265px;
   right: 0;
-  background: #0f172a;
+  background: #070b14;
   color: #cbd5e1;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 0.38rem 1.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.4rem 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -354,7 +438,7 @@
   bottom: 0;
   left: 0;
   right: 0;
-  background: #0f172a;
+  background: #070b14;
   color: #ffffff;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
   justify-content: space-around;
@@ -413,7 +497,7 @@
     transition: left 0.25s ease;
   }
   .erp-sidebar.open { left: 0; }
-  .kanban-board { grid-template-columns: 1fr; }
+  .quick-launch-grid, .kanban-board { grid-template-columns: 1fr; }
   .desktop-status-bar { display: none; }
   .mobile-bottom-dock { display: flex; }
 }
