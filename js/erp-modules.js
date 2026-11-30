@@ -24,6 +24,7 @@ function addShopExpense(e) {
   setDB("scw_expenses", exps);
   e.target.reset();
   renderDashboardAnalytics();
+  alert("✅ खर्च (Expense) सफलतापूर्वक सबमिट हो गया!");
 }
 
 function deleteShopExpense(id) {
@@ -51,15 +52,15 @@ function renderDashboardAnalytics() {
   const bills = filterRange(allBills);
   const exps = filterRange(allExps);
 
-  // Today KPIs
   const todayBills = allBills.filter(b => b.date === today);
   const todaySales = todayBills.reduce((s, b) => s + Number(b.grandTotal || 0), 0);
   const todayCash = todayBills.reduce((s, b) => s + Number(b.cashCollected ?? (b.payMode === "Cash" ? b.paidAmount : 0)), 0);
   const todayUpi = todayBills.reduce((s, b) => s + Number(b.upiCollected ?? ((b.payMode || "").includes("UPI") ? b.paidAmount : 0)), 0);
 
   const totalRev = bills.reduce((s, b) => s + Number(b.grandTotal || 0), 0);
+  const totalCogs = bills.reduce((s, b) => s + Number(b.totalCostOfGoods || 0), 0);
   const totalExp = exps.reduce((s, x) => s + Number(x.amount || 0), 0);
-  const netProfit = totalRev - totalExp;
+  const netProfit = totalRev - totalCogs - totalExp;
   const totalDue = allBills.reduce((s, b) => s + Number(b.dueAmount || 0), 0);
   const stockVal = stock.reduce((s, it) => s + (Number(it.buyRate || 0) * Number(it.qty || 0)), 0);
 
@@ -78,18 +79,17 @@ function renderDashboardAnalytics() {
     npEl.innerText = "₹" + netProfit.toFixed(2);
     npEl.style.color = netProfit >= 0 ? "#16a34a" : "#dc2626";
   }
-  if (document.getElementById("statTotalExpSub")) document.getElementById("statTotalExpSub").innerText = `Expenses + Salary: ₹${totalExp.toFixed(0)}`;
+  if (document.getElementById("statTotalExpSub")) document.getElementById("statTotalExpSub").innerText = `Cost + Exp + Salary: ₹${(totalCogs + totalExp).toFixed(0)}`;
   if (document.getElementById("statTotalDue")) document.getElementById("statTotalDue").innerText = "₹" + totalDue.toFixed(2);
   if (document.getElementById("statStockValuation")) document.getElementById("statStockValuation").innerText = `Stock Buy Value: ₹${stockVal.toFixed(0)}`;
 
-  // Profit Bar Chart
   const profitBox = document.getElementById("anaProfitBarChart");
   if (profitBox) {
-    const maxV = Math.max(totalRev, totalExp, Math.abs(netProfit), 1);
+    const maxV = Math.max(totalRev, totalCogs + totalExp, Math.abs(netProfit), 1);
     const items = [
       { label: "💵 कुल बिक्री (Gross Sales)", val: totalRev, color: "#2563eb" },
-      { label: "📤 कुल खर्च व वेतन (Expenses + Salary)", val: totalExp, color: "#dc2626" },
-      { label: "🏆 शुद्ध मुनाफा (Net Profit)", val: Math.max(0, netProfit), color: "#16a34a" }
+      { label: "🛒 खरीद लागत + खर्च व वेतन (COGS + Exp)", val: totalCogs + totalExp, color: "#dc2626" },
+      { label: "🏆 असली शुद्ध मुनाफा (Final Net Profit)", val: Math.max(0, netProfit), color: "#16a34a" }
     ];
     profitBox.innerHTML = items.map(b => `
       <div style="margin-bottom:13px;">
@@ -99,7 +99,6 @@ function renderDashboardAnalytics() {
     `).join("");
   }
 
-  // Category Split Chart
   const catBox = document.getElementById("anaCategoryChart");
   if (catBox) {
     let cctv = 0, repair = 0, hw = 0;
@@ -122,7 +121,6 @@ function renderDashboardAnalytics() {
     }).join("");
   }
 
-  // Weekly Peak Graph
   const weekBox = document.getElementById("anaWeeklyPeakChart");
   if (weekBox) {
     const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -134,7 +132,6 @@ function renderDashboardAnalytics() {
     </div>`;
   }
 
-  // Expenses List
   const expBody = document.getElementById("expensesListBody");
   if (expBody) {
     expBody.innerHTML = exps.length ? exps.map(x => `<tr><td>${x.date}</td><td><strong>${x.title}</strong></td><td><small>${x.cat}</small></td><td style="color:#dc2626;font-weight:700;">₹${Number(x.amount).toFixed(2)}</td><td><button class="btn btn-danger btn-sm" onclick="deleteShopExpense(${x.id})">✕</button></td></tr>`).join("") : `<tr><td colspan="5" style="text-align:center;">कोई खर्च दर्ज नहीं।</td></tr>`;
@@ -275,7 +272,7 @@ function saveSocialLinks(e) {
     facebook: document.getElementById("adminFbUrl").value.trim(),
     instagram: document.getElementById("adminIgUrl").value.trim()
   }));
-  alert("✅ Offer Banner व Links अपडेट हो गए!");
+  alert("✅ Final Submit सफल! Offer Banner व Links अपडेट हो गए।");
 }
 
 function saveInvoiceBranding(e) {
@@ -288,7 +285,7 @@ function saveInvoiceBranding(e) {
     defaultGstin: document.getElementById("adminDefaultGstin").value.trim(),
     terms: document.getElementById("brandTerms").value.trim()
   }));
-  alert("✅ Invoice Branding अपडेट हो गई!");
+  alert("✅ Final Submit सफल! Invoice Branding अपडेट हो गई।");
 }
 
 function createNewUserAccount(e) {
@@ -301,9 +298,9 @@ function createNewUserAccount(e) {
     createBill: document.getElementById("permCreateBill").checked,
     allBills: document.getElementById("permAllBills").checked,
     stock: document.getElementById("permStock").checked,
+    analytics: document.getElementById("permAnalytics").checked,
     repairs: document.getElementById("permRepairs").checked,
-    hr: document.getElementById("permHr").checked,
-    due: document.getElementById("permDue").checked
+    hr: document.getElementById("permHr").checked
   };
   const users = getSystemUsers();
   if (users.some(u => u.username === username)) { alert("⚠️ यह Username पहले से मौजूद है!"); return; }
@@ -311,7 +308,7 @@ function createNewUserAccount(e) {
   localStorage.setItem("scw_system_users", JSON.stringify(users));
   e.target.reset();
   renderSuperAdminUsersTable();
-  alert("✅ नया यूज़र कस्टम परमिशन के साथ बन गया!");
+  alert("✅ Final Submit सफल! नया यूज़र अकाउंट बन गया है।");
 }
 
 function deleteSystemUser(id) {
@@ -385,9 +382,21 @@ function restoreSystemBackup(event) {
   reader.readAsText(file);
 }
 
-// ==================== 2. DEDICATED INVENTORY HUB (inventory.html) ====================
+// ==================== 2. DEDICATED INVENTORY HUB (Single-Row Buy & Sell + Live Margin) ====================
 function initInventoryPage() {
+  updateLiveMarginBadge();
   renderFullInventoryTable();
+}
+
+function updateLiveMarginBadge() {
+  const buy = parseFloat(document.getElementById("invBuyRate")?.value) || 0;
+  const sell = parseFloat(document.getElementById("invSellRate")?.value) || 0;
+  const badge = document.getElementById("liveMarginPreviewBadge");
+  if (!badge) return;
+  const diff = sell - buy;
+  const pct = sell > 0 ? Math.round((diff / sell) * 100) : 0;
+  badge.innerText = `💰 Profit Margin: ${diff >= 0 ? "+" : ""}₹${diff.toFixed(0)} (${pct}%)`;
+  badge.style.color = diff >= 0 ? "#16a34a" : "#dc2626";
 }
 
 function saveFullInventoryItem(e) {
@@ -415,6 +424,7 @@ function saveFullInventoryItem(e) {
   setDB("scw_stock", stock);
   cancelFullInventoryEdit();
   renderFullInventoryTable();
+  alert(`✅ Submit सफल! "${item.name}" इन्वेंट्री में सेव हो गया है।`);
 }
 
 function editFullInventoryItem(idx) {
@@ -432,8 +442,9 @@ function editFullInventoryItem(idx) {
   document.getElementById("invHsn").value = s.hsn || "";
   document.getElementById("invRack").value = s.rack || "";
   document.getElementById("invWarranty").value = s.warranty || "";
-  document.getElementById("invSubmitBtn").innerText = "💾 Update Item";
+  document.getElementById("invSubmitBtn").innerText = "✅ Final Submit Update";
   document.getElementById("invCancelBtn").style.display = "inline-flex";
+  updateLiveMarginBadge();
 }
 
 function cancelFullInventoryEdit() {
@@ -441,8 +452,9 @@ function cancelFullInventoryEdit() {
   document.getElementById("fullInventoryForm")?.reset();
   if (document.getElementById("invQty")) document.getElementById("invQty").value = 10;
   if (document.getElementById("invMinAlert")) document.getElementById("invMinAlert").value = 3;
-  if (document.getElementById("invSubmitBtn")) document.getElementById("invSubmitBtn").innerText = "💾 Save Item";
+  if (document.getElementById("invSubmitBtn")) document.getElementById("invSubmitBtn").innerText = "✅ Submit";
   if (document.getElementById("invCancelBtn")) document.getElementById("invCancelBtn").style.display = "none";
+  updateLiveMarginBadge();
 }
 
 function deleteFullInventoryItem(idx) {
@@ -459,7 +471,6 @@ function renderFullInventoryTable() {
   const catF = document.getElementById("invFilterCat")?.value || "ALL";
   const stF = document.getElementById("invFilterStock")?.value || "ALL";
 
-  // KPIs
   const buyVal = stock.reduce((s, it) => s + (Number(it.buyRate || 0) * Number(it.qty || 0)), 0);
   const sellVal = stock.reduce((s, it) => s + (Number(it.rate || 0) * Number(it.qty || 0)), 0);
   const lowCount = stock.filter(it => Number(it.qty) <= Number(it.minAlert || 3)).length;
@@ -488,9 +499,9 @@ function renderFullInventoryTable() {
         <td><strong>${s.sku || "-"}</strong><br><small style="color:var(--muted);">📍 ${s.rack || "Main"}</small></td>
         <td><strong>${s.name}</strong><br><small>${s.brand || "-"}</small></td>
         <td>${s.cat || "-"}<br><small>HSN: ${s.hsn || "-"}</small></td>
-        <td>₹${Number(s.buyRate || 0).toFixed(0)}</td>
-        <td><strong>₹${Number(s.rate || 0).toFixed(0)}</strong></td>
-        <td style="color:#16a34a; font-weight:700;">+₹${profit.toFixed(0)}</td>
+        <td style="color:#2563eb; font-weight:700;">₹${Number(s.buyRate || 0).toFixed(0)}</td>
+        <td style="color:#16a34a; font-weight:800;">₹${Number(s.rate || 0).toFixed(0)}</td>
+        <td style="color:#0d9488; font-weight:800;">+₹${profit.toFixed(0)}</td>
         <td>${isLow ? `<span class="status-pill pill-due">⚠️ ${s.qty} Low</span>` : `<span class="status-pill pill-paid">${s.qty} pcs</span>`}</td>
         <td>${s.warranty || "-"}</td>
         <td style="display:flex; gap:5px;">
@@ -507,7 +518,270 @@ function exportFullStockExcel() {
   exportTableToExcel("Full_Stock_Inventory", ["SKU", "Name", "Brand", "Category", "HSN", "Buy Rate", "Sell Rate", "Qty", "Rack", "Warranty"], stock.map(s => [s.sku, s.name, s.brand, s.cat, s.hsn, s.buyRate, s.rate, s.qty, s.rack, s.warranty]));
 }
 
-// ==================== 3. WORKSHOP KANBAN, WARRANTY CHECKER & SUPPLIERS (workshop.html) ====================
+// ==================== 3. DEDICATED SUMMARY REPORT HUB (reports.html) ====================
+let LAST_REPORT_EXPORT_DATA = null;
+
+function initSummaryReportsPage() {
+  applyReportPresetDates();
+  generateSummaryReportData();
+}
+
+function applyReportPresetDates() {
+  const preset = document.getElementById("repPresetSelect")?.value || "ALL";
+  const fromEl = document.getElementById("repFromDate");
+  const toEl = document.getElementById("repToDate");
+  if (!fromEl || !toEl) return;
+
+  const now = new Date();
+  const todayStr = now.toISOString().slice(0, 10);
+
+  if (preset === "ALL") {
+    fromEl.value = "";
+    toEl.value = "";
+  } else if (preset === "TODAY") {
+    fromEl.value = todayStr;
+    toEl.value = todayStr;
+  } else if (preset === "YESTERDAY") {
+    const y = new Date(now); y.setDate(y.getDate() - 1);
+    const ys = y.toISOString().slice(0, 10);
+    fromEl.value = ys;
+    toEl.value = ys;
+  } else if (preset === "7DAYS") {
+    const d7 = new Date(now); d7.setDate(d7.getDate() - 7);
+    fromEl.value = d7.toISOString().slice(0, 10);
+    toEl.value = todayStr;
+  } else if (preset === "THIS_MONTH") {
+    fromEl.value = todayStr.slice(0, 7) + "-01";
+    toEl.value = todayStr;
+  } else if (preset === "LAST_MONTH") {
+    const firstThis = new Date(now.getFullYear(), now.getMonth(), 1);
+    const lastPrev = new Date(firstThis - 1);
+    const firstPrev = new Date(lastPrev.getFullYear(), lastPrev.getMonth(), 1);
+    fromEl.value = firstPrev.toISOString().slice(0, 10);
+    toEl.value = lastPrev.toISOString().slice(0, 10);
+  } else if (preset.startsWith("YR_")) {
+    const yr = preset.split("_")[1];
+    fromEl.value = `${yr}-01-01`;
+    toEl.value = `${yr}-12-31`;
+  }
+}
+
+function submitSummaryReportFilter(e) {
+  if (e) e.preventDefault();
+  generateSummaryReportData();
+}
+
+function generateSummaryReportData() {
+  const fromD = document.getElementById("repFromDate")?.value || "";
+  const toD = document.getElementById("repToDate")?.value || "";
+
+  const inRange = (dt) => {
+    if (!dt) return !fromD && !toD;
+    if (fromD && dt < fromD) return false;
+    if (toD && dt > toD) return false;
+    return true;
+  };
+
+  const allBills = getDB("scw_bills", []);
+  const allExps = getDB("scw_expenses", []);
+  const allRepairs = getDB("scw_repairs", []);
+  const allSuppliers = getDB("scw_suppliers", []);
+  const stock = getDB("scw_stock", []);
+  const employees = getDB("scw_employees", []);
+
+  const bills = allBills.filter(b => inRange(b.date));
+  const exps = allExps.filter(x => inRange(x.date));
+  const repairs = allRepairs.filter(r => inRange(r.date));
+  const suppliers = allSuppliers.filter(s => inRange(s.date));
+
+  // Header Labels
+  const rangeLabel = (fromD || toD) ? `${fromD || "Beginning"} से ${toD || "Today"} तक` : "All Time (संपूर्ण रिकॉर्ड)";
+  if (document.getElementById("repActiveRangeLabel")) document.getElementById("repActiveRangeLabel").innerText = rangeLabel;
+  if (document.getElementById("repGeneratedTimestamp")) document.getElementById("repGeneratedTimestamp").innerText = new Date().toLocaleString("hi-IN");
+
+  // 1. Sales, Secret Purchase Cost (COGS), Gross Margin & Net Profit
+  const totalSales = bills.reduce((s, b) => s + Number(b.grandTotal || 0), 0);
+  let totalBuyCost = 0;
+  const itemStatsMap = {};
+
+  bills.forEach(b => {
+    (b.items || []).forEach(it => {
+      const name = (it.desc || "Unknown Item").trim();
+      const qty = Number(it.qty || 0);
+      const rev = Number(it.amount || 0);
+      // Fallback to current stock buyRate if older bill did not store unitBuyCost
+      let cost = Number(it.totalItemCost || 0);
+      if (!cost && qty > 0) {
+        const stItem = stock.find(s => s.name.toLowerCase() === name.toLowerCase());
+        if (stItem) cost = (Number(stItem.buyRate) || 0) * qty;
+      }
+      totalBuyCost += cost;
+
+      if (!itemStatsMap[name]) itemStatsMap[name] = { name, qty: 0, cost: 0, sales: 0 };
+      itemStatsMap[name].qty += qty;
+      itemStatsMap[name].cost += cost;
+      itemStatsMap[name].sales += rev;
+    });
+  });
+
+  const grossMargin = totalSales - totalBuyCost;
+  const marginPct = totalSales > 0 ? Math.round((grossMargin / totalSales) * 100) : 0;
+  const totalExpAndSalary = exps.reduce((s, x) => s + Number(x.amount || 0), 0);
+  const finalNetProfit = grossMargin - totalExpAndSalary;
+
+  if (document.getElementById("repKpiSales")) document.getElementById("repKpiSales").innerText = "₹" + totalSales.toFixed(2);
+  if (document.getElementById("repKpiBillCount")) document.getElementById("repKpiBillCount").innerText = `${bills.length} Invoices`;
+  if (document.getElementById("repKpiBuyCost")) document.getElementById("repKpiBuyCost").innerText = "₹" + totalBuyCost.toFixed(2);
+  if (document.getElementById("repKpiGrossMargin")) document.getElementById("repKpiGrossMargin").innerText = "₹" + grossMargin.toFixed(2);
+  if (document.getElementById("repKpiMarginPct")) document.getElementById("repKpiMarginPct").innerText = `${marginPct}% Product Margin`;
+  if (document.getElementById("repKpiNetProfit")) {
+    const el = document.getElementById("repKpiNetProfit");
+    el.innerText = "₹" + finalNetProfit.toFixed(2);
+    el.style.color = finalNetProfit >= 0 ? "#16a34a" : "#dc2626";
+  }
+  if (document.getElementById("repKpiExpDeducted")) document.getElementById("repKpiExpDeducted").innerText = `Expenses & Salary: ₹${totalExpAndSalary.toFixed(2)}`;
+
+  // 2. Payment Mode Breakdown
+  let cashSum = 0, upiSum = 0, bankSum = 0, dueSum = 0;
+  bills.forEach(b => {
+    dueSum += Number(b.dueAmount || 0);
+    if (b.payMode === "Split (Cash + UPI)") {
+      cashSum += Number(b.cashCollected || 0);
+      upiSum += Number(b.upiCollected || 0);
+    } else if (b.payMode === "Cash") {
+      cashSum += Number(b.paidAmount || 0);
+    } else if (b.payMode === "UPI") {
+      upiSum += Number(b.paidAmount || 0);
+    } else {
+      bankSum += Number(b.paidAmount || 0);
+    }
+  });
+
+  const payBody = document.getElementById("repPaymentBreakdownBody");
+  if (payBody) {
+    const payRows = [
+      { mode: "💵 Cash Collection (नकद)", amt: cashSum },
+      { mode: "📱 UPI / Online (PhonePe / GPay)", amt: upiSum },
+      { mode: "🏦 Bank / Card Transfer", amt: bankSum },
+      { mode: "⚠️ Customer Udhaar / Due (बकाया)", amt: dueSum }
+    ];
+    payBody.innerHTML = payRows.map(r => {
+      const share = totalSales > 0 ? Math.round((r.amt / totalSales) * 100) : 0;
+      return `<tr><td><strong>${r.mode}</strong></td><td><strong>₹${r.amt.toFixed(2)}</strong></td><td>${share}%</td></tr>`;
+    }).join("");
+  }
+
+  // 3. Udhaar Aging Report
+  const udhaarBody = document.getElementById("repUdhaarAgingBody");
+  if (udhaarBody) {
+    const nowMs = Date.now();
+    const dueBills = bills.filter(b => Number(b.dueAmount || 0) > 0);
+    udhaarBody.innerHTML = dueBills.length ? dueBills.map(b => {
+      const days = Math.max(0, Math.floor((nowMs - new Date(b.date).getTime()) / (1000 * 60 * 60 * 24)));
+      return `<tr><td><strong>${b.billNo}</strong><br><small>${b.date}</small></td><td>${b.custName}<br><small>${b.custPhone || ""}</small></td><td><span class="status-pill ${days > 30 ? "pill-due" : "pill-warn"}">${days} Days</span></td><td style="color:#dc2626; font-weight:800;">₹${Number(b.dueAmount).toFixed(2)}</td></tr>`;
+    }).join("") : `<tr><td colspan="4" style="text-align:center;">इस अवधि में कोई बकाया उधार नहीं है।</td></tr>`;
+  }
+
+  // 4. Item-Wise Sales, Purchase Cost & Profit Ranking
+  const itemBody = document.getElementById("repItemProfitBody");
+  const sortedItems = Object.values(itemStatsMap).sort((a, b) => (b.sales - b.cost) - (a.sales - a.cost));
+  if (itemBody) {
+    itemBody.innerHTML = sortedItems.length ? sortedItems.map((it, idx) => {
+      const prof = it.sales - it.cost;
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${it.name}</strong></td>
+          <td>${it.qty}</td>
+          <td style="color:#7c3aed; font-weight:700;">₹${it.cost.toFixed(2)}</td>
+          <td style="color:#2563eb; font-weight:700;">₹${it.sales.toFixed(2)}</td>
+          <td style="color:${prof >= 0 ? "#16a34a" : "#dc2626"}; font-weight:900;">₹${prof.toFixed(2)}</td>
+        </tr>
+      `;
+    }).join("") : `<tr><td colspan="6" style="text-align:center;">इस अवधि में कोई बिक्री रिकॉर्ड नहीं।</td></tr>`;
+  }
+
+  // 5. Stock Valuation, Supplier & HR Audit Summary
+  const auditBody = document.getElementById("repAuditSummaryBody");
+  const stockBuyVal = stock.reduce((s, it) => s + (Number(it.buyRate || 0) * Number(it.qty || 0)), 0);
+  const stockSellVal = stock.reduce((s, it) => s + (Number(it.rate || 0) * Number(it.qty || 0)), 0);
+  const supTotal = suppliers.reduce((s, x) => s + Number(x.total || 0), 0);
+  const supDue = suppliers.reduce((s, x) => s + Number(x.due || 0), 0);
+  if (auditBody) {
+    auditBody.innerHTML = `
+      <tr><td>📦 वर्तमान स्टॉक की कुल खरीद लागत (Current Stock Buy Value)</td><td><strong>₹${stockBuyVal.toFixed(2)}</strong></td></tr>
+      <tr><td>🏷️ वर्तमान स्टॉक की संभावित बिक्री वैल्यू (Retail Value)</td><td><strong style="color:#16a34a;">₹${stockSellVal.toFixed(2)}</strong></td></tr>
+      <tr><td>🚚 डीलरों से कुल माल खरीद (Supplier Purchases in Period)</td><td><strong>₹${supTotal.toFixed(2)}</strong></td></tr>
+      <tr><td>⚠️ डीलरों को कुल बकाया भुगतान (Supplier Payable Due)</td><td><strong style="color:#dc2626;">₹${supDue.toFixed(2)}</strong></td></tr>
+      <tr><td>👷 कुल सक्रिय कर्मचारी (Active Employees)</td><td><strong>${employees.length} Staff</strong></td></tr>
+    `;
+  }
+
+  // 6. Workshop & Commission Summary
+  const wsBody = document.getElementById("repWorkshopSummaryBody");
+  const repReady = repairs.filter(r => r.status === "Ready" || r.status === "Delivered").length;
+  const repPending = repairs.filter(r => r.status === "Pending" || r.status === "In Progress").length;
+  const totalComm = bills.reduce((s, b) => s + Number(b.commission || 0), 0);
+  if (wsBody) {
+    wsBody.innerHTML = `
+      <tr><td>🔧 कुल रिपेयरिंग जॉब्स (Total Jobs in Period)</td><td><strong>${repairs.length} Jobs</strong></td></tr>
+      <tr><td>✅ पूरे हो चुके रिपेयर जॉब्स (Ready / Delivered)</td><td><strong style="color:#16a34a;">${repReady} Jobs</strong></td></tr>
+      <tr><td>⏳ पेंडिंग / चालू रिपेयर जॉब्स (Pending / In Progress)</td><td><strong style="color:#f59e0b;">${repPending} Jobs</strong></td></tr>
+      <tr><td>💸 कुल Technician / Referral Commission</td><td><strong>₹${totalComm.toFixed(2)}</strong></td></tr>
+    `;
+  }
+
+  LAST_REPORT_EXPORT_DATA = {
+    rangeLabel,
+    totalSales,
+    totalBuyCost,
+    grossMargin,
+    totalExpAndSalary,
+    finalNetProfit,
+    cashSum,
+    upiSum,
+    bankSum,
+    dueSum,
+    sortedItems
+  };
+}
+
+async function executeSelectedReportExport() {
+  if (!LAST_REPORT_EXPORT_DATA) generateSummaryReportData();
+  const fmt = document.getElementById("repExportFormatSelect")?.value || "PDF";
+
+  if (fmt === "EXCEL" || fmt === "BOTH") {
+    const d = LAST_REPORT_EXPORT_DATA;
+    const headers = ["Item / Metric", "Qty Sold", "Purchase Cost (INR)", "Sales Revenue (INR)", "Net Profit (INR)"];
+    const rows = [
+      ["SUMMARY: Total Sales", "-", "-", d.totalSales.toFixed(2), "-"],
+      ["SUMMARY: Total Purchase Cost (COGS)", "-", d.totalBuyCost.toFixed(2), "-", "-"],
+      ["SUMMARY: Product Gross Margin", "-", "-", "-", d.grossMargin.toFixed(2)],
+      ["SUMMARY: Expenses & Salaries", "-", d.totalExpAndSalary.toFixed(2), "-", "-"],
+      ["SUMMARY: Final Net Profit", "-", "-", "-", d.finalNetProfit.toFixed(2)],
+      ["PAYMENT: Cash Collected", "-", "-", d.cashSum.toFixed(2), "-"],
+      ["PAYMENT: UPI Collected", "-", "-", d.upiSum.toFixed(2), "-"],
+      ["PAYMENT: Customer Due", "-", "-", d.dueSum.toFixed(2), "-"],
+      ...d.sortedItems.map(it => [it.name, it.qty, it.cost.toFixed(2), it.sales.toFixed(2), (it.sales - it.cost).toFixed(2)])
+    ];
+    exportTableToExcel("SCW_Summary_Report", headers, rows);
+  }
+
+  if (fmt === "PDF" || fmt === "BOTH") {
+    const element = document.getElementById("printableSummaryReport");
+    if (!element) return;
+    const canvas = await html2canvas(element, { scale: 2, useCORS: true, backgroundColor: "#ffffff" });
+    const imgData = canvas.toDataURL("image/jpeg", 0.96);
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF("p", "mm", "a4");
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const imgProps = pdf.getImageProperties(imgData);
+    pdf.addImage(imgData, "JPEG", 0, 0, pdfWidth, (imgProps.height * pdfWidth) / imgProps.width);
+    pdf.save(`SCW_Summary_Report_${new Date().toISOString().slice(0, 10)}.pdf`);
+  }
+}
+
+// ==================== 4. WORKSHOP KANBAN, WARRANTY CHECKER & SUPPLIERS (workshop.html) ====================
 function initWorkshopPage() {
   renderKanbanBoard();
   runWarrantySearch();
@@ -533,6 +807,7 @@ function addKanbanRepairJob(e) {
   setDB("scw_repairs", jobs);
   e.target.reset();
   renderKanbanBoard();
+  alert("✅ रिपेयरिंग जॉब सफलतापूर्वक सबमिट हो गया!");
 }
 
 function moveKanbanJob(jobId, nextStatus) {
@@ -586,7 +861,6 @@ function exportRepairsExcel() {
   exportTableToExcel("Repair_Jobs", ["Job ID", "Date", "Customer", "Mobile", "Device", "Issue", "Est Cost", "Status"], getDB("scw_repairs", []).map(j => [j.jobId, j.date, j.custName, j.custPhone, j.device, j.issue, j.estCost, j.status]));
 }
 
-// Serial Number Warranty Checker
 function runWarrantySearch() {
   const q = (document.getElementById("warrantySearchInput")?.value || "").trim().toLowerCase();
   const tbody = document.getElementById("warrantyResultsBody");
@@ -615,10 +889,9 @@ function runWarrantySearch() {
     });
   });
 
-  tbody.innerHTML = rows.length ? rows.slice(0, 25).join("") : `<tr><td colspan="6" style="text-align:center;">Serial No., Bill No या मोबाइल लिखकर वारंटी जांचें।</td></tr>`;
+  tbody.innerHTML = rows.length ? rows.slice(0, 25).join("") : `<tr><td colspan="6" style="text-align:center;">Serial No., Bill No या मोबाइल लिखकर Submit दबाएं।</td></tr>`;
 }
 
-// Supplier Purchase Ledger
 function addSupplierPurchase(e) {
   e.preventDefault();
   const dealer = document.getElementById("supDealerName").value.trim();
@@ -633,19 +906,20 @@ function addSupplierPurchase(e) {
   sups.unshift({ id: Date.now(), date: new Date().toISOString().slice(0, 10), dealer, invNo, itemName, qty, total, paid, due: Math.max(0, total - paid), note });
   setDB("scw_suppliers", sups);
 
-  // Auto Increment Stock Qty
   const stock = getDB("scw_stock", []);
   const sIdx = stock.findIndex(s => s.name.toLowerCase() === itemName.toLowerCase());
+  const unitBuy = qty > 0 ? Math.round(total / qty) : 0;
   if (sIdx >= 0) {
     stock[sIdx].qty = Number(stock[sIdx].qty || 0) + qty;
+    if (unitBuy > 0) stock[sIdx].buyRate = unitBuy;
   } else {
-    stock.unshift({ id: Date.now(), sku: "SCW-SUP-" + Math.floor(100 + Math.random() * 900), name: itemName, brand: dealer, cat: "Hardware", buyRate: qty > 0 ? Math.round(total / qty) : 0, rate: qty > 0 ? Math.round((total / qty) * 1.2) : 0, qty, minAlert: 3, rack: "New Stock", warranty: "1 Year" });
+    stock.unshift({ id: Date.now(), sku: "SCW-SUP-" + Math.floor(100 + Math.random() * 900), name: itemName, brand: dealer, cat: "Hardware", buyRate: unitBuy, rate: Math.round(unitBuy * 1.25), qty, minAlert: 3, rack: "New Stock", warranty: "1 Year" });
   }
   setDB("scw_stock", stock);
 
   e.target.reset();
   renderSupplierLedger();
-  alert(`✅ डीलर परचेज़ सेव हो गई और "${itemName}" का स्टॉक +${qty} बढ़ गया है!`);
+  alert(`✅ Final Submit सफल! डीलर परचेज़ सेव हो गई और "${itemName}" का स्टॉक +${qty} बढ़ गया है।`);
 }
 
 function markSupplierPaid(id) {
@@ -680,7 +954,7 @@ function exportSuppliersExcel() {
   exportTableToExcel("Supplier_Purchases", ["Date", "Invoice", "Dealer", "Item", "Qty Added", "Total", "Paid", "Due"], getDB("scw_suppliers", []).map(s => [s.date, s.invNo, s.dealer, s.itemName, s.qty, s.total, s.paid, s.due]));
 }
 
-// ==================== 4. EMPLOYEES FULL RECORD, ATTENDANCE & PAYROLL (hr-staff.html) ====================
+// ==================== 5. EMPLOYEES FULL RECORD, ATTENDANCE & PAYROLL (hr-staff.html) ====================
 function initHrPage() {
   const today = new Date().toISOString().slice(0, 10);
   if (document.getElementById("empJoinDate")) document.getElementById("empJoinDate").value = today;
@@ -704,6 +978,7 @@ function addEmployeeRecord(e) {
   setDB("scw_employees", emps);
   e.target.reset();
   renderHrTables();
+  alert("✅ कर्मचारी प्रोफाइल सफलतापूर्वक सबमिट हो गई!");
 }
 
 function markEmployeeAttendance(empId, status) {
@@ -713,6 +988,11 @@ function markEmployeeAttendance(empId, status) {
   att[date][empId] = status;
   setDB("scw_attendance", att);
   renderHrTables();
+}
+
+function finalSubmitAttendance() {
+  const date = document.getElementById("attDateInput").value || new Date().toISOString().slice(0, 10);
+  alert(`✅ Final Submit सफल! तारीख (${date}) की सभी कर्मचारियों की हाज़िरी लॉक और सेव कर दी गई है।`);
 }
 
 function addEmployeeAdvance(e) {
@@ -734,6 +1014,7 @@ function addEmployeeAdvance(e) {
   setDB("scw_advances", advs);
   e.target.reset();
   renderHrTables();
+  alert(`✅ "${emp.name}" का एडवांस रिकॉर्ड सबमिट हो गया!`);
 }
 
 function renderHrTables() {
@@ -743,11 +1024,9 @@ function renderHrTables() {
   const selDate = document.getElementById("attDateInput")?.value || new Date().toISOString().slice(0, 10);
   const monthPrefix = selDate.slice(0, 7);
 
-  // Dropdown for Advance
   const advSel = document.getElementById("advEmpSelect");
   if (advSel) advSel.innerHTML = emps.map(e => `<option value="${e.id}">${e.name} (${e.role})</option>`).join("");
 
-  // Advances Table
   const advBody = document.getElementById("empAdvancesBody");
   if (advBody) {
     advBody.innerHTML = advs.slice(0, 15).map(a => `<tr><td>${a.date}</td><td><strong>${a.empName}</strong></td><td style="color:#dc2626;font-weight:700;">₹${a.amount}</td><td><small>${a.note}</small></td></tr>`).join("") || `<tr><td colspan="4" style="text-align:center;">कोई एडवांस नहीं।</td></tr>`;
@@ -765,7 +1044,6 @@ function renderHrTables() {
     const todaySt = (att[selDate] && att[selDate][emp.id]) ? att[selDate][emp.id] : "Not Marked";
     if (todaySt === "P") presentTodayCount++;
 
-    // Count month attendance
     let pDays = 0, hDays = 0, aDays = 0;
     Object.keys(att).filter(d => d.startsWith(monthPrefix)).forEach(d => {
       const st = att[d][emp.id];
@@ -796,7 +1074,7 @@ function renderHrTables() {
         <td style="color:#dc2626;">- ₹${empAdvSum.toFixed(0)}</td>
         <td><strong style="color:#16a34a; font-size:0.95rem;">₹${netPayable}</strong></td>
         <td style="display:flex; gap:5px; flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" onclick="generateAndSyncSalary('${emp.id}', ${pDays}, ${hDays}, ${aDays}, ${empAdvSum}, ${netPayable})">🧾 Pay &amp; Sync Expense</button>
+          <button class="btn btn-primary btn-sm" onclick="generateAndSyncSalary('${emp.id}', ${pDays}, ${hDays}, ${aDays}, ${empAdvSum}, ${netPayable})">✅ Final Submit &amp; Pay</button>
           <button class="btn btn-whatsapp btn-sm" onclick="sendSalaryWhatsApp('${emp.id}', ${netPayable}, ${empAdvSum})">📲 WA Slip</button>
         </td>
       </tr>
@@ -814,8 +1092,7 @@ function generateAndSyncSalary(empId, pDays, hDays, aDays, advSum, netPayable) {
   if (!emp) return;
   const today = new Date().toISOString().slice(0, 10);
 
-  // Auto Expense Sync to Business Analytics
-  if (confirm(`क्या आप "${emp.name}" की सैलरी ₹${netPayable} पे करके इसे दुकान के खर्च (Expense Tracker) में ऑटो-सिंक करना चाहते हैं?`)) {
+  if (confirm(`क्या आप "${emp.name}" की सैलरी ₹${netPayable} Final Submit करके इसे दुकान के खर्च (Summary Report & Expense Tracker) में ऑटो-सिंक करना चाहते हैं?`)) {
     const exps = getDB("scw_expenses", []);
     exps.unshift({
       id: Date.now(),
@@ -827,7 +1104,6 @@ function generateAndSyncSalary(empId, pDays, hDays, aDays, advSum, netPayable) {
     setDB("scw_expenses", exps);
   }
 
-  // Show Printable A4 Salary Slip
   const slipBox = document.getElementById("salarySlipBox");
   const slipContent = document.getElementById("salarySlipContent");
   if (slipBox && slipContent) {

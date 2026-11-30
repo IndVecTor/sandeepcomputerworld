@@ -49,7 +49,7 @@
               <div class="form-group"><label>आधार / ID या बैंक-UPI</label><input type="text" id="empIdDoc" class="form-control" placeholder="Aadhaar / UPI ID" /></div>
             </div>
             <div class="form-group"><label>घर का पता (Address)</label><input type="text" id="empAddress" class="form-control" placeholder="गाँव / शहर" /></div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">💾 Save Employee Profile</button>
+            <button type="submit" class="btn btn-primary" style="width:100%;">✅ Submit</button>
           </form>
         </div>
 
@@ -62,7 +62,7 @@
             </div>
             <div class="grid-2" style="gap:8px; align-items:end;">
               <div class="form-group" style="margin-bottom:0;"><label>कारण / नोट</label><input type="text" id="advNote" class="form-control" placeholder="घर के काम हेतु / पेट्रोल" /></div>
-              <button type="submit" class="btn btn-accent" style="width:100%;">+ एडवांस जोड़ें</button>
+              <button type="submit" class="btn btn-accent" style="width:100%;">✅ Submit</button>
             </div>
           </form>
 
@@ -77,12 +77,13 @@
       <div class="card no-print" style="border-top: 4px solid #16a34a;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.85rem;">
           <div>
-            <h3 style="margin:0;">📅 दैनिक हाज़िरी (Daily Attendance) व मासिक सैलरी कैलकुलेटर</h3>
-            <small style="color:var(--muted);">"Pay &amp; Sync Expense" दबाते ही सैलरी स्लिप बनेगी और रकम अपने आप BI Profit/Expense में जुड़ जाएगी!</small>
+            <h3 style="margin:0;">📅 दैनिक हाज़िरी (Daily Attendance) व मासिक सैलरी कैलकुटर</h3>
+            <small style="color:var(--muted);">हाज़िरी लगाने के बाद <strong>Final Submit</strong> दबाएं, और वेतन भुगतान के लिए <strong>Final Submit &amp; Pay</strong> चुनें</small>
           </div>
-          <div style="display:flex; align-items:center; gap:6px;">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <label style="font-size:0.82rem; font-weight:700;">तारीख:</label>
             <input type="date" id="attDateInput" class="form-control" style="width:auto; padding:4px 8px;" onchange="renderHrTables()" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="finalSubmitAttendance()">✅ Final Submit Attendance</button>
           </div>
         </div>
 
