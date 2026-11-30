@@ -1,4 +1,4 @@
-/* ==================== MODULAR ERP & DESKTOP SOFTWARE LAYOUT ==================== */
+/* ==================== MODULAR ERP & MODERN GLASS HEADER LAYOUT ==================== */
 .erp-wrapper {
   display: flex;
   min-height: 100vh;
@@ -7,7 +7,7 @@
 
 /* Sticky Grouped Desktop ERP Sidebar with Bottom Support Footer */
 .erp-sidebar {
-  width: 265px;
+  width: 260px;
   position: sticky;
   top: 0;
   height: 100vh;
@@ -54,12 +54,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.55rem 0.75rem;
+  padding: 0.54rem 0.75rem;
   border-radius: 10px;
   border: none;
   background: transparent;
   color: #e2e8f0;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   text-align: left;
@@ -108,76 +108,120 @@
   padding: 0.85rem 1.15rem 3.8rem;
 }
 
-/* Top Header Command Bar with Dedicated Stock Inventory Special Bar */
-.erp-topbar {
-  background: var(--card-solid);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 0.6rem 0.95rem;
+/* ==================== NEW MODERN FLOATING GLASS TOP HEADER ==================== */
+.erp-topbar-glass {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.94));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 0.65rem 1rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 1rem;
-  box-shadow: var(--shadow);
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+}
+
+.topbar-brand-capsule {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.32rem 0.75rem;
+  border-radius: 999px;
 }
 
 .live-online-pill {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+/* Segmented Pill Navigation Dock in Top Header */
+.topbar-nav-dock {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(9, 13, 22, 0.55);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  flex-wrap: wrap;
+}
+
+.top-nav-tab {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
-  background: rgba(22, 163, 74, 0.14);
-  color: #16a34a;
-  border: 1px solid rgba(22, 163, 74, 0.35);
-  padding: 0.26rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  font-weight: 800;
+  padding: 0.4rem 0.78rem;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
-/* Dedicated Stock Inventory Special Header Bar */
-.stock-special-bar {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: linear-gradient(135deg, var(--primary), #0f172a);
+.top-nav-tab:hover {
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
-  padding: 0.38rem 0.95rem;
+}
+
+.top-nav-tab.active-tab {
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  color: #ffffff;
+  border: 1px solid var(--accent);
+  box-shadow: 0 4px 12px rgba(var(--glow-rgb), 0.45);
+}
+
+.top-tab-badge {
+  background: var(--accent);
+  color: #0f172a;
+  padding: 1px 6px;
   border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 800;
-  border: 1.5px solid var(--accent);
-  box-shadow: 0 4px 14px rgba(var(--glow-rgb), 0.35);
-  cursor: pointer;
-  transition: 0.2s;
+  font-size: 0.68rem;
+  font-weight: 900;
 }
 
-.stock-special-bar:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.08);
+.topbar-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.cmd-trigger-btn {
+.cmd-trigger-glass {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: var(--bg);
-  color: var(--muted);
-  border: 1.5px solid var(--border);
-  padding: 0.38rem 0.85rem;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.38rem 0.75rem;
   border-radius: 10px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .cmd-kbd {
-  background: var(--card-solid);
-  border: 1px solid var(--border);
-  padding: 1px 6px;
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--accent);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  padding: 1px 5px;
   border-radius: 5px;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 800;
 }
 
@@ -206,6 +250,20 @@
 
 .stat-card h4 { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.3rem; }
 .stat-val { font-size: 1.38rem; font-weight: 900; }
+
+/* Live Profit Margin Badge in Inventory */
+.live-margin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(22, 163, 74, 0.14);
+  color: #16a34a;
+  border: 1px solid rgba(22, 163, 74, 0.35);
+  padding: 0.42rem 0.8rem;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
 
 /* Tables */
 .table-responsive { overflow-x: auto; }
@@ -276,7 +334,7 @@
 .desktop-status-bar {
   position: fixed;
   bottom: 0;
-  left: 265px;
+  left: 260px;
   right: 0;
   background: #0f172a;
   color: #cbd5e1;
@@ -316,7 +374,7 @@
   cursor: pointer;
 }
 
-/* A4 Invoice Box */
+/* A4 Invoice & Report Print Box */
 .invoice-preview-box {
   background: #ffffff;
   color: #0f172a;
@@ -361,8 +419,9 @@
 }
 
 @media print {
-  .no-print, .desktop-status-bar, .mobile-bottom-dock { display: none !important; }
-  body { background: #ffffff !important; }
+  .no-print, .desktop-status-bar, .mobile-bottom-dock, .erp-sidebar, .erp-topbar-glass { display: none !important; }
+  body { background: #ffffff !important; color: #0f172a !important; }
   .erp-main { padding: 0 !important; }
   .invoice-preview-box { border: none !important; padding: 0 !important; max-width: 100% !important; margin: 0 !important; }
+  .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; page-break-inside: avoid; }
 }

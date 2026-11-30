@@ -267,7 +267,7 @@ function logoutUser() {
   window.location.href = "login.html";
 }
 
-// 5. Shared ERP Chrome (Sidebar + Topbar with Dedicated Stock Special Bar + Bottom Status Bar + Ctrl+K Command Palette)
+// 5. Shared ERP Chrome (Sidebar + New Floating Glass Segmented Top Header + Bottom Status Bar + Ctrl+K)
 function initErpChrome(activePage) {
   const wrapper = document.getElementById("erpWrapper");
   if (!wrapper) return;
@@ -281,7 +281,6 @@ function initErpChrome(activePage) {
     return;
   }
 
-  // Seed default stock if empty
   if (getDB("scw_stock", null) === null) {
     setDB("scw_stock", [
       { id: 1, sku: "SCW-SRV-01", brand: "Service", cat: "Repair", hsn: "9987", name: "Laptop General Service & Cleaning", buyRate: 50, rate: 300, qty: 99, minAlert: 5, rack: "Counter", warranty: "No Warranty" },
@@ -314,15 +313,16 @@ function initErpChrome(activePage) {
               <div style="width:38px; height:38px; flex-shrink:0;">${generateLogoSVG("sb_logo")}</div>
               <div>
                 <div style="color:var(--accent); font-size:0.86rem; font-weight:900; line-height:1.15;">SANDEEP COMPUTER</div>
-                <span style="font-size:0.68rem; color:#cbd5e1;">ERP Master Suite v3.0</span>
+                <span style="font-size:0.68rem; color:#cbd5e1;">ERP Master Suite v3.5</span>
               </div>
             </div>
             <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.12); color:#fff; padding:2px 7px;" onclick="document.getElementById('erpSidebar').classList.remove('open')">✕</button>
           </div>
 
           <ul class="sidebar-menu">
-            <li class="sb-cat-title">COMMAND &amp; INSIGHTS</li>
-            <li><a href="dashboard.html" class="sidebar-link ${activePage === "dashboard" ? "active" : ""}"><span class="sb-left">📊 Overview &amp; BI Profit</span></a></li>
+            <li class="sb-cat-title">COMMAND &amp; REPORTS</li>
+            <li><a href="dashboard.html" class="sidebar-link ${activePage === "dashboard" ? "active" : ""}"><span class="sb-left">📊 Overview &amp; Expenses</span></a></li>
+            ${(isFull || p.analytics) ? `<li><a href="reports.html" class="sidebar-link ${activePage === "reports" ? "active" : ""}"><span class="sb-left">📈 Summary Reports Hub</span><span class="sb-pill">PDF/XLS</span></a></li>` : ""}
 
             <li class="sb-cat-title">BILLING &amp; QUOTATION</li>
             ${(isFull || p.createBill) ? `<li><a href="billing.html" class="sidebar-link ${activePage === "billing" ? "active" : ""}"><span class="sb-left">🧾 A4 Bill / Quotation</span><span class="sb-pill">+ Split</span></a></li>` : ""}
@@ -351,31 +351,32 @@ function initErpChrome(activePage) {
     `;
   }
 
+  // NEW MODERN FLOATING GLASS SEGMENTED TOP HEADER
   const topbarSlot = document.getElementById("erpTopbarSlot");
   if (topbarSlot) {
     topbarSlot.innerHTML = `
-      <div class="erp-topbar no-print">
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm" style="background:rgba(148,163,184,0.2); color:var(--text);" onclick="document.getElementById('erpSidebar').classList.toggle('open')">☰</button>
-          <strong style="font-size:0.88rem;">${activeUser ? activeUser.displayName : "Sandeep Computer World"}</strong>
-          <span class="live-online-pill">● Live Online</span>
+      <div class="erp-topbar-glass no-print">
+        <div class="topbar-brand-capsule">
+          <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.14); color:#fff; padding:2px 7px;" onclick="document.getElementById('erpSidebar').classList.toggle('open')">☰</button>
+          <span style="font-size:0.84rem; font-weight:800; color:#f8fafc;">${activeUser ? activeUser.displayName : "Sandeep Computer"}</span>
+          <span class="live-online-pill">● LIVE</span>
         </div>
 
-        <!-- DEDICATED SPECIAL STOCK INVENTORY BAR IN HEADER -->
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <a href="inventory.html" class="stock-special-bar" title="Open Full Stock & Inventory Hub">
-            <span>📦 Stock &amp; Inventory Hub</span>
-            <span style="background:var(--accent); color:#0f172a; padding:1px 7px; border-radius:999px; font-size:0.72rem;">${stock.length} Items ${lowStockCount > 0 ? `| ⚠️ ${lowStockCount} Low` : ""}</span>
-          </a>
+        <!-- Segmented Pill Navigation Dock -->
+        <div class="topbar-nav-dock">
+          <a href="dashboard.html" class="top-nav-tab ${activePage === "dashboard" ? "active-tab" : ""}">📊 Dashboard</a>
+          ${(isFull || p.createBill) ? `<a href="billing.html" class="top-nav-tab ${activePage === "billing" ? "active-tab" : ""}">🧾 Billing</a>` : ""}
+          ${(isFull || p.stock) ? `<a href="inventory.html" class="top-nav-tab ${activePage === "inventory" ? "active-tab" : ""}">📦 Stock Hub <span class="top-tab-badge">${stock.length}</span></a>` : ""}
+          ${(isFull || p.analytics) ? `<a href="reports.html" class="top-nav-tab ${activePage === "reports" ? "active-tab" : ""}">📈 Reports</a>` : ""}
+          ${(isFull || p.repairs) ? `<a href="workshop.html" class="top-nav-tab ${activePage === "workshop" ? "active-tab" : ""}">🔧 Workshop</a>` : ""}
+          ${(isFull || p.hr) ? `<a href="hr-staff.html" class="top-nav-tab ${activePage === "hr" ? "active-tab" : ""}">👷 HR</a>` : ""}
+        </div>
 
-          <button type="button" class="cmd-trigger-btn" onclick="openCommandPalette()">
-            <span>🔍 Quick Search (Bill / Serial / Rate)</span>
+        <div class="topbar-actions-group">
+          <button type="button" class="cmd-trigger-glass" onclick="openCommandPalette()">
+            <span>🔍 Search</span>
             <span class="cmd-kbd">Ctrl+K</span>
           </button>
-        </div>
-
-        <div style="display:flex; gap:6px; align-items:center;">
-          <a href="billing.html" class="btn btn-primary btn-sm">⚡ New Bill</a>
           <button id="themeToggleBtn" type="button" class="btn btn-accent btn-sm" onclick="toggleTheme()">🌙 Dark</button>
         </div>
       </div>
@@ -395,7 +396,7 @@ function initErpChrome(activePage) {
       <a href="dashboard.html" class="dock-btn"><span>📊</span><span>Home</span></a>
       <a href="billing.html" class="dock-btn"><span>🧾</span><span>Bill</span></a>
       <a href="inventory.html" class="dock-btn"><span>📦</span><span>Stock</span></a>
-      <a href="workshop.html" class="dock-btn"><span>🔧</span><span>Repair</span></a>
+      <a href="reports.html" class="dock-btn"><span>📈</span><span>Report</span></a>
       <button type="button" class="dock-btn" onclick="document.getElementById('erpSidebar').classList.toggle('open')"><span>☰</span><span>More</span></button>
     </div>
 
@@ -446,7 +447,7 @@ function runCommandSearch() {
 
   const matchedStock = stock.filter(s => !q || s.name.toLowerCase().includes(q) || (s.sku || "").toLowerCase().includes(q)).slice(0, 5);
   if (matchedStock.length) {
-    html += `<div style="font-weight:800; color:var(--primary); margin-bottom:4px;">📦 Stock &amp; Rate List:</div>`;
+    html += `<div style="font-weight:800; color:var(--primary); margin-bottom:4px;">📦 Stock &amp; Selling Rate List:</div>`;
     html += matchedStock.map(s => `<div style="padding:6px 8px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between;"><span><strong>${s.name}</strong> (${s.brand || ""})</span><span><strong>₹${s.rate}</strong> | Stock: ${s.qty}</span></div>`).join("");
   }
 
@@ -469,7 +470,12 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".inject-logo").forEach((el, idx) => { el.innerHTML = generateLogoSVG("logo_" + idx); });
+  document.querySelectorAll(".inject-logo").forEach((el, idx) => {
+    el.style.display = "inline-block";
+    if (!el.style.width) el.style.width = "100%";
+    if (!el.style.height) el.style.height = "100%";
+    el.innerHTML = generateLogoSVG("scw_logo_" + idx);
+  });
   applyGlobalLook(localStorage.getItem("scw_global_look") || "crimson");
   applyTheme(localStorage.getItem("scw_theme") || "light");
   applyLanguage(localStorage.getItem("scw_lang") || "hi");
