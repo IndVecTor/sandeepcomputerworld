@@ -15,7 +15,7 @@
 
     <!-- Main Content -->
     <div class="erp-main">
-      <!-- Modular Topbar Slot (Includes Dedicated Stock & Inventory Hub Special Bar + Ctrl+K Search) -->
+      <!-- Modular Floating Glass Topbar Slot -->
       <div id="erpTopbarSlot"></div>
 
       <!-- 1. COMMAND OVERVIEW & KPI CARDS -->
@@ -26,7 +26,7 @@
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <a href="billing.html" class="btn btn-accent btn-sm">+ नया A4 बिल / Quotation</a>
-          <a href="inventory.html" class="btn btn-sm" style="background:#fff; color:#0f172a;">📦 Stock Inventory Hub</a>
+          <a href="reports.html" class="btn btn-sm" style="background:#fff; color:#0f172a;">📈 Summary Reports Hub</a>
           <button type="button" class="btn btn-excel btn-sm" onclick="exportBillsExcel()">📥 Export Bills Excel</button>
         </div>
       </div>
@@ -57,13 +57,16 @@
       <!-- 2. BI ANALYTICS + EXPENSE & NET PROFIT STUDIO -->
       <div class="grid-2">
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:0.75rem;">
             <h3 style="margin:0;">💰 Sales vs Expenses &amp; Salary = Net Profit</h3>
-            <select id="anaRangeFilter" class="form-control" style="width:auto; padding:4px 8px; font-size:0.8rem;" onchange="renderDashboardAnalytics()">
-              <option value="ALL">All Time</option>
-              <option value="MONTH">This Month</option>
-              <option value="7DAYS">Last 7 Days</option>
-            </select>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <select id="anaRangeFilter" class="form-control" style="width:auto; padding:4px 8px; font-size:0.8rem;">
+                <option value="ALL">All Time</option>
+                <option value="MONTH">This Month</option>
+                <option value="7DAYS">Last 7 Days</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" onclick="renderDashboardAnalytics()">✅ Submit</button>
+            </div>
           </div>
           <div id="anaProfitBarChart"></div>
         </div>
@@ -91,7 +94,7 @@
               <option value="Other">Other</option>
             </select>
             <input type="number" id="expAmount" class="form-control" placeholder="₹ राशि" min="1" required />
-            <button type="submit" class="btn btn-danger btn-sm">+ जोड़ें</button>
+            <button type="submit" class="btn btn-danger btn-sm">✅ Submit</button>
           </form>
           <div class="table-responsive" style="max-height: 175px; overflow-y: auto;">
             <table class="data-table"><thead><tr><th>Date</th><th>विवरण</th><th>Category</th><th>₹</th><th></th></tr></thead><tbody id="expensesListBody"></tbody></table>
@@ -111,14 +114,17 @@
         </div>
 
         <div class="grid-4" style="margin-bottom: 0.9rem;">
-          <input type="text" id="billSearchInput" class="form-control" placeholder="🔍 नाम, Bill No या मोबाइल..." oninput="renderAllBillsTable()" />
-          <select id="filterStatusSelect" class="form-control" onchange="renderAllBillsTable()">
+          <input type="text" id="billSearchInput" class="form-control" placeholder="🔍 नाम, Bill No या मोबाइल..." />
+          <select id="filterStatusSelect" class="form-control">
             <option value="ALL">सभी बिल (Paid + Due)</option>
             <option value="PAID">केवल Paid</option>
             <option value="DUE">केवल Due (बकाया)</option>
           </select>
-          <input type="date" id="filterFromDate" class="form-control" onchange="renderAllBillsTable()" />
-          <input type="date" id="filterToDate" class="form-control" onchange="renderAllBillsTable()" />
+          <div style="display:flex; gap:6px;">
+            <input type="date" id="filterFromDate" class="form-control" />
+            <input type="date" id="filterToDate" class="form-control" />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="renderAllBillsTable()">✅ Submit Filter</button>
         </div>
 
         <div class="table-responsive">
@@ -147,7 +153,7 @@
         <div class="module-banner" style="margin-top: 1.5rem;">
           <div>
             <h2>🛡️ Super Admin Master Control Center</h2>
-            <p style="font-size: 0.86rem; opacity: 0.9;">5 Global Themes, Live Offer Banner, Invoice Branding, Custom Permissions, Reviews &amp; Backup</p>
+            <p style="font-size: 0.86rem; opacity: 0.9;">5 Global Themes, Live Offer Banner, Invoice Branding, Custom Permissions &amp; Backup</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-excel btn-sm" onclick="exportFullSystemBackup()">💾 Download JSON Backup</button>
@@ -188,7 +194,7 @@
                 <div class="form-group"><label>Facebook URL</label><input type="url" id="adminFbUrl" class="form-control" /></div>
                 <div class="form-group"><label>Instagram URL</label><input type="url" id="adminIgUrl" class="form-control" /></div>
               </div>
-              <button type="submit" class="btn btn-whatsapp btn-sm" style="width:100%;">💾 Save Banner &amp; Links</button>
+              <button type="submit" class="btn btn-whatsapp btn-sm" style="width:100%;">✅ Final Submit</button>
             </form>
           </div>
 
@@ -206,7 +212,7 @@
                 <div class="form-group"><label>Default GSTIN</label><input type="text" id="adminDefaultGstin" class="form-control" /></div>
               </div>
               <div class="form-group"><label>नियम व शर्तें</label><textarea id="brandTerms" class="form-control" rows="2"></textarea></div>
-              <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">💾 Update A4 Invoice Format</button>
+              <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">✅ Final Submit</button>
             </form>
           </div>
         </div>
@@ -232,11 +238,11 @@
                 <label class="tick-option"><input type="checkbox" id="permCreateBill" checked /> Billing</label>
                 <label class="tick-option"><input type="checkbox" id="permAllBills" checked /> All Bills</label>
                 <label class="tick-option"><input type="checkbox" id="permStock" checked /> Stock Hub</label>
+                <label class="tick-option"><input type="checkbox" id="permAnalytics" checked /> Reports</label>
                 <label class="tick-option"><input type="checkbox" id="permRepairs" checked /> Workshop</label>
                 <label class="tick-option"><input type="checkbox" id="permHr" /> Employees HR</label>
-                <label class="tick-option"><input type="checkbox" id="permDue" /> Due Khata</label>
               </div>
-              <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">➕ Create User</button>
+              <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">✅ Final Submit</button>
             </form>
           </div>
 

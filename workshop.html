@@ -34,7 +34,7 @@
           <div class="form-group"><label>साथ मिला सामान (Accessories)</label><input type="text" id="repAcc" class="form-control" placeholder="Charger / Bag / Only Laptop" /></div>
           <div class="form-group" style="display:flex; gap:8px; align-items:end;">
             <div style="flex:1;"><label>अनुमानित खर्च (₹)*</label><input type="number" id="repCost" class="form-control" placeholder="500" required /></div>
-            <button type="submit" class="btn btn-primary">+ जॉब जोड़ें</button>
+            <button type="submit" class="btn btn-primary">✅ Submit</button>
           </div>
         </form>
 
@@ -69,10 +69,11 @@
       <!-- 2. SERIAL NUMBER / WARRANTY CHECKER -->
       <div id="warranty" class="card" style="border-top: 4px solid #0d9488;">
         <h3>🔍 Serial Number &amp; Customer Warranty Checker (वारंटी जांच)</h3>
-        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.85rem;">SSD, हार्ड डिस्क, लैपटॉप या CCTV DVR का Serial No., बिल नंबर या ग्राहक का मोबाइल डालकर तुरंत खरीद की तारीख व वारंटी जांचें:</p>
-        <div class="form-group" style="max-width:480px;">
-          <input type="text" id="warrantySearchInput" class="form-control" placeholder="Serial No., Bill No (SCW-1001) या मोबाइल नंबर लिखें..." oninput="runWarrantySearch()" />
-        </div>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.85rem;">SSD, हार्ड डिस्क, लैपटॉप या CCTV DVR का Serial No., बिल नंबर या ग्राहक का मोबाइल डालकर <strong>Submit</strong> दबाएं:</p>
+        <form onsubmit="event.preventDefault(); runWarrantySearch();" style="display:flex; gap:8px; max-width:560px; margin-bottom:1rem;">
+          <input type="text" id="warrantySearchInput" class="form-control" placeholder="Serial No., Bill No (SCW-1001) या मोबाइल नंबर लिखें..." />
+          <button type="submit" class="btn btn-primary">✅ Submit</button>
+        </form>
         <div class="table-responsive">
           <table class="data-table">
             <thead>
@@ -101,7 +102,7 @@
           <div class="form-group"><label>कुल खरीद बिल (Total ₹)*</label><input type="number" id="supTotalAmt" class="form-control" placeholder="8000" min="0" required /></div>
           <div class="form-group"><label>डीलर को दिया गया पैसा (Paid ₹)*</label><input type="number" id="supPaidAmt" class="form-control" placeholder="8000" min="0" required /></div>
           <div class="form-group"><label>नोट / मोबाइल</label><input type="text" id="supNote" class="form-control" placeholder="Cash / UPI / Mobile" /></div>
-          <div class="form-group" style="display:flex; align-items:end;"><button type="submit" class="btn btn-primary" style="width:100%;">+ Purchase &amp; Add Stock</button></div>
+          <div class="form-group" style="display:flex; align-items:end;"><button type="submit" class="btn btn-primary" style="width:100%;">✅ Final Submit</button></div>
         </form>
         <datalist id="supStockDatalist"></datalist>
 
