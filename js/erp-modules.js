@@ -1,13 +1,20 @@
-// ==================== 1. DASHBOARD OVERVIEW, BI ANALYTICS & SUPER ADMIN ====================
+// ==================== 1. DASHBOARD BI ANALYTICS & SUPER ADMIN MASTER COMMAND CENTER ====================
 function initDashboardPage() {
   const role = localStorage.getItem("scw_auth_role");
+  const flags = typeof getFeatureFlags === "function" ? getFeatureFlags() : {};
+
   if (role === "superadmin") {
     const saSection = document.getElementById("superadmin");
     if (saSection) saSection.style.display = "block";
     renderSuperAdminControls();
   }
+
+  const amcCard = document.getElementById("amcSectionCard");
+  if (amcCard && flags.modAmcAlerts === false) {
+    amcCard.style.display = "none";
+  }
+
   renderDashboardAnalytics();
-  renderAllBillsTable();
   renderAmcReminders();
 }
 
@@ -138,6 +145,305 @@ function renderDashboardAnalytics() {
   }
 }
 
+function renderAmcReminders() {
+  const tbody = document.getElementById("amcRemindersBody");
+  if (!tbody) return;
+  const nowMs = Date.now();
+  const list = getDB("scw_bills", []).map(b => {
+    const days = Math.floor((nowMs - new Date(b.date).getTime()) / (1000 * 60 * 60 * 24));
+    return { ...b, daysPassed: isNaN(days) ? 0 : days };
+  }).filter(b => b.daysPassed >= 170);
+
+  tbody.innerHTML = list.length ? list.map(b => `
+    <tr>
+      <td><strong>${b.billNo}</strong> (${b.date})</td>
+      <td><strong>${b.custName}</strong> (${b.custPhone || "-"})</td>
+      <td><small>${(b.items || []).map(i => i.desc).join(", ")}</small></td>
+      <td><span class="status-pill pill-warn">${b.daysPassed} Days Ago</span></td>
+      <td><button class="btn btn-whatsapp btn-sm" onclick="sendAmcWhatsApp('${b.billNo}')">📲 Service Follow-up</button></td>
+    </tr>
+  `).join("") : `<tr><td colspan="5" style="text-align:center;">अभी कोई 6-Month / 1-Year AMC रिमाइंडर पेंडिंग नहीं है।</td></tr>`;
+}
+
+function sendAmcWhatsApp(billNo) {
+  const b = getDB("scw_bills", []).find(x => x.billNo === billNo);
+  if (!b) return;
+  const phone = (b.custPhone || "").replace(/\D/g, "");
+  if (phone.length < 10) { alert("⚠️ मोबाइल नंबर उपलब्ध नहीं है!"); return; }
+  const waNumber = phone.length === 10 ? "91" + phone : phone;
+  const msg = `*SANDEEP COMPUTER WORLD* (जीयनपुर, आज़मगढ़)\n\nनमस्ते *${b.custName}* जी,\nआपके लैपटॉप / CCTV सिस्टम की नियमित सर्विस (AMC Checkup) का समय हो गया है। सर्विस बुक करने के लिए कॉल करें: *7388245758*\nधन्यवाद! - *प्रो. संदीप यादव*`;
+  window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
+// Super Admin Master Controls
+function renderSuperAdminControls() {
+  const f = getFeatureFlags();
+  if (document.getElementById("flagInvQr")) document.getElementById("flagInvQr").checked = !!f.enableInvQr;
+  if (document.getElementById("flagInvStamp")) document.getElementById("flagInvStamp").checked = !!f.enableInvStamp;
+  if (document.getElementById("flagModCustomers")) document.getElementById("flagModCustomers").checked = f.modCustomers !== false;
+  if (document.getElementById("flagModCctv")) document.getElementById("flagModCctv").checked = f.modCctvPlanner !== false;
+  if (document.getElementById("flagModReports")) document.getElementById("flagModReports").checked = f.modReports !== false;
+  if (document.getElementById("flagModWorkshop")) document.getElementById("flagModWorkshop").checked = f.modWorkshop !== false;
+  if (document.getElementById("flagModHr")) document.getElementById("flagModHr").checked = f.modHr !== false;
+  if (document.getElementById("flagModAmc")) document.getElementById("flagModAmc").checked = f.modAmcAlerts !== false;
+  if (document.getElementById("flagModComm")) document.getElementById("flagModComm").checked = f.modCommissions !== false;
+  if (document.getElementById("flagUpiIdInput")) document.getElementById("flagUpiIdInput").value = f.invUpiId || "7388245758@upi";
+
+  const s = JSON.parse(localStorage.getItem("scw_social_links") || "{}");
+  if (document.getElementById("adminOfferActive")) document.getElementById("adminOfferActive").checked = !!s.offerActive;
+  if (document.getElementById("adminOfferText")) document.getElementById("adminOfferText").value = s.offerText || "";
+  if (document.getElementById("adminGmapsUrl")) document.getElementById("adminGmapsUrl").value = s.gmapsUrl || "";
+  if (document.getElementById("adminGreviewUrl")) document.getElementById("adminGreviewUrl").value = s.greviewUrl || "";
+  if (document.getElementById("adminFbUrl")) document.getElementById("adminFbUrl").value = s.facebook || "";
+  if (document.getElementById("adminIgUrl")) document.getElementById("adminIgUrl").value = s.instagram || "";
+
+  const br = JSON.parse(localStorage.getItem("scw_invoice_branding") || "{}");
+  if (document.getElementById("brandShopName")) document.getElementById("brandShopName").value = br.shopName || "SANDEEP COMPUTER WORLD";
+  if (document.getElementById("brandStartBillNo")) document.getElementById("brandStartBillNo").value = br.startBillNo || 1001;
+  if (document.getElementById("brandTagline")) document.getElementById("brandTagline").value = br.tagline || "";
+  if (document.getElementById("brandAddressLine")) document.getElementById("brandAddressLine").value = br.addressLine || "";
+  if (document.getElementById("adminDefaultGstin")) document.getElementById("adminDefaultGstin").value = br.defaultGstin || "";
+  if (document.getElementById("brandTerms")) document.getElementById("brandTerms").value = br.terms || "";
+
+  renderSuperAdminUsersTable();
+}
+
+function saveMasterFeatureFlags(e) {
+  e.preventDefault();
+  const updated = {
+    enableInvQr: document.getElementById("flagInvQr").checked,
+    enableInvStamp: document.getElementById("flagInvStamp").checked,
+    modCustomers: document.getElementById("flagModCustomers").checked,
+    modCctvPlanner: document.getElementById("flagModCctv").checked,
+    modReports: document.getElementById("flagModReports").checked,
+    modWorkshop: document.getElementById("flagModWorkshop").checked,
+    modHr: document.getElementById("flagModHr").checked,
+    modAmcAlerts: document.getElementById("flagModAmc").checked,
+    modCommissions: document.getElementById("flagModComm").checked,
+    invUpiId: document.getElementById("flagUpiIdInput").value.trim() || "7388245758@upi"
+  };
+  localStorage.setItem("scw_feature_flags", JSON.stringify(updated));
+  alert("✅ Final Submit सफल! सभी मास्टर फीचर कंट्रोल अपडेट हो गए हैं।");
+  location.reload();
+}
+
+function saveSocialLinks(e) {
+  e.preventDefault();
+  localStorage.setItem("scw_social_links", JSON.stringify({
+    offerActive: document.getElementById("adminOfferActive").checked,
+    offerText: document.getElementById("adminOfferText").value.trim(),
+    gmapsUrl: document.getElementById("adminGmapsUrl").value.trim(),
+    greviewUrl: document.getElementById("adminGreviewUrl").value.trim(),
+    facebook: document.getElementById("adminFbUrl").value.trim(),
+    instagram: document.getElementById("adminIgUrl").value.trim()
+  }));
+  alert("✅ Final Submit सफल! Offer Banner व Links अपडेट हो गए।");
+}
+
+function saveInvoiceBranding(e) {
+  e.preventDefault();
+  localStorage.setItem("scw_invoice_branding", JSON.stringify({
+    shopName: document.getElementById("brandShopName").value.trim(),
+    startBillNo: parseInt(document.getElementById("brandStartBillNo").value, 10) || 1001,
+    tagline: document.getElementById("brandTagline").value.trim(),
+    addressLine: document.getElementById("brandAddressLine").value.trim(),
+    defaultGstin: document.getElementById("adminDefaultGstin").value.trim(),
+    terms: document.getElementById("brandTerms").value.trim()
+  }));
+  alert("✅ Final Submit सफल! Invoice Branding अपडेट हो गई।");
+}
+
+function createNewUserAccount(e) {
+  e.preventDefault();
+  const displayName = document.getElementById("newDispName").value.trim();
+  const username = document.getElementById("newUsername").value.trim().toLowerCase();
+  const password = document.getElementById("newPassword").value.trim();
+  const role = document.getElementById("newUserRole").value;
+  const perms = {
+    createBill: document.getElementById("permCreateBill").checked,
+    due: document.getElementById("permDue").checked,
+    allBills: document.getElementById("permDue").checked,
+    stock: document.getElementById("permStock").checked,
+    analytics: document.getElementById("permAnalytics").checked,
+    repairs: document.getElementById("permRepairs").checked,
+    hr: document.getElementById("permHr").checked
+  };
+  const users = getSystemUsers();
+  if (users.some(u => u.username === username)) { alert("⚠️ यह Username पहले से मौजूद है!"); return; }
+  users.push({ id: "usr_" + Date.now(), displayName, username, password, role, perms });
+  localStorage.setItem("scw_system_users", JSON.stringify(users));
+  e.target.reset();
+  renderSuperAdminUsersTable();
+  alert("✅ Final Submit सफल! नया यूज़र अकाउंट बन गया है।");
+}
+
+function deleteSystemUser(id) {
+  const users = getSystemUsers();
+  if (users.length <= 1) return;
+  localStorage.setItem("scw_system_users", JSON.stringify(users.filter(u => u.id !== id)));
+  renderSuperAdminUsersTable();
+}
+
+function renderSuperAdminUsersTable() {
+  const tbody = document.getElementById("superAdminUsersBody");
+  if (!tbody) return;
+  tbody.innerHTML = getSystemUsers().map(u => `
+    <tr>
+      <td><strong>${u.displayName}</strong></td>
+      <td><code>${u.username}</code></td>
+      <td><code>${u.password}</code></td>
+      <td>${u.role}</td>
+      <td><button class="btn btn-danger btn-sm" onclick="deleteSystemUser('${u.id}')">✕</button></td>
+    </tr>
+  `).join("");
+}
+
+function cleanupDatabase(type) {
+  if (!confirm("⚠️ क्या आप वाकई यह डेटा हटाना चाहते हैं?")) return;
+  if (type === "bills") { localStorage.removeItem("scw_bills"); renderDashboardAnalytics(); }
+  if (type === "expenses") { localStorage.removeItem("scw_expenses"); renderDashboardAnalytics(); }
+  if (type === "logs") { localStorage.removeItem("scw_failed_logins"); alert("✅ Security Logs साफ़ कर दिए गए।"); }
+}
+
+function exportFullSystemBackup() {
+  const backup = {
+    exportedAt: new Date().toISOString(),
+    flags: getFeatureFlags(),
+    users: getSystemUsers(),
+    bills: getDB("scw_bills", []),
+    expenses: getDB("scw_expenses", []),
+    stock: getDB("scw_stock", []),
+    repairs: getDB("scw_repairs", []),
+    suppliers: getDB("scw_suppliers", []),
+    employees: getDB("scw_employees", []),
+    attendance: getDB("scw_attendance", {}),
+    advances: getDB("scw_advances", [])
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `SCW_Master_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+}
+
+function restoreSystemBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const d = JSON.parse(e.target.result);
+      if (d.flags) localStorage.setItem("scw_feature_flags", JSON.stringify(d.flags));
+      if (d.users) localStorage.setItem("scw_system_users", JSON.stringify(d.users));
+      if (d.bills) setDB("scw_bills", d.bills);
+      if (d.expenses) setDB("scw_expenses", d.expenses);
+      if (d.stock) setDB("scw_stock", d.stock);
+      if (d.repairs) setDB("scw_repairs", d.repairs);
+      if (d.suppliers) setDB("scw_suppliers", d.suppliers);
+      if (d.employees) setDB("scw_employees", d.employees);
+      if (d.attendance) setDB("scw_attendance", d.attendance);
+      if (d.advances) setDB("scw_advances", d.advances);
+      alert("✅ बैकअप रिकवर हो गया है!");
+      location.reload();
+    } catch (err) { alert("❌ गलत बैकअप फाइल!"); }
+  };
+  reader.readAsText(file);
+}
+
+// ==================== 2. CUSTOMER CRM & UDHAAR KHATA PAGE (customers.html) ====================
+function initCustomerCrmPage() {
+  renderCustomerCrmPage();
+  renderAllBillsTable();
+}
+
+function renderCustomerCrmPage() {
+  const bills = getDB("scw_bills", []);
+  const q = (document.getElementById("crmSearchInput")?.value || "").trim().toLowerCase();
+
+  const dueSel = document.getElementById("crmDueBillSelect");
+  const dueBills = bills.filter(b => Number(b.dueAmount || 0) > 0);
+  if (dueSel) {
+    dueSel.innerHTML = dueBills.length
+      ? dueBills.map(b => `<option value="${b.billNo}">${b.billNo} — ${b.custName} (Due: ₹${Number(b.dueAmount).toFixed(2)})</option>`).join("")
+      : `<option value="">कोई बकाया बिल नहीं है</option>`;
+  }
+
+  const custMap = {};
+  let totalBilled = 0, totalPaid = 0, totalDue = 0;
+
+  bills.forEach(b => {
+    const key = (b.custPhone || b.custName || "Unknown").trim();
+    if (!custMap[key]) {
+      custMap[key] = { name: b.custName, phone: b.custPhone || "-", address: b.custAddress || "-", count: 0, billed: 0, paid: 0, due: 0 };
+    }
+    custMap[key].count += 1;
+    custMap[key].billed += Number(b.grandTotal || 0);
+    custMap[key].paid += Number(b.paidAmount || 0);
+    custMap[key].due += Number(b.dueAmount || 0);
+
+    totalBilled += Number(b.grandTotal || 0);
+    totalPaid += Number(b.paidAmount || 0);
+    totalDue += Number(b.dueAmount || 0);
+  });
+
+  const custList = Object.values(custMap).filter(c => !q || c.name.toLowerCase().includes(q) || c.phone.includes(q));
+
+  if (document.getElementById("crmTotalCust")) document.getElementById("crmTotalCust").innerText = Object.keys(custMap).length;
+  if (document.getElementById("crmTotalBilled")) document.getElementById("crmTotalBilled").innerText = "₹" + totalBilled.toFixed(0);
+  if (document.getElementById("crmTotalPaid")) document.getElementById("crmTotalPaid").innerText = "₹" + totalPaid.toFixed(0);
+  if (document.getElementById("crmTotalDue")) document.getElementById("crmTotalDue").innerText = "₹" + totalDue.toFixed(0);
+
+  const tbody = document.getElementById("crmCustomersBody");
+  if (!tbody) return;
+  tbody.innerHTML = custList.length ? custList.map(c => `
+    <tr>
+      <td><strong>${c.name}</strong><br><small>📞 ${c.phone}</small></td>
+      <td>${c.address}</td>
+      <td>${c.count} Bills</td>
+      <td><strong>₹${c.billed.toFixed(2)}</strong></td>
+      <td style="color:#16a34a; font-weight:700;">₹${c.paid.toFixed(2)}</td>
+      <td>${c.due > 0 ? `<span class="status-pill pill-due">Due: ₹${c.due.toFixed(2)}</span>` : `<span class="status-pill pill-paid">Clear</span>`}</td>
+      <td>
+        ${c.due > 0 ? `<button class="btn btn-whatsapp btn-sm" onclick="sendCustomerKhataWhatsApp('${c.name}', '${c.phone}', ${c.billed}, ${c.paid}, ${c.due})">📲 Khata Statement</button>` : "-"}
+      </td>
+    </tr>
+  `).join("") : `<tr><td colspan="7" style="text-align:center;">कोई ग्राहक रिकॉर्ड नहीं मिला।</td></tr>`;
+}
+
+function submitCustomerUdhaarPayment(e) {
+  e.preventDefault();
+  const billNo = document.getElementById("crmDueBillSelect").value;
+  const recvAmt = parseFloat(document.getElementById("crmPayAmount").value) || 0;
+  const mode = document.getElementById("crmPayMode").value;
+  if (!billNo || recvAmt <= 0) return;
+
+  const bills = getDB("scw_bills", []);
+  const idx = bills.findIndex(b => b.billNo === billNo);
+  if (idx < 0) return;
+
+  const currentDue = Number(bills[idx].dueAmount || 0);
+  const actualApplied = Math.min(currentDue, recvAmt);
+  bills[idx].paidAmount = Number(bills[idx].paidAmount || 0) + actualApplied;
+  bills[idx].dueAmount = Math.max(0, currentDue - actualApplied);
+  bills[idx].payStatus = bills[idx].dueAmount === 0 ? "Paid (पूरा जमा)" : "Partial (आधा जमा)";
+  if (mode === "Cash") bills[idx].cashCollected = Number(bills[idx].cashCollected || 0) + actualApplied;
+  else bills[idx].upiCollected = Number(bills[idx].upiCollected || 0) + actualApplied;
+
+  setDB("scw_bills", bills);
+  e.target.reset();
+  renderCustomerCrmPage();
+  renderAllBillsTable();
+  alert(`✅ Final Submit सफल! बिल ${billNo} में ₹${actualApplied.toFixed(2)} (${mode}) जमा दर्ज हो गया है।`);
+}
+
+function sendCustomerKhataWhatsApp(name, phone, billed, paid, due) {
+  const clean = (phone || "").replace(/\D/g, "");
+  if (clean.length < 10) { alert("⚠️ ग्राहक का 10 अंकों का सही मोबाइल नंबर उपलब्ध नहीं है!"); return; }
+  const waNum = clean.length === 10 ? "91" + clean : clean;
+  const msg = `*SANDEEP COMPUTER WORLD* (खाता विवरण)\n📍 जीयनपुर, आज़मगढ़ | 📞 7388245758\n\nनमस्ते *${name}* जी,\nआपके खाते का विवरण नीचे है:\n🧾 *कुल खरीदारी:* ₹${billed.toFixed(2)}\n✅ *कुल जमा राशि:* ₹${paid.toFixed(2)}\n⚠️ *शेष बकाया (Balance Due):* ₹${due.toFixed(2)}\n\nधन्यवाद! - *प्रो. संदीप यादव*`;
+  window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank");
+}
+
 function setBillPreset(preset) {
   const f = document.getElementById("filterFromDate");
   const t = document.getElementById("filterToDate");
@@ -201,39 +507,9 @@ function markBillAsPaid(billNo) {
     bills[idx].dueAmount = 0;
     bills[idx].payStatus = "Paid (पूरा जमा)";
     setDB("scw_bills", bills);
+    renderCustomerCrmPage();
     renderAllBillsTable();
-    renderDashboardAnalytics();
   }
-}
-
-function renderAmcReminders() {
-  const tbody = document.getElementById("amcRemindersBody");
-  if (!tbody) return;
-  const nowMs = Date.now();
-  const list = getDB("scw_bills", []).map(b => {
-    const days = Math.floor((nowMs - new Date(b.date).getTime()) / (1000 * 60 * 60 * 24));
-    return { ...b, daysPassed: isNaN(days) ? 0 : days };
-  }).filter(b => b.daysPassed >= 170);
-
-  tbody.innerHTML = list.length ? list.map(b => `
-    <tr>
-      <td><strong>${b.billNo}</strong> (${b.date})</td>
-      <td><strong>${b.custName}</strong> (${b.custPhone || "-"})</td>
-      <td><small>${(b.items || []).map(i => i.desc).join(", ")}</small></td>
-      <td><span class="status-pill pill-warn">${b.daysPassed} Days Ago</span></td>
-      <td><button class="btn btn-whatsapp btn-sm" onclick="sendAmcWhatsApp('${b.billNo}')">📲 Service Follow-up</button></td>
-    </tr>
-  `).join("") : `<tr><td colspan="5" style="text-align:center;">अभी कोई 6-Month / 1-Year AMC रिमाइंडर पेंडिंग नहीं है।</td></tr>`;
-}
-
-function sendAmcWhatsApp(billNo) {
-  const b = getDB("scw_bills", []).find(x => x.billNo === billNo);
-  if (!b) return;
-  const phone = (b.custPhone || "").replace(/\D/g, "");
-  if (phone.length < 10) { alert("⚠️ मोबाइल नंबर उपलब्ध नहीं है!"); return; }
-  const waNumber = phone.length === 10 ? "91" + phone : phone;
-  const msg = `*SANDEEP COMPUTER WORLD* (जीयनपुर, आज़मगढ़)\n\nनमस्ते *${b.custName}* जी,\nआपके लैपटॉप / CCTV सिस्टम की नियमित सर्विस (AMC Checkup) का समय हो गया है। सर्विस बुक करने के लिए कॉल करें: *7388245758*\nधन्यवाद! - *प्रो. संदीप यादव*`;
-  window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
 function exportBillsExcel() {
@@ -241,148 +517,78 @@ function exportBillsExcel() {
   exportTableToExcel("SCW_Bills", ["Bill No", "Date", "Customer", "Mobile", "Payment", "Referred By", "Total", "Paid", "Due"], bills.map(b => [b.billNo, b.date, b.custName, b.custPhone, b.payMode, b.referredBy || "", b.grandTotal, b.paidAmount, b.dueAmount]));
 }
 
-// Super Admin Functions
-function renderSuperAdminControls() {
-  const s = JSON.parse(localStorage.getItem("scw_social_links") || "{}");
-  if (document.getElementById("adminOfferActive")) document.getElementById("adminOfferActive").checked = !!s.offerActive;
-  if (document.getElementById("adminOfferText")) document.getElementById("adminOfferText").value = s.offerText || "";
-  if (document.getElementById("adminGmapsUrl")) document.getElementById("adminGmapsUrl").value = s.gmapsUrl || "";
-  if (document.getElementById("adminGreviewUrl")) document.getElementById("adminGreviewUrl").value = s.greviewUrl || "";
-  if (document.getElementById("adminFbUrl")) document.getElementById("adminFbUrl").value = s.facebook || "";
-  if (document.getElementById("adminIgUrl")) document.getElementById("adminIgUrl").value = s.instagram || "";
+// ==================== 3. CCTV SITE SURVEY & PACKAGE ESTIMATOR (cctv-planner.html) ====================
+let LAST_CCTV_ESTIMATE = null;
 
-  const br = JSON.parse(localStorage.getItem("scw_invoice_branding") || "{}");
-  if (document.getElementById("brandShopName")) document.getElementById("brandShopName").value = br.shopName || "SANDEEP COMPUTER WORLD";
-  if (document.getElementById("brandStartBillNo")) document.getElementById("brandStartBillNo").value = br.startBillNo || 1001;
-  if (document.getElementById("brandTagline")) document.getElementById("brandTagline").value = br.tagline || "";
-  if (document.getElementById("brandAddressLine")) document.getElementById("brandAddressLine").value = br.addressLine || "";
-  if (document.getElementById("adminDefaultGstin")) document.getElementById("adminDefaultGstin").value = br.defaultGstin || "";
-  if (document.getElementById("brandTerms")) document.getElementById("brandTerms").value = br.terms || "";
+function calculateCctvPackage(e) {
+  if (e) e.preventDefault();
+  const custName = document.getElementById("cctvCustName")?.value.trim() || "Valued Customer";
+  const custPhone = document.getElementById("cctvCustPhone")?.value.trim() || "";
+  const custAddress = document.getElementById("cctvCustAddress")?.value.trim() || "Jiyanpur, Azamgarh";
+  const brand = document.getElementById("cctvBrand")?.value || "CP Plus";
+  const camCount = parseInt(document.getElementById("cctvCamCount")?.value, 10) || 4;
+  const camRate = parseFloat(document.getElementById("cctvCamRate")?.value) || 0;
+  const dvrRate = parseFloat(document.getElementById("cctvDvrRate")?.value) || 0;
+  const [hddRateStr, hddLabel] = (document.getElementById("cctvHddSelect")?.value || "3600|1TB Surveillance HDD").split("|");
+  const [wireRateStr, wireLabel] = (document.getElementById("cctvWireSelect")?.value || "1200|90 Meter 3+1 Copper Wire Roll").split("|");
+  const accRate = parseFloat(document.getElementById("cctvAccRate")?.value) || 0;
+  const installCharge = parseFloat(document.getElementById("cctvInstallCharge")?.value) || 0;
 
-  renderSuperAdminUsersTable();
+  const hddRate = parseFloat(hddRateStr) || 0;
+  const wireRate = parseFloat(wireRateStr) || 0;
+  const dvrCh = camCount <= 4 ? "4-Channel" : (camCount <= 8 ? "8-Channel" : "16-Channel");
+
+  const items = [
+    { desc: `${brand} 2.4MP HD / Color Night Vision Camera`, qty: camCount, rate: camRate, total: camCount * camRate, warranty: "2 Years" },
+    { desc: `${brand} ${dvrCh} Digital Video Recorder (DVR)`, qty: 1, rate: dvrRate, total: dvrRate, warranty: "2 Years" }
+  ];
+  if (hddRate > 0) items.push({ desc: hddLabel, qty: 1, rate: hddRate, total: hddRate, warranty: "2 Years" });
+  if (wireRate > 0) items.push({ desc: wireLabel, qty: 1, rate: wireRate, total: wireRate, warranty: "No Warranty" });
+  if (accRate > 0) items.push({ desc: `${camCount}-Ch SMPS Power Supply, BNC/DC Connectors & PVC Box`, qty: 1, rate: accRate, total: accRate, warranty: "1 Year" });
+  if (installCharge > 0) items.push({ desc: `Complete Camera Fitting, Wiring & Mobile Live View Setup`, qty: 1, rate: installCharge, total: installCharge, warranty: "Free Support" });
+
+  const grandTotal = items.reduce((s, it) => s + it.total, 0);
+
+  if (document.getElementById("estPrevCust")) document.getElementById("estPrevCust").innerText = custName;
+  if (document.getElementById("estPrevPhone")) document.getElementById("estPrevPhone").innerText = custPhone || "-";
+  if (document.getElementById("estPrevBrand")) document.getElementById("estPrevBrand").innerText = `${brand} (${camCount} Cameras)`;
+  if (document.getElementById("estPrevSite")) document.getElementById("estPrevSite").innerText = custAddress;
+  if (document.getElementById("cctvGrandEstimateTotal")) document.getElementById("cctvGrandEstimateTotal").innerText = "₹" + grandTotal.toFixed(2);
+
+  const tbody = document.getElementById("cctvEstimateItemsBody");
+  if (tbody) {
+    tbody.innerHTML = items.map((it, idx) => `
+      <tr>
+        <td>${idx + 1}</td>
+        <td><strong>${it.desc}</strong></td>
+        <td>${it.qty}</td>
+        <td>₹${it.rate.toFixed(0)}</td>
+        <td><strong>₹${it.total.toFixed(2)}</strong></td>
+      </tr>
+    `).join("");
+  }
+
+  LAST_CCTV_ESTIMATE = { custName, custPhone, custAddress, brand, camCount, items, grandTotal };
 }
 
-function saveSocialLinks(e) {
-  e.preventDefault();
-  localStorage.setItem("scw_social_links", JSON.stringify({
-    offerActive: document.getElementById("adminOfferActive").checked,
-    offerText: document.getElementById("adminOfferText").value.trim(),
-    gmapsUrl: document.getElementById("adminGmapsUrl").value.trim(),
-    greviewUrl: document.getElementById("adminGreviewUrl").value.trim(),
-    facebook: document.getElementById("adminFbUrl").value.trim(),
-    instagram: document.getElementById("adminIgUrl").value.trim()
-  }));
-  alert("✅ Final Submit सफल! Offer Banner व Links अपडेट हो गए।");
+function sendCctvEstimateWhatsApp() {
+  if (!LAST_CCTV_ESTIMATE) calculateCctvPackage();
+  const d = LAST_CCTV_ESTIMATE;
+  const phone = (d.custPhone || "").replace(/\D/g, "");
+  if (phone.length < 10) { alert("⚠️ कृपया ग्राहक का 10 अंकों का सही मोबाइल नंबर डालें!"); return; }
+  const waNum = phone.length === 10 ? "91" + phone : phone;
+  const lines = d.items.map((it, i) => `${i + 1}. ${it.desc} (${it.qty} x ₹${it.rate}) = ₹${it.total}`).join("\n");
+  const msg = `*SANDEEP COMPUTER WORLD* (CCTV Package Quotation)\n📍 जीयनपुर, आज़मगढ़ | 📞 7388245758\n--------------------------\n👤 *Customer:* ${d.custName}\n📹 *System:* ${d.brand} (${d.camCount} Camera Setup)\n--------------------------\n${lines}\n--------------------------\n💰 *Total Estimated Package:* ₹${d.grandTotal.toFixed(2)}\n--------------------------\nधन्यवाद! - *प्रो. संदीप यादव*`;
+  window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
-function saveInvoiceBranding(e) {
-  e.preventDefault();
-  localStorage.setItem("scw_invoice_branding", JSON.stringify({
-    shopName: document.getElementById("brandShopName").value.trim(),
-    startBillNo: parseInt(document.getElementById("brandStartBillNo").value, 10) || 1001,
-    tagline: document.getElementById("brandTagline").value.trim(),
-    addressLine: document.getElementById("brandAddressLine").value.trim(),
-    defaultGstin: document.getElementById("adminDefaultGstin").value.trim(),
-    terms: document.getElementById("brandTerms").value.trim()
-  }));
-  alert("✅ Final Submit सफल! Invoice Branding अपडेट हो गई।");
+function convertCctvEstimateToInvoice() {
+  if (!LAST_CCTV_ESTIMATE) calculateCctvPackage();
+  const payload = encodeURIComponent(JSON.stringify(LAST_CCTV_ESTIMATE));
+  window.location.href = `billing.html?cctvQuote=${payload}`;
 }
 
-function createNewUserAccount(e) {
-  e.preventDefault();
-  const displayName = document.getElementById("newDispName").value.trim();
-  const username = document.getElementById("newUsername").value.trim().toLowerCase();
-  const password = document.getElementById("newPassword").value.trim();
-  const role = document.getElementById("newUserRole").value;
-  const perms = {
-    createBill: document.getElementById("permCreateBill").checked,
-    allBills: document.getElementById("permAllBills").checked,
-    stock: document.getElementById("permStock").checked,
-    analytics: document.getElementById("permAnalytics").checked,
-    repairs: document.getElementById("permRepairs").checked,
-    hr: document.getElementById("permHr").checked
-  };
-  const users = getSystemUsers();
-  if (users.some(u => u.username === username)) { alert("⚠️ यह Username पहले से मौजूद है!"); return; }
-  users.push({ id: "usr_" + Date.now(), displayName, username, password, role, perms });
-  localStorage.setItem("scw_system_users", JSON.stringify(users));
-  e.target.reset();
-  renderSuperAdminUsersTable();
-  alert("✅ Final Submit सफल! नया यूज़र अकाउंट बन गया है।");
-}
-
-function deleteSystemUser(id) {
-  const users = getSystemUsers();
-  if (users.length <= 1) return;
-  localStorage.setItem("scw_system_users", JSON.stringify(users.filter(u => u.id !== id)));
-  renderSuperAdminUsersTable();
-}
-
-function renderSuperAdminUsersTable() {
-  const tbody = document.getElementById("superAdminUsersBody");
-  if (!tbody) return;
-  tbody.innerHTML = getSystemUsers().map(u => `
-    <tr>
-      <td><strong>${u.displayName}</strong></td>
-      <td><code>${u.username}</code></td>
-      <td><code>${u.password}</code></td>
-      <td>${u.role}</td>
-      <td><button class="btn btn-danger btn-sm" onclick="deleteSystemUser('${u.id}')">✕</button></td>
-    </tr>
-  `).join("");
-}
-
-function cleanupDatabase(type) {
-  if (!confirm("⚠️ क्या आप वाकई यह डेटा हटाना चाहते हैं?")) return;
-  if (type === "bills") { localStorage.removeItem("scw_bills"); renderAllBillsTable(); renderDashboardAnalytics(); }
-  if (type === "expenses") { localStorage.removeItem("scw_expenses"); renderDashboardAnalytics(); }
-  if (type === "logs") { localStorage.removeItem("scw_failed_logins"); alert("✅ Security Logs साफ़ कर दिए गए।"); }
-}
-
-function exportFullSystemBackup() {
-  const backup = {
-    exportedAt: new Date().toISOString(),
-    users: getSystemUsers(),
-    bills: getDB("scw_bills", []),
-    expenses: getDB("scw_expenses", []),
-    stock: getDB("scw_stock", []),
-    repairs: getDB("scw_repairs", []),
-    suppliers: getDB("scw_suppliers", []),
-    employees: getDB("scw_employees", []),
-    attendance: getDB("scw_attendance", {}),
-    advances: getDB("scw_advances", [])
-  };
-  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `SCW_Master_Backup_${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
-}
-
-function restoreSystemBackup(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    try {
-      const d = JSON.parse(e.target.result);
-      if (d.users) localStorage.setItem("scw_system_users", JSON.stringify(d.users));
-      if (d.bills) setDB("scw_bills", d.bills);
-      if (d.expenses) setDB("scw_expenses", d.expenses);
-      if (d.stock) setDB("scw_stock", d.stock);
-      if (d.repairs) setDB("scw_repairs", d.repairs);
-      if (d.suppliers) setDB("scw_suppliers", d.suppliers);
-      if (d.employees) setDB("scw_employees", d.employees);
-      if (d.attendance) setDB("scw_attendance", d.attendance);
-      if (d.advances) setDB("scw_advances", d.advances);
-      alert("✅ बैकअप रिकवर हो गया है!");
-      location.reload();
-    } catch (err) { alert("❌ गलत बैकअप फाइल!"); }
-  };
-  reader.readAsText(file);
-}
-
-// ==================== 2. DEDICATED INVENTORY HUB (Single-Row Buy & Sell + Live Margin) ====================
+// ==================== 4. DEDICATED INVENTORY HUB (inventory.html) ====================
 function initInventoryPage() {
   updateLiveMarginBadge();
   renderFullInventoryTable();
@@ -518,7 +724,7 @@ function exportFullStockExcel() {
   exportTableToExcel("Full_Stock_Inventory", ["SKU", "Name", "Brand", "Category", "HSN", "Buy Rate", "Sell Rate", "Qty", "Rack", "Warranty"], stock.map(s => [s.sku, s.name, s.brand, s.cat, s.hsn, s.buyRate, s.rate, s.qty, s.rack, s.warranty]));
 }
 
-// ==================== 3. DEDICATED SUMMARY REPORT HUB (reports.html) ====================
+// ==================== 5. DEDICATED SUMMARY REPORT HUB (reports.html) ====================
 let LAST_REPORT_EXPORT_DATA = null;
 
 function initSummaryReportsPage() {
@@ -535,34 +741,25 @@ function applyReportPresetDates() {
   const now = new Date();
   const todayStr = now.toISOString().slice(0, 10);
 
-  if (preset === "ALL") {
-    fromEl.value = "";
-    toEl.value = "";
-  } else if (preset === "TODAY") {
-    fromEl.value = todayStr;
-    toEl.value = todayStr;
-  } else if (preset === "YESTERDAY") {
+  if (preset === "ALL") { fromEl.value = ""; toEl.value = ""; }
+  else if (preset === "TODAY") { fromEl.value = todayStr; toEl.value = todayStr; }
+  else if (preset === "YESTERDAY") {
     const y = new Date(now); y.setDate(y.getDate() - 1);
     const ys = y.toISOString().slice(0, 10);
-    fromEl.value = ys;
-    toEl.value = ys;
+    fromEl.value = ys; toEl.value = ys;
   } else if (preset === "7DAYS") {
     const d7 = new Date(now); d7.setDate(d7.getDate() - 7);
-    fromEl.value = d7.toISOString().slice(0, 10);
-    toEl.value = todayStr;
+    fromEl.value = d7.toISOString().slice(0, 10); toEl.value = todayStr;
   } else if (preset === "THIS_MONTH") {
-    fromEl.value = todayStr.slice(0, 7) + "-01";
-    toEl.value = todayStr;
+    fromEl.value = todayStr.slice(0, 7) + "-01"; toEl.value = todayStr;
   } else if (preset === "LAST_MONTH") {
     const firstThis = new Date(now.getFullYear(), now.getMonth(), 1);
     const lastPrev = new Date(firstThis - 1);
     const firstPrev = new Date(lastPrev.getFullYear(), lastPrev.getMonth(), 1);
-    fromEl.value = firstPrev.toISOString().slice(0, 10);
-    toEl.value = lastPrev.toISOString().slice(0, 10);
+    fromEl.value = firstPrev.toISOString().slice(0, 10); toEl.value = lastPrev.toISOString().slice(0, 10);
   } else if (preset.startsWith("YR_")) {
     const yr = preset.split("_")[1];
-    fromEl.value = `${yr}-01-01`;
-    toEl.value = `${yr}-12-31`;
+    fromEl.value = `${yr}-01-01`; toEl.value = `${yr}-12-31`;
   }
 }
 
@@ -594,12 +791,10 @@ function generateSummaryReportData() {
   const repairs = allRepairs.filter(r => inRange(r.date));
   const suppliers = allSuppliers.filter(s => inRange(s.date));
 
-  // Header Labels
   const rangeLabel = (fromD || toD) ? `${fromD || "Beginning"} से ${toD || "Today"} तक` : "All Time (संपूर्ण रिकॉर्ड)";
   if (document.getElementById("repActiveRangeLabel")) document.getElementById("repActiveRangeLabel").innerText = rangeLabel;
   if (document.getElementById("repGeneratedTimestamp")) document.getElementById("repGeneratedTimestamp").innerText = new Date().toLocaleString("hi-IN");
 
-  // 1. Sales, Secret Purchase Cost (COGS), Gross Margin & Net Profit
   const totalSales = bills.reduce((s, b) => s + Number(b.grandTotal || 0), 0);
   let totalBuyCost = 0;
   const itemStatsMap = {};
@@ -609,7 +804,6 @@ function generateSummaryReportData() {
       const name = (it.desc || "Unknown Item").trim();
       const qty = Number(it.qty || 0);
       const rev = Number(it.amount || 0);
-      // Fallback to current stock buyRate if older bill did not store unitBuyCost
       let cost = Number(it.totalItemCost || 0);
       if (!cost && qty > 0) {
         const stItem = stock.find(s => s.name.toLowerCase() === name.toLowerCase());
@@ -641,20 +835,13 @@ function generateSummaryReportData() {
   }
   if (document.getElementById("repKpiExpDeducted")) document.getElementById("repKpiExpDeducted").innerText = `Expenses & Salary: ₹${totalExpAndSalary.toFixed(2)}`;
 
-  // 2. Payment Mode Breakdown
   let cashSum = 0, upiSum = 0, bankSum = 0, dueSum = 0;
   bills.forEach(b => {
     dueSum += Number(b.dueAmount || 0);
-    if (b.payMode === "Split (Cash + UPI)") {
-      cashSum += Number(b.cashCollected || 0);
-      upiSum += Number(b.upiCollected || 0);
-    } else if (b.payMode === "Cash") {
-      cashSum += Number(b.paidAmount || 0);
-    } else if (b.payMode === "UPI") {
-      upiSum += Number(b.paidAmount || 0);
-    } else {
-      bankSum += Number(b.paidAmount || 0);
-    }
+    if (b.payMode === "Split (Cash + UPI)") { cashSum += Number(b.cashCollected || 0); upiSum += Number(b.upiCollected || 0); }
+    else if (b.payMode === "Cash") cashSum += Number(b.paidAmount || 0);
+    else if (b.payMode === "UPI") upiSum += Number(b.paidAmount || 0);
+    else bankSum += Number(b.paidAmount || 0);
   });
 
   const payBody = document.getElementById("repPaymentBreakdownBody");
@@ -671,7 +858,6 @@ function generateSummaryReportData() {
     }).join("");
   }
 
-  // 3. Udhaar Aging Report
   const udhaarBody = document.getElementById("repUdhaarAgingBody");
   if (udhaarBody) {
     const nowMs = Date.now();
@@ -682,26 +868,15 @@ function generateSummaryReportData() {
     }).join("") : `<tr><td colspan="4" style="text-align:center;">इस अवधि में कोई बकाया उधार नहीं है।</td></tr>`;
   }
 
-  // 4. Item-Wise Sales, Purchase Cost & Profit Ranking
   const itemBody = document.getElementById("repItemProfitBody");
   const sortedItems = Object.values(itemStatsMap).sort((a, b) => (b.sales - b.cost) - (a.sales - a.cost));
   if (itemBody) {
     itemBody.innerHTML = sortedItems.length ? sortedItems.map((it, idx) => {
       const prof = it.sales - it.cost;
-      return `
-        <tr>
-          <td>${idx + 1}</td>
-          <td><strong>${it.name}</strong></td>
-          <td>${it.qty}</td>
-          <td style="color:#7c3aed; font-weight:700;">₹${it.cost.toFixed(2)}</td>
-          <td style="color:#2563eb; font-weight:700;">₹${it.sales.toFixed(2)}</td>
-          <td style="color:${prof >= 0 ? "#16a34a" : "#dc2626"}; font-weight:900;">₹${prof.toFixed(2)}</td>
-        </tr>
-      `;
+      return `<tr><td>${idx + 1}</td><td><strong>${it.name}</strong></td><td>${it.qty}</td><td style="color:#7c3aed; font-weight:700;">₹${it.cost.toFixed(2)}</td><td style="color:#2563eb; font-weight:700;">₹${it.sales.toFixed(2)}</td><td style="color:${prof >= 0 ? "#16a34a" : "#dc2626"}; font-weight:900;">₹${prof.toFixed(2)}</td></tr>`;
     }).join("") : `<tr><td colspan="6" style="text-align:center;">इस अवधि में कोई बिक्री रिकॉर्ड नहीं।</td></tr>`;
   }
 
-  // 5. Stock Valuation, Supplier & HR Audit Summary
   const auditBody = document.getElementById("repAuditSummaryBody");
   const stockBuyVal = stock.reduce((s, it) => s + (Number(it.buyRate || 0) * Number(it.qty || 0)), 0);
   const stockSellVal = stock.reduce((s, it) => s + (Number(it.rate || 0) * Number(it.qty || 0)), 0);
@@ -717,7 +892,6 @@ function generateSummaryReportData() {
     `;
   }
 
-  // 6. Workshop & Commission Summary
   const wsBody = document.getElementById("repWorkshopSummaryBody");
   const repReady = repairs.filter(r => r.status === "Ready" || r.status === "Delivered").length;
   const repPending = repairs.filter(r => r.status === "Pending" || r.status === "In Progress").length;
@@ -731,19 +905,7 @@ function generateSummaryReportData() {
     `;
   }
 
-  LAST_REPORT_EXPORT_DATA = {
-    rangeLabel,
-    totalSales,
-    totalBuyCost,
-    grossMargin,
-    totalExpAndSalary,
-    finalNetProfit,
-    cashSum,
-    upiSum,
-    bankSum,
-    dueSum,
-    sortedItems
-  };
+  LAST_REPORT_EXPORT_DATA = { rangeLabel, totalSales, totalBuyCost, grossMargin, totalExpAndSalary, finalNetProfit, cashSum, upiSum, bankSum, dueSum, sortedItems };
 }
 
 async function executeSelectedReportExport() {
@@ -781,7 +943,7 @@ async function executeSelectedReportExport() {
   }
 }
 
-// ==================== 4. WORKSHOP KANBAN, WARRANTY CHECKER & SUPPLIERS (workshop.html) ====================
+// ==================== 6. WORKSHOP KANBAN, WARRANTY CHECKER & SUPPLIERS (workshop.html) ====================
 function initWorkshopPage() {
   renderKanbanBoard();
   runWarrantySearch();
@@ -954,7 +1116,7 @@ function exportSuppliersExcel() {
   exportTableToExcel("Supplier_Purchases", ["Date", "Invoice", "Dealer", "Item", "Qty Added", "Total", "Paid", "Due"], getDB("scw_suppliers", []).map(s => [s.date, s.invNo, s.dealer, s.itemName, s.qty, s.total, s.paid, s.due]));
 }
 
-// ==================== 5. EMPLOYEES FULL RECORD, ATTENDANCE & PAYROLL (hr-staff.html) ====================
+// ==================== 7. EMPLOYEES FULL RECORD, ATTENDANCE & PAYROLL (hr-staff.html) ====================
 function initHrPage() {
   const today = new Date().toISOString().slice(0, 10);
   if (document.getElementById("empJoinDate")) document.getElementById("empJoinDate").value = today;
@@ -1032,9 +1194,7 @@ function renderHrTables() {
     advBody.innerHTML = advs.slice(0, 15).map(a => `<tr><td>${a.date}</td><td><strong>${a.empName}</strong></td><td style="color:#dc2626;font-weight:700;">₹${a.amount}</td><td><small>${a.note}</small></td></tr>`).join("") || `<tr><td colspan="4" style="text-align:center;">कोई एडवांस नहीं।</td></tr>`;
   }
 
-  let presentTodayCount = 0;
-  let totalMonthAdvances = 0;
-  let totalBudget = 0;
+  let presentTodayCount = 0, totalMonthAdvances = 0, totalBudget = 0;
 
   const tbody = document.getElementById("employeesMasterBody");
   if (!tbody) return;
