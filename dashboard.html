@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#dc2626" />
+  <link rel="manifest" href="manifest.json" />
   <title>BI Analytics &amp; Super Admin Command Center | Sandeep Computer World</title>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/erp.css" />
@@ -10,11 +12,10 @@
 <body>
 
   <div id="erpWrapper" class="erp-wrapper">
+    <div id="erpTopbarSlot"></div>
     <div id="erpSidebarSlot"></div>
 
     <div class="erp-main">
-      <div id="erpTopbarSlot"></div>
-
       <!-- Focused BI Analytics Banner -->
       <div class="module-banner">
         <div style="display:flex; align-items:center; gap:14px;">
@@ -93,7 +94,7 @@
       </div>
 
       <!-- BI Charts Row 2 + Shop Expense Tracker -->
-      <div class="grid-2">
+      <div id="expenses" class="grid-2">
         <div class="card">
           <h3>📅 साप्ताहिक पीक बिज़नेस ग्राफ़ (Mon – Sun)</h3>
           <div id="anaWeeklyPeakChart"></div>
@@ -119,13 +120,15 @@
       </div>
 
       <!-- AMC Service Reminders (Toggleable from Super Admin) -->
-      <div id="amcSectionCard" class="card" style="border-top: 4px solid #f59e0b;">
-        <h3>🔔 AMC एवं 6-Month / 1-Year Service Follow-up Reminders</h3>
-        <div class="table-responsive">
-          <table class="data-table">
-            <thead><tr><th>Bill No &amp; Date</th><th>ग्राहक व मोबाइल</th><th>सर्विस / आइटम</th><th>Days Passed</th><th>Action</th></tr></thead>
-            <tbody id="amcRemindersBody"></tbody>
-          </table>
+      <div id="amc" class="card" style="border-top: 4px solid #f59e0b;">
+        <div id="amcSectionCard">
+          <h3>🔔 AMC एवं 6-Month / 1-Year Service Follow-up Reminders</h3>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead><tr><th>Bill No &amp; Date</th><th>ग्राहक व मोबाइल</th><th>सर्विस / आइटम</th><th>Days Passed</th><th>Action</th></tr></thead>
+              <tbody id="amcRemindersBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
 
