@@ -943,7 +943,7 @@ async function executeSelectedReportExport() {
   }
 }
 
-// ==================== 6. WORKSHOP KANBAN, WARRANTY CHECKER & SUPPLIERS (workshop.html) ====================
+// ==================== 6. WORKSHOP KANBAN (WITH DEVICE READY WHATSAPP ALERT), WARRANTY & SUPPLIERS ====================
 function initWorkshopPage() {
   renderKanbanBoard();
   runWarrantySearch();
@@ -954,6 +954,12 @@ function initWorkshopPage() {
 
 function addKanbanRepairJob(e) {
   e.preventDefault();
+  const conds = [];
+  if (document.getElementById("condScreenOk")?.checked) conds.push("Screen OK");
+  if (document.getElementById("condBatteryOk")?.checked) conds.push("Battery OK");
+  if (document.getElementById("condCharger")?.checked) conds.push("Charger Given");
+  if (document.getElementById("condScratches")?.checked) conds.push("Body Scratches");
+
   const jobs = getDB("scw_repairs", []);
   jobs.unshift({
     jobId: "JOB-" + (101 + jobs.length),
@@ -963,13 +969,14 @@ function addKanbanRepairJob(e) {
     device: document.getElementById("repDevice").value.trim(),
     issue: document.getElementById("repIssue").value.trim(),
     acc: document.getElementById("repAcc").value.trim() || "Only Device",
+    condition: conds.join(", ") || "Standard",
     estCost: parseFloat(document.getElementById("repCost").value) || 0,
     status: "Pending"
   });
   setDB("scw_repairs", jobs);
   e.target.reset();
   renderKanbanBoard();
-  alert("✅ रिपेयरिंग जॉब सफलतापूर्वक सबमिट हो गया!");
+  alert("✅ रिपेयरिंग जॉब व डिवाइस कंडीशन चेकलिस्ट सबमिट हो गई!");
 }
 
 function moveKanbanJob(jobId, nextStatus) {
@@ -980,6 +987,16 @@ function moveKanbanJob(jobId, nextStatus) {
     setDB("scw_repairs", jobs);
     renderKanbanBoard();
   }
+}
+
+function sendDeviceReadyWhatsApp(jobId) {
+  const j = getDB("scw_repairs", []).find(x => x.jobId === jobId);
+  if (!j) return;
+  const phone = (j.custPhone || "").replace(/\D/g, "");
+  if (phone.length < 10) { alert("⚠️ ग्राहक का 10 अंकों का सही मोबाइल नंबर उपलब्ध नहीं है!"); return; }
+  const waNum = phone.length === 10 ? "91" + phone : phone;
+  const msg = `*SANDEEP COMPUTER WORLD* (Service Lab)\n📍 जीयनपुर, आज़मगढ़ | 📞 7388245758\n--------------------------\nनमस्ते *${j.custName}* जी,\nआपकी डिवाइस *${j.device}* (Job ID: *${j.jobId}*) पूरी तरह रिपेयर होकर तैयार (Ready for Pickup) हो गई है।\n\n🔧 *समस्या:* ${j.issue}\n💰 *कुल रिपेयरिंग चार्ज:* ₹${j.estCost}\n\nकृपया दुकान पर आकर अपनी डिवाइस प्राप्त करें।\nधन्यवाद! - *प्रो. संदीप यादव*`;
+  window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
 function renderKanbanBoard() {
@@ -1000,7 +1017,8 @@ function renderKanbanBoard() {
       </div>
       <div style="font-weight:800; font-size:0.9rem;">${j.custName} (${j.custPhone})</div>
       <div style="font-size:0.82rem; margin:4px 0;">💻 <strong>${j.device}</strong> — ${j.issue}</div>
-      <div style="font-size:0.76rem; color:var(--muted); margin-bottom:8px;">🎒 Acc: ${j.acc || "-"} | Est: <strong>₹${j.estCost}</strong></div>
+      <div style="font-size:0.74rem; color:var(--muted); margin-bottom:3px;">🎒 Acc: ${j.acc || "-"} | Est: <strong>₹${j.estCost}</strong></div>
+      <div style="font-size:0.72rem; color:#0891b2; font-weight:700; margin-bottom:8px;">📋 Condition: ${j.condition || "Standard"}</div>
       <div style="display:flex; gap:5px; flex-wrap:wrap;">${buttonsHtml}</div>
     </div>
   `;
@@ -1014,13 +1032,17 @@ function renderKanbanBoard() {
   if (document.getElementById("kanbanReadyList")) {
     document.getElementById("kanbanReadyList").innerHTML = ready.map(j => {
       const billUrl = `billing.html?repCust=${encodeURIComponent(j.custName)}&repPhone=${encodeURIComponent(j.custPhone)}&repDesc=${encodeURIComponent(j.device + " Repair (" + j.issue + ")")}&repCost=${j.estCost}`;
-      return makeCard(j, `<a href="${billUrl}" class="btn btn-accent btn-sm">🧾 Make Bill</a><button class="btn btn-outline btn-sm" onclick="moveKanbanJob('${j.jobId}', 'Delivered')">📦 Delivered</button>`);
+      return makeCard(j, `
+        <button class="btn btn-whatsapp btn-sm" onclick="sendDeviceReadyWhatsApp('${j.jobId}')">📲 Ready Alert</button>
+        <a href="${billUrl}" class="btn btn-accent btn-sm">🧾 Make Bill</a>
+        <button class="btn btn-outline btn-sm" onclick="moveKanbanJob('${j.jobId}', 'Delivered')">📦 Delivered</button>
+      `);
     }).join("") || `<p style="font-size:0.8rem; color:var(--muted);">कोई तैयार डिवाइस नहीं</p>`;
   }
 }
 
 function exportRepairsExcel() {
-  exportTableToExcel("Repair_Jobs", ["Job ID", "Date", "Customer", "Mobile", "Device", "Issue", "Est Cost", "Status"], getDB("scw_repairs", []).map(j => [j.jobId, j.date, j.custName, j.custPhone, j.device, j.issue, j.estCost, j.status]));
+  exportTableToExcel("Repair_Jobs", ["Job ID", "Date", "Customer", "Mobile", "Device", "Issue", "Condition", "Est Cost", "Status"], getDB("scw_repairs", []).map(j => [j.jobId, j.date, j.custName, j.custPhone, j.device, j.issue, j.condition || "", j.estCost, j.status]));
 }
 
 function runWarrantySearch() {
