@@ -24,6 +24,20 @@ function applyInvoiceBrandingToPreview() {
   if (b.defaultGstin && document.getElementById("shopGstin") && !document.getElementById("shopGstin").value) {
     document.getElementById("shopGstin").value = b.defaultGstin;
   }
+
+  // Apply Super Admin Controlled Optional Features (UPI QR Code, Digital Round Stamp & Commission Ledger)
+  const flags = typeof getFeatureFlags === "function" ? getFeatureFlags() : {};
+  const stampBox = document.getElementById("invDigitalStampBox");
+  const sigSpacer = document.getElementById("invSigSpacer");
+  if (stampBox) {
+    stampBox.style.display = flags.enableInvStamp ? "block" : "none";
+    if (sigSpacer) sigSpacer.style.marginBottom = flags.enableInvStamp ? "4px" : "22px";
+  }
+
+  const commCard = document.getElementById("commissionLedgerCard");
+  if (commCard && flags.modCommissions === false) {
+    commCard.style.display = "none";
+  }
 }
 
 function updateNextDocNo() {
@@ -47,7 +61,7 @@ function toggleDocMode() {
     if (heading) heading.innerText = "📋 नया Quotation / Estimate बनाएं (No Stock Deduction)";
     if (convBtn) convBtn.style.display = "inline-flex";
   } else {
-    if (heading) heading.innerText = "🧾 नया A4 इनवॉइस बनाएं (Smart Billing & Split Payment)";
+    if (heading) heading.innerText = "🧾 Focused Billing & A4 Invoice Studio";
     if (convBtn) convBtn.style.display = "none";
   }
   updateNextDocNo();
@@ -106,7 +120,6 @@ function handleItemNameInput(inputEl) {
   if (matched) {
     const row = inputEl.closest(".item-row");
     if (row) {
-      // Strictly auto-fill ONLY Selling Rate
       row.querySelector(".item-rate").value = matched.rate;
       row.querySelector(".item-warranty").value = matched.warranty || "No Warranty";
     }
@@ -190,7 +203,6 @@ function updateBillPreview() {
     const amount = Math.max(0, gross - (gross * disPct) / 100);
     subTotal += amount;
 
-    // Lookup secret purchase cost from stock for Summary Report Profit Analysis (never shown on bill)
     const matchedStock = stock.find(s => s.name.toLowerCase() === desc.trim().toLowerCase());
     const unitBuyCost = matchedStock ? (Number(matchedStock.buyRate) || 0) : 0;
     const totalItemCost = unitBuyCost * qty;
@@ -238,6 +250,22 @@ function updateBillPreview() {
 
   const grandTotal = taxableAmount + gstAmount;
   document.getElementById("prevGrandTotal").innerText = grandTotal.toFixed(2);
+
+  // Super Admin Controlled UPI QR Code on Invoice
+  const flags = typeof getFeatureFlags === "function" ? getFeatureFlags() : {};
+  const qrBox = document.getElementById("invQrCodeBox");
+  if (qrBox) {
+    if (flags.enableInvQr && flags.invUpiId) {
+      qrBox.style.display = "block";
+      const upiStr = `upi://pay?pa=${encodeURIComponent(flags.invUpiId)}&pn=${encodeURIComponent("Sandeep Computer World")}&am=${grandTotal.toFixed(2)}&cu=INR`;
+      const qrImg = document.getElementById("invQrImage");
+      if (qrImg) qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(upiStr)}`;
+      const qrTxt = document.getElementById("invQrUpiText");
+      if (qrTxt) qrTxt.innerText = flags.invUpiId;
+    } else {
+      qrBox.style.display = "none";
+    }
+  }
 
   let paidAmount = grandTotal;
   let dueAmount = 0;
@@ -505,6 +533,7 @@ function initBillingPage() {
   const params = new URLSearchParams(window.location.search);
   const billParam = params.get("bill");
   const repairCust = params.get("repCust");
+  const cctvPrefill = params.get("cctvQuote");
 
   if (billParam) {
     loadDocInEditor(billParam, "INVOICE");
@@ -512,6 +541,12 @@ function initBillingPage() {
     document.getElementById("custName").value = repairCust;
     document.getElementById("custPhone").value = params.get("repPhone") || "";
     addItemRow(params.get("repDesc") || "Laptop Repair", "", "No Warranty", 1, Number(params.get("repCost")) || 0, 0);
+  } else if (cctvPrefill) {
+    const parsed = JSON.parse(decodeURIComponent(cctvPrefill));
+    document.getElementById("custName").value = parsed.custName || "";
+    document.getElementById("custPhone").value = parsed.custPhone || "";
+    document.getElementById("custAddress").value = parsed.custAddress || "";
+    (parsed.items || []).forEach(it => addItemRow(it.desc, "", it.warranty || "2 Years", it.qty, it.rate, 0));
   } else {
     addItemRow("Laptop / Computer Service", "", "No Warranty", 1, 500, 0);
   }

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer CRM &amp; Udhaar Khata | Sandeep Computer World</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/erp.css" />
+</head>
+<body>
+
+  <div id="erpWrapper" class="erp-wrapper">
+    <div id="erpSidebarSlot"></div>
+
+    <div class="erp-main">
+      <div id="erpTopbarSlot"></div>
+
+      <div class="module-banner">
+        <div>
+          <h2>👥 Customer CRM, Udhaar Khata &amp; All Bills Ledger</h2>
+          <p style="font-size: 0.86rem; opacity: 0.9;">हर ग्राहक का पूरा हिसाब, किस्तों में बकाया जमा (Part-Payment) और 1-क्लिक WhatsApp खाता स्टेटमेंट</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="billing.html" class="btn btn-accent btn-sm">+ नया बिल बनाएं</a>
+          <button type="button" class="btn btn-excel btn-sm" onclick="exportBillsExcel()">📥 Export All Bills Excel</button>
+        </div>
+      </div>
+
+      <!-- CRM KPI Cards -->
+      <div class="grid-4" style="margin-bottom: 1.25rem;">
+        <div class="stat-card" style="border-left-color: var(--primary);"><h4>कुल पंजीकृत ग्राहक (Customers)</h4><div class="stat-val" id="crmTotalCust">0</div></div>
+        <div class="stat-card" style="border-left-color: #16a34a;"><h4>कुल बिलिंग (Total Billed)</h4><div class="stat-val" id="crmTotalBilled">₹0</div></div>
+        <div class="stat-card" style="border-left-color: #2563eb;"><h4>कुल प्राप्त राशि (Collected)</h4><div class="stat-val" id="crmTotalPaid">₹0</div></div>
+        <div class="stat-card" style="border-left-color: #dc2626;"><h4>कुल बकाया उधार (Pending Due)</h4><div class="stat-val" id="crmTotalDue" style="color:#dc2626;">₹0</div></div>
+      </div>
+
+      <!-- Part-Payment / Udhaar Jama Entry Box -->
+      <div class="card" style="border-top: 4px solid #16a34a;">
+        <h3>💳 बकाया उधार जमा करें (Receive Part-Payment / Jama Entry)</h3>
+        <form onsubmit="submitCustomerUdhaarPayment(event)" class="grid-4" style="align-items: end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>बकाया बिल चुनें (Select Due Bill)*</label>
+            <select id="crmDueBillSelect" class="form-control" required></select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>आज जमा की गई राशि (Received ₹)*</label>
+            <input type="number" id="crmPayAmount" class="form-control" placeholder="500" min="1" required />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>पेमेंट माध्यम (Mode)</label>
+            <select id="crmPayMode" class="form-control">
+              <option value="Cash">💵 Cash (नकद)</option>
+              <option value="UPI">📱 UPI / Online</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:0.68rem;">✅ Final Submit Jama</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Customer-Wise Khata Summary Table -->
+      <div class="card" style="border-top: 4px solid var(--primary);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.85rem;">
+          <h3 style="margin:0;">📒 ग्राहक-वार खाता बही (Customer-Wise Khata Summary)</h3>
+          <input type="text" id="crmSearchInput" class="form-control" style="max-width:280px;" placeholder="🔍 ग्राहक नाम या मोबाइल खोजें..." oninput="renderCustomerCrmPage()" />
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr><th>Customer Name &amp; Mobile</th><th>Address</th><th>Total Bills</th><th>Total Purchase (₹)</th><th>Total Paid (₹)</th><th>Balance Due (₹)</th><th>WhatsApp Khata</th></tr>
+            </thead>
+            <tbody id="crmCustomersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- All Bills & Invoice Explorer -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:0.85rem;">
+          <h3 style="margin:0;">🧾 सभी बिल एवं इनवॉइस हिस्ट्री (All Bills Explorer)</h3>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent btn-sm" onclick="setBillPreset('today')">आज के बिल</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="setBillPreset('month')">इस महीने</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="setBillPreset('all')">सभी बिल</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 0.9rem;">
+          <input type="text" id="billSearchInput" class="form-control" placeholder="🔍 नाम, Bill No या मोबाइल..." />
+          <select id="filterStatusSelect" class="form-control">
+            <option value="ALL">सभी बिल (Paid + Due)</option>
+            <option value="PAID">केवल Paid</option>
+            <option value="DUE">केवल Due (बकाया)</option>
+          </select>
+          <div style="display:flex; gap:6px;">
+            <input type="date" id="filterFromDate" class="form-control" />
+            <input type="date" id="filterToDate" class="form-control" />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="renderAllBillsTable()">✅ Submit Filter</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr><th>Bill No</th><th>Date</th><th>Customer</th><th>Items</th><th>Payment</th><th>Referred By</th><th>Total</th><th>Status / Due</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="allBillsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/erp-modules.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initErpChrome("customers");
+      initCustomerCrmPage();
+    });
+  </script>
+</body>
+</html>
