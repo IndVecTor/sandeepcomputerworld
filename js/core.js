@@ -1,42 +1,68 @@
 const OWNER_WA = "917388245758";
 
-// 1. Unique SVG Logo Generator
+// 1. Self-Assembling Mechanical SVG Logo Generator
 function generateLogoSVG(uid) {
-  return `<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="display:block;">
+  return `<svg class="scw-animated-logo" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="display:block; overflow:visible;">
     <defs>
       <radialGradient id="bgGrad_${uid}" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="#1e293b"/>
-        <stop offset="100%" stop-color="#090d16"/>
+        <stop offset="100%" stop-color="#070b14"/>
       </radialGradient>
+      <linearGradient id="goldRim_${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fde047"/>
+        <stop offset="50%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#fef08a"/>
+      </linearGradient>
       <path id="topArc_${uid}" d="M 38,150 A 112,112 0 1,1 262,150" />
       <path id="bottomArc_${uid}" d="M 32,155 A 118,118 0 0,0 268,155" />
     </defs>
-    <circle cx="150" cy="150" r="145" fill="url(#bgGrad_${uid})" stroke="#facc15" stroke-width="8"/>
-    <circle cx="150" cy="150" r="102" fill="#0f172a" stroke="#facc15" stroke-width="3"/>
-    <text fill="#ffffff" font-size="20.5" font-weight="900" letter-spacing="1.4">
-      <textPath href="#topArc_${uid}" startOffset="50%" text-anchor="middle">SANDEEP COMPUTER WORLD</textPath>
-    </text>
-    <text fill="#facc15" font-size="14" font-weight="800" letter-spacing="1">
-      <textPath href="#bottomArc_${uid}" startOffset="50%" text-anchor="middle">LAPTOP, COMPUTER &amp; CCTV SERVICES</textPath>
-    </text>
-    <text x="150" y="76" fill="#facc15" font-size="13" font-weight="700" text-anchor="middle">जीयनपुर, आज़मगढ़</text>
-    <text x="150" y="92" fill="#93c5fd" font-size="10" font-weight="700" text-anchor="middle">JIYANPUR, AZAMGARH</text>
-    <rect x="75" y="112" width="68" height="46" rx="4" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/>
-    <rect x="81" y="118" width="56" height="34" fill="#0f172a"/>
-    <rect x="103" y="158" width="12" height="10" fill="#cbd5e1"/>
-    <rect x="93" y="168" width="32" height="4" rx="2" fill="#facc15"/>
-    <g transform="translate(158, 114)">
+
+    <!-- Part 1: Outer Base & Gold Ring -->
+    <g class="logo-part-outer">
+      <circle cx="150" cy="150" r="144" fill="url(#bgGrad_${uid})" stroke="url(#goldRim_${uid})" stroke-width="7"/>
+      <circle cx="28" cy="150" r="5" fill="#ef4444"/>
+      <circle cx="272" cy="150" r="5" fill="#ef4444"/>
+    </g>
+
+    <!-- Part 2: Inner Ring & Curved Typography -->
+    <g class="logo-part-ring">
+      <circle cx="150" cy="150" r="102" fill="#0b1120" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6 3"/>
+      <text fill="#ffffff" font-size="20" font-weight="900" letter-spacing="1.4">
+        <textPath href="#topArc_${uid}" startOffset="50%" text-anchor="middle">SANDEEP COMPUTER WORLD</textPath>
+      </text>
+      <text fill="#facc15" font-size="13.5" font-weight="800" letter-spacing="1">
+        <textPath href="#bottomArc_${uid}" startOffset="50%" text-anchor="middle">LAPTOP, COMPUTER &amp; CCTV SERVICES</textPath>
+      </text>
+      <text x="150" y="76" fill="#facc15" font-size="13" font-weight="700" text-anchor="middle">जीयनपुर, आज़मगढ़</text>
+      <text x="150" y="92" fill="#93c5fd" font-size="10" font-weight="700" text-anchor="middle">JIYANPUR, AZAMGARH</text>
+    </g>
+
+    <!-- Part 3: Desktop Monitor (Slides in from Left) -->
+    <g class="logo-part-monitor">
+      <rect x="74" y="112" width="68" height="46" rx="4" fill="#38bdf8" stroke="#ffffff" stroke-width="2.5"/>
+      <rect x="80" y="118" width="56" height="34" fill="#0f172a"/>
+      <line x1="87" y1="127" x2="118" y2="127" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="87" y1="135" x2="126" y2="135" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="102" y="158" width="12" height="10" fill="#cbd5e1"/>
+      <rect x="92" y="168" width="32" height="4" rx="2" fill="#facc15"/>
+    </g>
+
+    <!-- Part 4: CCTV Security Camera (Slides in from Right) -->
+    <g class="logo-part-cctv" transform="translate(158, 114)">
       <rect x="0" y="6" width="48" height="22" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
       <circle cx="10" cy="12" r="3" fill="#ef4444" class="cctv-rec-led"/>
       <circle cx="48" cy="17" r="9" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
       <circle cx="48" cy="17" r="4" fill="#38bdf8"/>
-      <path d="M18,28 L18,42 L34,42" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+      <path d="M18,28 L18,42 L34,42" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
     </g>
-    <rect x="115" y="156" width="66" height="40" rx="3" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
-    <rect x="120" y="161" width="56" height="30" fill="#0891b2"/>
-    <polygon points="105,196 191,196 198,203 98,203" fill="#facc15"/>
-    <circle cx="28" cy="150" r="5" fill="#dc2626"/>
-    <circle cx="272" cy="150" r="5" fill="#dc2626"/>
+
+    <!-- Part 5: Laptop Centerpiece (Rises up from Bottom) -->
+    <g class="logo-part-laptop">
+      <rect x="115" y="156" width="66" height="40" rx="3" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+      <rect x="120" y="161" width="56" height="30" fill="#0284c7"/>
+      <polyline points="134,176 144,183 162,168" fill="none" stroke="#facc15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="105,196 191,196 198,203 98,203" fill="#facc15"/>
+    </g>
   </svg>`;
 }
 
@@ -98,31 +124,19 @@ function applyTheme(theme) {
 
 const TRANSLATIONS = {
   hi: {
-    nav_home: "होम (Home)", nav_services: "सेवाएं (Services)", nav_about: "हमारे बारे में", nav_contact: "संपर्क करें", nav_login: "🔐 ऑफिशियल लॉगिन",
-    hero_badge: "जीयनपुर, आज़मगढ़ का नंबर-1 टेक व सिक्योरिटी सेंटर",
+    nav_home: "होम", nav_services: "सेवाएं", nav_about: "हमारे बारे में", nav_contact: "संपर्क करें", nav_login: "Staff / Admin Login",
+    hero_badge: "जीयनपुर व आज़मगढ़ का भरोसेमंद टेक व सिक्योरिटी सेंटर",
     hero_title: "लैपटॉप रिपेयरिंग, कंप्यूटर और <span>CCTV कैमरा</span> का भरोसेमंद समाधान",
-    hero_desc: "प्रो. संदीप यादव द्वारा संचालित — चिप-लेवल लैपटॉप रिपेयर, हाई-स्पीड SSD अपग्रेड और घर-दुकान के लिए 24x7 HD/IP CCTV सिक्योरिटी कैमरा इंस्टॉलेशन।",
-    btn_call: "📞 कॉल करें: 7388245758", btn_wa: "💬 Direct WhatsApp",
+    hero_desc: "प्रो. संदीप यादव द्वारा संचालित — चिप-लेवल लैपटॉप रिपेयरिंग, हाई-स्पीड NVMe SSD अपग्रेड और घर, दुकान व स्कूल के लिए 24x7 HD/IP CCTV कैमरा इंस्टॉलेशन।",
+    btn_call: "कॉल करें: 7388245758", btn_wa: "Direct WhatsApp",
     sec_services_title: "हमारी प्रमुख सेवाएं (Our Core Services)",
-    sec_services_sub: "सभी प्रकार के हार्डवेयर, सॉफ्टवेयर और सिक्योरिटी समाधान एक ही छत के नीचे",
-    card1_title: "💻 चिप-लेवल लैपटॉप रिपेयरिंग एवं अपग्रेड", card1_desc: "सभी कंपनियों के लैपटॉप की चिप-लेवल और पार्ट रिपेयरिंग उचित दाम व गारंटी के साथ की जाती है।",
-    card2_title: "🖥️ डेस्कटॉप कंप्यूटर व सॉफ्टवेयर समाधान", card2_desc: "नए डेस्कटॉप असेंबलिंग से लेकर सभी सॉफ्टवेयर समस्याओं का समाधान।",
-    card3_title: "📹 CCTV कैमरा इंस्टॉलेशन एवं AMC", card3_desc: "अपने घर, दुकान, स्कूल और ऑफिस को मोबाइल से लाइव 24x7 सुरक्षित रखें।",
-    btn_all_services: "सभी सेवाएं विस्तार से देखें →",
-    wa_box_title: "💬 सीधे संदीप यादव जी को WhatsApp मैसेज भेजें",
-    wa_box_sub: "अपनी समस्या लिखें और सीधे WhatsApp पर तुरंत जवाब पाएं",
-    btn_send_wa: "WhatsApp पर मैसेज भेजें ➤",
-    srv_badge: "IT Hardware, Chip-Level Repair & CCTV Solutions",
-    srv_hero_title: "हमारी सभी प्रोफेशनल <span>तकनीकी सेवाएं</span>",
-    srv_hero_desc: "लैपटॉप रिपेयरिंग, कस्टम कंप्यूटर असेंबलिंग, डेटा रिकवरी और घर-दुकान के लिए 24x7 HD/IP CCTV सिक्योरिटी इंस्टॉलेशन — सीधे प्रो. संदीप यादव की देखरेख में।",
-    abt_badge: "जीयनपुर, आज़मगढ़ का भरोसेमंद टेक ब्रांड",
-    abt_hero_sub: "ईमानदार तकनीकी सलाह, पारदर्शी बिलिंग और आधुनिक सिक्योरिटी समाधानों के साथ आपकी सेवा में समर्पित।",
-    about_title: "<span>Sandeep Computer World</span> के बारे में जानें",
-    about_p1: "<strong>संदीप कंप्यूटर वर्ल्ड (Sandeep Computer World)</strong> जीयनपुर, आज़मगढ़ का एक प्रमुख और विश्वसनीय कंप्यूटर, लैपटॉप रिपेयरिंग और CCTV सिक्योरिटी सर्विस सेंटर है। इसके संस्थापक और मुख्य संचालक <strong>संदीप यादव (Sandeep Yadav)</strong> हैं।",
-    about_p2: "हमारा उद्देश्य ग्राहकों को उचित दाम पर ईमानदार, तेज़ और टिकाऊ तकनीकी सेवा प्रदान करना है। चाहे आपके लैपटॉप में कोई खराबी हो या आपको अपने घर और दुकान की सुरक्षा के लिए CCTV कैमरा लगवाना हो—हम हर काम पूरी जिम्मेदारी के साथ करते हैं।",
-    cnt_badge: "24x7 WhatsApp Support & Shop Visit",
-    contact_title: "हमसे सीधे <span>संपर्क करें</span> (Contact Us)",
-    contact_sub: "किसी भी लैपटॉप रिपेयरिंग, कंप्यूटर सर्विस या CCTV कैमरा इंस्टॉलेशन की बुकिंग के लिए सीधे कॉल करें, WhatsApp करें या Google Maps से हमारी दुकान पर आएं।",
+    sec_services_sub: "लैपटॉप, डेस्कटॉप कंप्यूटर और CCTV सिक्योरिटी सिस्टम की बिक्री, इंस्टॉलेशन व रिपेयरिंग",
+    card1_title: "चिप-लेवल लैपटॉप रिपेयरिंग व अपग्रेड", card1_desc: "HP, Dell, Lenovo, Asus व Acer लैपटॉप की मदरबोर्ड रिपेयरिंग, स्क्रीन, बैटरी और NVMe SSD अपग्रेड।",
+    card2_title: "डेस्कटॉप कंप्यूटर व डेटा रिकवरी", card2_desc: "ऑफिस, दुकान व ऑनलाइन सेंटर के लिए कस्टम PC असेंबलिंग, Windows इंस्टॉलेशन और डेटा रिकवरी।",
+    card3_title: "CCTV कैमरा इंस्टॉलेशन एवं AMC", card3_desc: "घर, दुकान, बैंक, स्कूल और गोदाम के लिए HD, Color Night Vision और Wi-Fi IP CCTV कैमरे।",
+    wa_box_title: "सीधे संदीप यादव जी को WhatsApp मैसेज भेजें",
+    wa_box_sub: "अपनी डिवाइस की समस्या या CCTV आवश्यकता लिखें — सीधे वर्कशॉप से जवाब पाएं",
+    btn_send_wa: "WhatsApp पर मैसेज भेजें",
     login_sub_brand: "ऑफिशियल स्टाफ एवं एडमिन कमांड पोर्टल — जीयनपुर, आज़मगढ़",
     back_home: "← वापस मुख्य वेबसाइट (Home) पर जाएं",
     login_title: "ऑफिशियल लॉगिन (Official Login)",
@@ -130,42 +144,30 @@ const TRANSLATIONS = {
     login_role_lbl: "यूज़र अकाउंट चुनें (Select Account)",
     login_user_lbl: "यूज़रनेम (Username)",
     login_pass_lbl: "पासवर्ड (Password)",
-    login_btn: "🔐 सुरक्षित लॉगिन करें"
+    login_btn: "सुरक्षित लॉगिन करें"
   },
   en: {
-    nav_home: "Home", nav_services: "Services", nav_about: "About Us", nav_contact: "Contact", nav_login: "🔐 Official Login",
-    hero_badge: "No. 1 Tech & Security Center in Jiyanpur, Azamgarh",
-    hero_title: "Trusted Solution for Laptop Repair, Computer & <span>CCTV Cameras</span>",
-    hero_desc: "Managed by Prop. Sandeep Yadav — Chip-level laptop repair, high-speed SSD upgrades, and 24x7 HD/IP CCTV camera installation for homes and businesses.",
-    btn_call: "📞 Call Now: 7388245758", btn_wa: "💬 Direct WhatsApp",
-    sec_services_title: "Our Core Services",
-    sec_services_sub: "Complete hardware, software, and security solutions under one roof",
-    card1_title: "💻 Chip-Level Laptop Repair & Upgrade", card1_desc: "Chip-level motherboard and spare part repair for all laptop brands with warranty.",
-    card2_title: "🖥️ Desktop Computer & Software", card2_desc: "New desktop assembling and complete Windows & software solutions.",
-    card3_title: "📹 CCTV Camera Installation & AMC", card3_desc: "Keep your home, shop, school, and office secure 24x7 with live mobile viewing.",
-    btn_all_services: "Explore All Services →",
-    wa_box_title: "💬 Send Direct WhatsApp Message to Sandeep Yadav",
-    wa_box_sub: "Describe your issue and get an instant reply on WhatsApp",
-    btn_send_wa: "Send Message on WhatsApp ➤",
-    srv_badge: "IT Hardware, Chip-Level Repair & CCTV Solutions",
-    srv_hero_title: "All Our Professional <span>Technical Services</span>",
-    srv_hero_desc: "Laptop repairing, custom PC assembling, data recovery, and 24x7 HD/IP CCTV security installation managed directly by Prop. Sandeep Yadav.",
-    abt_badge: "Trusted Tech Brand of Jiyanpur, Azamgarh",
-    abt_hero_sub: "Dedicated to serving you with honest technical advice, transparent billing, and modern security solutions.",
-    about_title: "About <span>Sandeep Computer World</span>",
-    about_p1: "<strong>Sandeep Computer World</strong> is a leading and trusted computer, laptop repairing, and CCTV security service center in Jiyanpur, Azamgarh, founded and managed by <strong>Sandeep Yadav</strong>.",
-    about_p2: "Our mission is to provide honest, fast, and durable technical services at fair prices. Whether your laptop needs repair or you want CCTV security for your home and shop, we deliver every job with complete dedication.",
-    cnt_badge: "24x7 WhatsApp Support & Shop Visit",
-    contact_title: "Get In <span>Touch With Us</span> (Contact Us)",
-    contact_sub: "Call directly, message on WhatsApp, or visit our shop via Google Maps for any laptop, computer, or CCTV service booking.",
+    nav_home: "Home", nav_services: "Services", nav_about: "About Us", nav_contact: "Contact", nav_login: "Staff / Admin Login",
+    hero_badge: "Trusted IT Hardware & CCTV Security Center in Jiyanpur, Azamgarh",
+    hero_title: "Complete Solution for Laptop Repair, PC & <span>CCTV Cameras</span>",
+    hero_desc: "Managed by Prop. Sandeep Yadav — Chip-level laptop repair, high-speed NVMe SSD upgrades, and 24x7 HD/IP CCTV camera installation for homes, shops, and institutions.",
+    btn_call: "Call Now: 7388245758", btn_wa: "Direct WhatsApp",
+    sec_services_title: "Our Core Technical Services",
+    sec_services_sub: "Sales, installation, and chip-level repair for laptops, desktops, and surveillance systems",
+    card1_title: "Chip-Level Laptop Repair & Upgrade", card1_desc: "Motherboard diagnostics, screen, battery, and NVMe SSD upgrades for HP, Dell, Lenovo & Asus.",
+    card2_title: "Custom Desktop PC & Data Recovery", card2_desc: "Custom PC assembling, Windows 10/11 setup, software configuration, and data recovery.",
+    card3_title: "CCTV Camera Installation & AMC", card3_desc: "CP Plus, Hikvision & Dahua HD/IP cameras with live mobile monitoring.",
+    wa_box_title: "Send Direct WhatsApp Message to Sandeep Yadav",
+    wa_box_sub: "Describe your device issue or CCTV requirement for an instant workshop response",
+    btn_send_wa: "Send Message on WhatsApp",
     login_sub_brand: "Official Staff & Admin Command Portal — Jiyanpur, Azamgarh",
     back_home: "← Back to Main Website (Home)",
     login_title: "Official Login",
-    login_desc: "Sign in to access Billing, Inventory, HR & Admin Panel",
+    login_desc: "Sign in to access Billing, Inventory, Reports & Admin Panel",
     login_role_lbl: "Select Account",
     login_user_lbl: "Username",
     login_pass_lbl: "Password",
-    login_btn: "🔐 Login Securely"
+    login_btn: "Login Securely"
   }
 };
 
@@ -177,7 +179,7 @@ function toggleLanguage() {
 
 function applyLanguage(lang) {
   const btn = document.getElementById("langToggleBtn");
-  if (btn) btn.innerText = lang === "hi" ? "🌐 English" : "🌐 हिंदी";
+  if (btn) btn.innerText = lang === "hi" ? "English" : "हिंदी";
   const dict = TRANSLATIONS[lang];
   if (!dict) return;
   document.querySelectorAll("[data-i18n]").forEach(el => {
@@ -267,7 +269,7 @@ function logoutUser() {
   window.location.href = "login.html";
 }
 
-// 5. Shared ERP Chrome (Sidebar + New Floating Glass Segmented Top Header + Bottom Status Bar + Ctrl+K)
+// 5. Shared ERP Chrome (Sidebar + Floating Glass Top Header + Bottom Status Bar + Ctrl+K)
 function initErpChrome(activePage) {
   const wrapper = document.getElementById("erpWrapper");
   if (!wrapper) return;
@@ -309,11 +311,11 @@ function initErpChrome(activePage) {
       <aside id="erpSidebar" class="erp-sidebar no-print">
         <div>
           <div class="sidebar-brand">
-            <div style="display:flex; align-items:center; gap:9px;">
-              <div style="width:38px; height:38px; flex-shrink:0;">${generateLogoSVG("sb_logo")}</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:42px; height:42px; flex-shrink:0;">${generateLogoSVG("sb_logo")}</div>
               <div>
-                <div style="color:var(--accent); font-size:0.86rem; font-weight:900; line-height:1.15;">SANDEEP COMPUTER</div>
-                <span style="font-size:0.68rem; color:#cbd5e1;">ERP Master Suite v3.5</span>
+                <div style="color:#facc15; font-size:0.86rem; font-weight:900; line-height:1.15;">SANDEEP COMPUTER</div>
+                <span style="font-size:0.68rem; color:#cbd5e1;">ERP Command Suite v4.0</span>
               </div>
             </div>
             <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.12); color:#fff; padding:2px 7px;" onclick="document.getElementById('erpSidebar').classList.remove('open')">✕</button>
@@ -321,7 +323,7 @@ function initErpChrome(activePage) {
 
           <ul class="sidebar-menu">
             <li class="sb-cat-title">COMMAND &amp; REPORTS</li>
-            <li><a href="dashboard.html" class="sidebar-link ${activePage === "dashboard" ? "active" : ""}"><span class="sb-left">📊 Overview &amp; Expenses</span></a></li>
+            <li><a href="dashboard.html" class="sidebar-link ${activePage === "dashboard" ? "active" : ""}"><span class="sb-left">📊 Executive Dashboard</span></a></li>
             ${(isFull || p.analytics) ? `<li><a href="reports.html" class="sidebar-link ${activePage === "reports" ? "active" : ""}"><span class="sb-left">📈 Summary Reports Hub</span><span class="sb-pill">PDF/XLS</span></a></li>` : ""}
 
             <li class="sb-cat-title">BILLING &amp; QUOTATION</li>
@@ -335,12 +337,12 @@ function initErpChrome(activePage) {
 
             <li class="sb-cat-title">HR &amp; ADMINISTRATION</li>
             ${(isFull || p.hr) ? `<li><a href="hr-staff.html" class="sidebar-link ${activePage === "hr" ? "active" : ""}"><span class="sb-left">👷 Employees &amp; Payroll</span></a></li>` : ""}
-            ${role === "superadmin" ? `<li><a href="dashboard.html#superadmin" class="sidebar-link" style="border:1px dashed var(--accent);"><span class="sb-left">🛡️ Super Admin Hub</span></a></li>` : ""}
+            ${role === "superadmin" ? `<li><a href="dashboard.html#superadmin" class="sidebar-link" style="border:1px dashed #facc15;"><span class="sb-left">🛡️ Super Admin Hub</span></a></li>` : ""}
           </ul>
         </div>
 
         <div class="sidebar-support-box">
-          <div style="color:var(--accent); font-weight:800; margin-bottom:3px;">📞 Direct Tech Support</div>
+          <div style="color:#facc15; font-weight:800; margin-bottom:3px;">📞 Direct Tech Support</div>
           <div style="color:#cbd5e1; margin-bottom:6px;">प्रो. संदीप यादव: 7388245758</div>
           <div style="display:flex; gap:6px;">
             <a href="index.html" target="_blank" class="btn btn-accent btn-sm" style="flex:1;">🌐 Website</a>
@@ -351,7 +353,6 @@ function initErpChrome(activePage) {
     `;
   }
 
-  // NEW MODERN FLOATING GLASS SEGMENTED TOP HEADER
   const topbarSlot = document.getElementById("erpTopbarSlot");
   if (topbarSlot) {
     topbarSlot.innerHTML = `
@@ -362,7 +363,6 @@ function initErpChrome(activePage) {
           <span class="live-online-pill">● LIVE</span>
         </div>
 
-        <!-- Segmented Pill Navigation Dock -->
         <div class="topbar-nav-dock">
           <a href="dashboard.html" class="top-nav-tab ${activePage === "dashboard" ? "active-tab" : ""}">📊 Dashboard</a>
           ${(isFull || p.createBill) ? `<a href="billing.html" class="top-nav-tab ${activePage === "billing" ? "active-tab" : ""}">🧾 Billing</a>` : ""}
@@ -383,12 +383,11 @@ function initErpChrome(activePage) {
     `;
   }
 
-  // Bottom Desktop Status Bar + Mobile App Dock + Command Palette Modal
   const footerInject = document.createElement("div");
   footerInject.innerHTML = `
     <div class="desktop-status-bar no-print">
       <div>🟢 System Ready • Local &amp; Cloud Synced &nbsp;|&nbsp; 📍 जीयनपुर, आज़मगढ़</div>
-      <div>आज के बिल: <strong style="color:var(--accent);">${todayBills.length}</strong> &nbsp;|&nbsp; आज की बिक्री: <strong style="color:#4ade80;">₹${todaySales.toFixed(2)}</strong> &nbsp;|&nbsp; पेंडिंग रिपेयर: <strong style="color:#fbbf24;">${pendingRep}</strong></div>
+      <div>आज के बिल: <strong style="color:#facc15;">${todayBills.length}</strong> &nbsp;|&nbsp; आज की बिक्री: <strong style="color:#4ade80;">₹${todaySales.toFixed(2)}</strong> &nbsp;|&nbsp; पेंडिंग रिपेयर: <strong style="color:#fbbf24;">${pendingRep}</strong></div>
       <div id="liveFooterClock"></div>
     </div>
 
@@ -419,6 +418,15 @@ function initErpChrome(activePage) {
   };
   updateClock();
   setInterval(updateClock, 15000);
+}
+
+// Replay Logo Assembly on Click
+function replayLogoAssembly(el) {
+  const svg = el.querySelector(".scw-animated-logo");
+  if (!svg) return;
+  svg.classList.remove("replay-now");
+  void svg.offsetWidth;
+  svg.classList.add("replay-now");
 }
 
 // Command Palette (Ctrl + K)
@@ -472,9 +480,8 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".inject-logo").forEach((el, idx) => {
     el.style.display = "inline-block";
-    if (!el.style.width) el.style.width = "100%";
-    if (!el.style.height) el.style.height = "100%";
     el.innerHTML = generateLogoSVG("scw_logo_" + idx);
+    el.addEventListener("click", () => replayLogoAssembly(el));
   });
   applyGlobalLook(localStorage.getItem("scw_global_look") || "crimson");
   applyTheme(localStorage.getItem("scw_theme") || "light");
