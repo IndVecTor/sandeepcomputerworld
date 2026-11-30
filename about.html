@@ -5,15 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>हमारे बारे में (About Us) | Sandeep Computer World - Jiyanpur, Azamgarh</title>
   <link rel="stylesheet" href="css/style.css" />
-  <style>
-    .brand-logo-box { width: 46px !important; height: 46px !important; max-width: 46px; flex-shrink: 0; overflow: hidden; }
-    .big-logo { width: 155px !important; height: 155px !important; max-width: 155px; margin: 0 auto 0.75rem; overflow: hidden; }
-    .inject-logo svg { width: 100% !important; height: 100% !important; max-width: 100%; display: block; }
-  </style>
 </head>
 <body>
 
   <div id="liveOfferBanner" class="offer-ticker-bar" style="display: none;"></div>
+
+  <div class="utility-strip">
+    <div class="utility-inner">
+      <span>जीयनपुर बाजार, तहसील सगड़ी, जिला आज़मगढ़ (उ.प्र.) &bull; समय: सुबह 9:30 से रात 8:00 बजे तक</span>
+      <span>प्रो. संदीप यादव &bull; हेल्पलाइन: <a href="tel:+917388245758" style="color:#fbbf24; font-weight:700;">+91 7388245758</a></span>
+    </div>
+  </div>
 
   <header>
     <div class="nav-container">
@@ -21,70 +23,73 @@
         <div class="brand-logo-box inject-logo"></div>
         <div class="brand-text">
           <h1>SANDEEP COMPUTER WORLD</h1>
-          <span>जीयनपुर, आज़मगढ़ | Mob: 7388245758</span>
+          <span>लैपटॉप रिपेयरिंग, कंप्यूटर व CCTV सिक्योरिटी सेंटर &bull; जीयनपुर, आज़मगढ़</span>
         </div>
       </a>
       <nav>
         <ul>
-          <li><a href="index.html" data-i18n="nav_home">होम (Home)</a></li>
-          <li><a href="services.html" data-i18n="nav_services">सेवाएं (Services)</a></li>
+          <li><a href="index.html" data-i18n="nav_home">होम</a></li>
+          <li><a href="services.html" data-i18n="nav_services">सेवाएं</a></li>
           <li><a href="about.html" class="active" data-i18n="nav_about">हमारे बारे में</a></li>
           <li><a href="contact.html" data-i18n="nav_contact">संपर्क करें</a></li>
-          <li><a href="login.html" class="btn-login-nav" data-i18n="nav_login">🔐 ऑफिशियल लॉगिन</a></li>
+          <li><a href="login.html" class="btn-login-nav" data-i18n="nav_login">Staff / Admin Login</a></li>
         </ul>
         <div class="topbar-controls">
-          <button id="langToggleBtn" type="button" class="control-btn" onclick="toggleLanguage()">🌐 English</button>
-          <button id="themeToggleBtn" type="button" class="control-btn" onclick="toggleTheme()">🌙 Dark</button>
+          <button id="langToggleBtn" type="button" class="control-btn" onclick="toggleLanguage()">English</button>
+          <button id="themeToggleBtn" type="button" class="control-btn" onclick="toggleTheme()">Dark</button>
         </div>
       </nav>
     </div>
   </header>
 
-  <section class="hero-modern">
-    <div style="max-width: 850px; margin: 0 auto; text-align: center;">
-      <div class="live-pill">
-        <span class="live-dot"></span>
-        <span data-i18n="abt_badge">जीयनपुर, आज़मगढ़ का भरोसेमंद टेक ब्रांड</span>
-      </div>
+  <section class="hero-editorial">
+    <div style="max-width: 960px; margin: 0 auto;">
+      <div class="eyebrow-tag" data-i18n="abt_badge">जीयनपुर, आज़मगढ़ का भरोसेमंद टेक ब्रांड</div>
       <h2 data-i18n="about_title"><span>Sandeep Computer World</span> के बारे में जानें</h2>
-      <p style="margin: 0 auto;" data-i18n="abt_hero_sub">ईमानदार तकनीकी सलाह, पारदर्शी बिलिंग और आधुनिक सिक्योरिटी समाधानों के साथ आपकी सेवा में समर्पित।</p>
+      <p data-i18n="abt_hero_sub">ईमानदार तकनीकी सलाह, पारदर्शी बिलिंग और आधुनिक सिक्योरिटी समाधानों के साथ आपकी सेवा में समर्पित।</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="grid-2" style="align-items: center;">
-      <div class="card bento-card">
-        <h3 style="font-size: 1.35rem; margin-bottom: 0.85rem;">👤 प्रो. संदीप यादव का परिचय एवं हमारा मिशन</h3>
-        <p style="margin-bottom: 0.9rem; line-height: 1.75;" data-i18n="about_p1"><strong>संदीप कंप्यूटर वर्ल्ड (Sandeep Computer World)</strong> जीयनपुर, आज़मगढ़ का एक प्रमुख और विश्वसनीय कंप्यूटर, लैपटॉप रिपेयरिंग और CCTV सिक्योरिटी सर्विस सेंटर है। इसके संस्थापक और मुख्य संचालक <strong>संदीप यादव (Sandeep Yadav)</strong> हैं।</p>
-        <p style="margin-bottom: 1.1rem; line-height: 1.75;" data-i18n="about_p2">हमारा उद्देश्य ग्राहकों को उचित दाम पर ईमानदार, तेज़ और टिकाऊ तकनीकी सेवा प्रदान करना है। चाहे आपके लैपटॉप में कोई खराबी हो या आपको अपने घर और दुकान की सुरक्षा के लिए CCTV कैमरा लगवाना हो—हम हर काम पूरी जिम्मेदारी के साथ करते हैं।</p>
+    <div class="grid-2" style="align-items: start;">
+      <div class="card">
+        <span class="section-kicker">Our Story &amp; Commitment</span>
+        <h3 style="font-size: 1.38rem; margin-bottom: 0.85rem;">प्रो. संदीप यादव का परिचय एवं हमारा मिशन</h3>
+        <p style="margin-bottom: 0.9rem;" data-i18n="about_p1"><strong>संदीप कंप्यूटर वर्ल्ड (Sandeep Computer World)</strong> जीयनपुर, आज़मगढ़ का एक प्रमुख और विश्वसनीय कंप्यूटर, लैपटॉप रिपेयरिंग और CCTV सिक्योरिटी सर्विस सेंटर है। इसके संस्थापक और मुख्य संचालक <strong>संदीप यादव (Sandeep Yadav)</strong> हैं।</p>
+        <p style="margin-bottom: 1.1rem;" data-i18n="about_p2">हमारा उद्देश्य ग्राहकों को उचित दाम पर ईमानदार, तेज़ और टिकाऊ तकनीकी सेवा प्रदान करना है। चाहे आपके लैपटॉप में कोई खराबी हो या आपको अपने घर और दुकान की सुरक्षा के लिए CCTV कैमरा लगवाना हो—हम हर काम पूरी जिम्मेदारी के साथ करते हैं।</p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <a href="tel:+917388245758" class="btn btn-primary">📞 कॉल: 7388245758</a>
-          <a href="contact.html" class="btn btn-accent">📍 दुकान का पता देखें</a>
+          <a href="tel:+917388245758" class="btn btn-primary">कॉल: 7388245758</a>
+          <a href="contact.html" class="btn btn-outline">दुकान का पता देखें</a>
         </div>
       </div>
 
-      <div class="card bento-card" style="background: linear-gradient(135deg, var(--hero-bg-1), var(--hero-bg-2)); color: #fff; text-align: center;">
-        <div class="big-logo inject-logo"></div>
-        <h3 style="color: var(--accent); font-size: 1.25rem; margin-bottom: 0.3rem;">SANDEEP COMPUTER WORLD</h3>
-        <p style="color: #e2e8f0; font-size: 0.9rem; margin-bottom: 1rem;">प्रो. संदीप यादव — जीयनपुर, आज़मगढ़ (उ.प्र.)</p>
-        <div class="bento-mini-stats" style="text-align: center;">
-          <div class="bento-stat-pill"><strong>500+</strong><span>खुश ग्राहक</span></div>
-          <div class="bento-stat-pill"><strong>100%</strong><span>ओरिजिनल पार्ट्स</span></div>
-          <div class="bento-stat-pill"><strong>A4 Bill</strong><span>वारंटी रिकॉर्ड</span></div>
+      <div class="proprietor-card">
+        <div class="proprietor-header">
+          <div class="prop-logo-wrap inject-logo"></div>
+          <div>
+            <h3 style="color: #fbbf24; font-size: 1.25rem; margin-bottom: 0.25rem;">SANDEEP COMPUTER WORLD</h3>
+            <p style="color: #e2e8f0; font-size: 0.88rem;">प्रो. संदीप यादव &mdash; जीयनपुर, आज़मगढ़ (उ.प्र.)</p>
+          </div>
         </div>
+        <ul class="clean-checklist" style="color:#e2e8f0; margin-top:0;">
+          <li>हर पार्ट व रिपेयरिंग पर स्पष्ट सीरियल नंबर और वारंटी रिकॉर्ड</li>
+          <li>ग्राहक के सामने पारदर्शी जांच और उचित एस्टीमेट</li>
+          <li>स्कूल, अस्पताल, शोरूम व घरों के लिए ऑन-साइट CCTV सपोर्ट</li>
+          <li>सप्ताह के सातों दिन त्वरित तकनीकी सहायता</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <a href="https://wa.me/917388245758" target="_blank" class="floating-wa">💬 WhatsApp Chat</a>
+  <a href="https://wa.me/917388245758" target="_blank" class="floating-wa">WhatsApp Support</a>
 
   <footer>
     <div class="footer-grid">
-      <div><h3 style="color: var(--accent); margin-bottom: 0.5rem;">Sandeep Computer World</h3><p>सभी प्रकार के लैपटॉप, कंप्यूटर रिपेयरिंग और CCTV कैमरा इंस्टॉलेशन का विश्वसनीय केंद्र।</p><div class="dynamic-socials social-links"></div></div>
-      <div><h4 style="color: #fff; margin-bottom: 0.5rem;">Quick Links</h4><p><a href="index.html" style="color: #cbd5e1;">Home</a> | <a href="services.html" style="color: #cbd5e1;">Services</a></p><p><a href="about.html" style="color: #cbd5e1;">About Us</a> | <a href="contact.html" style="color: #cbd5e1;">Contact</a></p><p><a href="login.html" style="color: var(--accent);">Official Staff / Admin Login</a></p></div>
-      <div><h4 style="color: #fff; margin-bottom: 0.5rem;">संपर्क सूत्र</h4><p>👤 प्रो. संदीप यादव (Sandeep Yadav)</p><p>📞 +91 7388245758</p><p>📍 जीयनपुर, आज़मगढ़ (उत्तर प्रदेश)</p></div>
+      <div><h3 style="color: #fbbf24; margin-bottom: 0.5rem;">SANDEEP COMPUTER WORLD</h3><p style="font-size:0.9rem;">जीयनपुर, आज़मगढ़ का भरोसेमंद कंप्यूटर, लैपटॉप रिपेयरिंग और CCTV कैमरा इंस्टॉलेशन सेंटर।</p><div class="dynamic-socials social-links"></div></div>
+      <div><h4 style="color: #fff; margin-bottom: 0.6rem;">Quick Links</h4><p style="font-size:0.88rem; line-height:2;"><a href="index.html">Home</a><br><a href="services.html">Services</a><br><a href="about.html">About Us</a><br><a href="contact.html">Contact</a><br><a href="login.html" style="color: #fbbf24; font-weight:700;">Official Staff / Admin Portal</a></p></div>
+      <div><h4 style="color: #fff; margin-bottom: 0.6rem;">संपर्क सूत्र</h4><p style="font-size:0.88rem; line-height:1.9;">प्रो. संदीप यादव (Sandeep Yadav)<br>मोबाइल: +91 7388245758<br>पता: जीयनपुर, तहसील सगड़ी, आज़मगढ़ (उ.प्र.)</p></div>
     </div>
-    <div class="footer-bottom">© 2026 Sandeep Computer World. All Rights Reserved.</div>
+    <div class="footer-bottom"><span>&copy; 2026 Sandeep Computer World. All Rights Reserved.</span><span>Authorized IT Repair &amp; Security Systems</span></div>
   </footer>
 
   <script src="js/core.js" defer></script>
