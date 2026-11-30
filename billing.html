@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart A4 Billing &amp; Quotation Studio | Sandeep Computer World</title>
+  <title>Focused Billing &amp; Quotation Studio | Sandeep Computer World</title>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/erp.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -17,25 +17,23 @@
     <div class="erp-main">
       <div id="erpTopbarSlot"></div>
 
-      <!-- Mode Switcher Banner: Tax/Cash Invoice vs Quotation/Estimate -->
+      <!-- Mode Switcher Banner -->
       <div class="module-banner no-print">
         <div>
-          <h2 id="billingPageHeading">🧾 नया A4 इनवॉइस बनाएं (Smart Billing &amp; Split Payment)</h2>
-          <p style="font-size: 0.86rem; opacity: 0.9;">आइटम चुनते ही केवल बिक्री मूल्य (Selling Rate) ऑटो-फिल होगा • पूरा विवरण भरकर <strong>Final Submit</strong> दबाएं</p>
+          <h2 id="billingPageHeading">🧾 Focused Billing &amp; A4 Invoice Studio</h2>
+          <p style="font-size: 0.86rem; opacity: 0.9;">केवल बिक्री मूल्य (Selling Rate) दिखेगा • पूरा विवरण भरकर <strong>Final Submit</strong> दबाएं</p>
         </div>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-          <!-- Document Mode Toggle -->
           <div style="background:rgba(255,255,255,0.12); padding:5px 10px; border-radius:10px; border:1px solid rgba(255,255,255,0.25); display:flex; align-items:center; gap:8px;">
             <label style="font-size:0.82rem; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:5px;">
               <input type="radio" name="docMode" value="INVOICE" checked onchange="toggleDocMode()" /> 🧾 Tax/Cash Invoice
             </label>
-            <label style="font-size:0.82rem; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:5px; color:var(--accent);">
+            <label style="font-size:0.82rem; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:5px; color:#facc15;">
               <input type="radio" name="docMode" value="QUOTATION" onchange="toggleDocMode()" /> 📋 Quotation / Estimate
             </label>
           </div>
 
-          <!-- GST Toggle -->
           <div style="background: #fef9c3; color: #0f172a; border: 1px solid #facc15; padding: 5px 10px; border-radius: 8px; display: flex; align-items: center; gap: 6px;">
             <input type="checkbox" id="gstToggle" onchange="updateBillPreview()" style="width: 17px; height: 17px; cursor: pointer;" />
             <label for="gstToggle" style="font-weight: 800; font-size:0.82rem; cursor: pointer; margin: 0;">GST</label>
@@ -44,7 +42,7 @@
         </div>
       </div>
 
-      <!-- Compact Desktop Billing Form -->
+      <!-- Focused Billing Form -->
       <div class="card no-print">
         <div class="grid-4">
           <div class="form-group">
@@ -81,13 +79,12 @@
           <button type="button" onclick="addItemRow()" class="btn btn-accent btn-sm">+ नया आइटम जोड़ें</button>
         </div>
 
-        <!-- Column Labels -->
         <div class="no-print" style="display: grid; grid-template-columns: 2fr 1fr 0.85fr 0.55fr 0.85fr 0.6fr auto; gap: 6px; font-size: 0.74rem; font-weight: 800; color: var(--muted); margin-bottom: 4px;">
           <span>Item / Service Name</span><span>Serial No. (Warranty)</span><span>Warranty</span><span>Qty</span><span>Sell Rate (₹)</span><span>Dis %</span><span></span>
         </div>
         <div id="itemsContainer"></div>
 
-        <!-- Payment, Split Cash+UPI & Discounts -->
+        <!-- Payment & Split -->
         <div class="grid-3" style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border);">
           <div class="form-group">
             <label>💳 पेमेंट माध्यम (Split Cash + UPI सपोर्ट):</label>
@@ -121,7 +118,6 @@
           <div class="form-group">
             <label>🎁 Special Round-Off Discount (₹)</label>
             <input type="number" id="billDiscount" class="form-control" value="0" min="0" oninput="updateBillPreview()" />
-            <small style="color:var(--muted); font-size:0.74rem;">आइटम-वाइज़ छूट के अलावा अतिरिक्त सीधा डिस्काउंट</small>
           </div>
         </div>
 
@@ -201,6 +197,20 @@
                 <div id="invTermsContent" style="margin-top: 3px; white-space: pre-line;">1. बिका हुआ सामान वापस नहीं होगा।
 2. वारंटी केवल कंपनी की शर्तों के अनुसार ही मान्य होगी।</div>
               </div>
+
+              <!-- Optional UPI Payment QR Code (Controlled by Super Admin) -->
+              <div id="invQrCodeBox" style="display:none; margin-top: 8px; padding: 6px 10px; border: 1px dashed #94a3b8; border-radius: 6px; background: #fff;">
+                <table style="border-collapse:collapse;">
+                  <tr>
+                    <td style="width:76px;"><img id="invQrImage" src="" alt="UPI QR" style="width:70px; height:70px; display:block;" /></td>
+                    <td style="padding-left:10px; font-size:0.76rem; color:#0f172a;">
+                      <strong>Scan &amp; Pay via UPI</strong><br>
+                      <span id="invQrUpiText" style="color:#0891b2; font-weight:700;"></span><br>
+                      <small style="color:#475569;">GPay / PhonePe / Paytm Accepted</small>
+                    </td>
+                  </tr>
+                </table>
+              </div>
             </td>
             <td style="width: 46%; vertical-align: top;">
               <table style="width: 100%; border-collapse: collapse; color: #0f172a; font-size: 0.88rem; border: 1px solid #cbd5e1;">
@@ -217,8 +227,19 @@
 
         <table class="inv-footer-table">
           <tr>
-            <td style="width: 58%;"><p style="font-weight: 700; color: #0f172a;">धन्यवाद! सेवा का अवसर देने के लिए आभार।</p></td>
-            <td style="width: 42%; text-align: center;"><p style="margin-bottom: 24px; color: #475569;">हस्ताक्षर (Authorized Signatory)</p><strong style="color: #0f172a;">संदीप यादव (Sandeep Computer World)</strong></td>
+            <td style="width: 55%; vertical-align: bottom;"><p style="font-weight: 700; color: #0f172a;">धन्यवाद! सेवा का अवसर देने के लिए आभार।</p></td>
+            <td style="width: 45%; text-align: center; vertical-align: bottom;">
+              <!-- Optional Digital Round Stamp (Controlled by Super Admin) -->
+              <div id="invDigitalStampBox" style="display:none;">
+                <div class="digital-round-stamp">
+                  <span>SANDEEP COMPUTER<br>WORLD</span>
+                  <span style="font-size:0.55rem; margin:2px 0;">JIYANPUR, AZAMGARH</span>
+                  <span style="border-top:1px solid #1e3a8a; padding-top:2px;">AUTHORIZED SEAL</span>
+                </div>
+              </div>
+              <p id="invSigSpacer" style="margin-bottom: 22px; color: #475569;">हस्ताक्षर (Authorized Signatory)</p>
+              <strong style="color: #0f172a;">संदीप यादव (Sandeep Computer World)</strong>
+            </td>
           </tr>
         </table>
       </div>
@@ -232,7 +253,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div id="commissionLedgerCard" class="card">
           <h3>💸 Technician / Referral Commission लेजर</h3>
           <div class="table-responsive" style="max-height: 210px; overflow-y: auto;">
             <table class="data-table"><thead><tr><th>Bill No</th><th>Referred By</th><th>Bill Total</th><th>Commission (₹)</th></tr></thead><tbody id="commissionLedgerBody"></tbody></table>
